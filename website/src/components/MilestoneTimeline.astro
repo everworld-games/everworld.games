@@ -38,7 +38,9 @@ const entries = [...milestones].sort((a, b) => b.date.localeCompare(a.date));
                     {copy.context && <span>{copy.context}</span>}
                   </p>
                 )}
-                <h3 id={`${entry.id}-title`}>{copy.title}</h3>
+                <h3 id={`${entry.id}-title`}>
+                  {copy.titleHref ? <a href={copy.titleHref}>{copy.title}</a> : copy.title}
+                </h3>
                 {copy.subtitle && <p class="subtitle">{copy.subtitle}</p>}
                 {entry.id === "omni" && <p class="description">{copy.description}</p>}
                 {copy.vision && <p class="vision">{copy.vision}</p>}
@@ -101,6 +103,8 @@ const entries = [...milestones].sort((a, b) => b.date.localeCompare(a.date));
   .source { display: flex; flex-wrap: wrap; column-gap: 16px; margin-bottom: 5px; color: var(--muted); font-size: 14px; }
   .source a { color: var(--mint); text-decoration: underline; text-underline-offset: .22em; }
   h3 { font-size: clamp(20px, 2vw, 28px); font-weight: 550; line-height: 1.35; }
+  h3 a { color: inherit; text-decoration: none; transition: color .2s; }
+  h3 a:hover, h3 a:focus-visible { color: var(--mint); }
   .scores { display: flex; flex-wrap: wrap; gap: 12px clamp(24px, 3vw, 48px); margin: 0; }
   dt { color: var(--muted); font-size: 14px; }
   dd { margin: 0; font-size: clamp(26px, 3vw, 36px); font-variant-numeric: tabular-nums; font-weight: 500; line-height: 1.2; }

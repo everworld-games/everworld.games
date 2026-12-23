@@ -20,6 +20,8 @@ export interface Comparison {
 
 interface MilestoneCopy {
   title: string;
+  /** Set only when the heading itself should lead somewhere, such as a project page. */
+  titleHref?: string;
   subtitle?: string;
   vision?: string;
   description: string;
