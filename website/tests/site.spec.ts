@@ -120,6 +120,11 @@ for (const lang of ["en", "zh"] as const) {
       expect(new Date(entry.date).toISOString().slice(0, 10)).toBe(entry.date);
       await expect(item.locator('.when time')).toHaveAttribute('datetime', entry.date);
       await expect(item.getByRole('heading', { level: 3 })).toHaveText(copy.title);
+      if (copy.titleHref) {
+        const titleLink = item.getByRole('heading', { level: 3 }).getByRole('link');
+        await expect(titleLink).toHaveAttribute('href', copy.titleHref);
+        await expect(titleLink).toHaveCSS('text-decoration-line', 'underline');
+      }
       await expect(item.locator('.description')).toHaveText(copy.description);
       await expect(item.locator('.scores dd')).toHaveText((copy.scores ?? []).map(score => String(score.value)));
     }

@@ -103,7 +103,7 @@ const entries = [...milestones].sort((a, b) => b.date.localeCompare(a.date));
   .source { display: flex; flex-wrap: wrap; column-gap: 16px; margin-bottom: 5px; color: var(--muted); font-size: 14px; }
   .source a { color: var(--mint); text-decoration: underline; text-underline-offset: .22em; }
   h3 { font-size: clamp(20px, 2vw, 28px); font-weight: 550; line-height: 1.35; }
-  h3 a { color: inherit; text-decoration: none; transition: color .2s; }
+  h3 a { color: inherit; text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: .06em; text-underline-offset: .18em; transition: color .2s; }
   h3 a:hover, h3 a:focus-visible { color: var(--mint); }
   .scores { display: flex; flex-wrap: wrap; gap: 12px clamp(24px, 3vw, 48px); margin: 0; }
   dt { color: var(--muted); font-size: 14px; }
