@@ -1,0 +1,87 @@
+name: EverWorld project site
+
+on:
+  push:
+    branches: [main, codex/everworld-vision-site]
+    paths:
+      [
+        "website/**",
+        "docs/vision*",
+        "docs/roadmap.json",
+        "docs/assets/**",
+        "docs/media*",
+        "README*",
+        ".github/workflows/website.yml",
+      ]
+  pull_request:
+    paths:
+      [
+        "website/**",
+        "docs/vision*",
+        "docs/roadmap.json",
+        "docs/assets/**",
+        "docs/media*",
+        "README*",
+        ".github/workflows/website.yml",
+      ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: everworld-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+      - run: npm run verify
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-review
+          path: |
+            website/playwright-report/
+            website/test-results/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: everworld-site-preview
+          path: website/dist/
+          retention-days: 14
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && vars.EVERWORLD_PAGES_ENABLED == 'true'
+        with:
+          path: website/dist/
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.EVERWORLD_PAGES_ENABLED == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: false
+      - name: Deploy reviewed site
+        id: deployment
+        uses: actions/deploy-pages@v4
