@@ -1,0 +1,12 @@
+metric,direction,cases,EverWorld Omni 1.0,MiniMax-H3
+first_audiobox,higher,20,3.6779710,3.6902185
+second_viclip,higher,20,0.2581695,0.2526545
+second_clap,higher,20,0.4485695,0.3773175
+second_imagebind,higher,20,0.2409050,0.2347360
+second_desync,lower,20,0.7350000,0.6250000
+third_alignment,higher,20,5.0000000,4.9000000
+third_expressiveness,higher,20,4.4000000,4.4000000
+third_visual_reality,higher,20,5.0000000,4.8000000
+third_audio_reality,higher,20,4.6500000,4.5500000
+fourth_qa_audio,higher,20,0.7899995,0.6775000
+fourth_qa_vision,higher,20,0.8959525,0.8947615

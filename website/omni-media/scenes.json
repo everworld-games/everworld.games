@@ -1,0 +1,62 @@
+[
+  {
+    "id": "velvet",
+    "title": {
+      "zh": "丝绒戏服",
+      "en": "Velvet on stage"
+    },
+    "cue": {
+      "zh": "看小猫的衣帽。Omni 的小猫穿上深色丝绒戏服，H3 的小猫仍戴着蘑菇帽、披着绿斗篷。",
+      "en": "Compare the costumes. The cat wears dark velvet in Omni. In H3 it keeps the mushroom hat and green cape."
+    },
+    "excerpt": {
+      "en": "@Image1 wears a gothic velvet coat with dark metal accessories and a matching hat",
+      "zh": "让图 1 的小猫穿哥特式丝绒外套，搭配深色金属饰品和同款帽子。"
+    },
+    "rewrite": {
+      "zh": "原文明确要求换装。Omni 扩写保留猫的脸，替换衣帽。H3 扩写要求保留原来的蘑菇帽和绿斗篷。",
+      "en": "The prompt requests a new outfit. Omni’s rewrite keeps the cat’s face and changes the clothes. H3’s rewrite calls for the original mushroom hat and green cape."
+    },
+    "prompt": "@Image1, @Image2, and @Image3 show the same person. @Image1; Scene 1: A wide establishing shot in a toy animation style. A fairy-tale strings track supports the setting. @Image1 stands in the backstage of a small theater, framed by heavy, draped velvet curtains. @Image1 wears a gothic velvet coat with dark metal accessories and a matching hat, maintaining a forward-facing posture with a neutral, curious expression. Scene 2: A medium shot. @Image2 slowly rotates to the left, peering into the dim theater wings with a side-facing posture. The dark metal buttons and a pendant catch the faint stage light. Scene 3: A close-up shot. @Image3 briskly turns back to face forward, shifting to an expression of calm determination. Detailed dark metal earrings and a brooch are visible on the velvet attire. Scene 4: A final holding shot. @Image1 reveals a small ornate scroll, holding it firmly. @Image1 maintains a stable, poised stance against the velvet backdrop, looking directly ahead with a subtle, confident smile."
+  },
+  {
+    "id": "laces",
+    "title": {
+      "zh": "排练室系鞋带",
+      "en": "Lacing up for rehearsal"
+    },
+    "cue": {
+      "zh": "看蹲下系鞋带的人。Omni 画面里她穿薄荷绿夹克和白裤，H3 画面里她仍穿着参考图中的黑衣黑裤。",
+      "en": "Look at the woman kneeling by the shoe. She wears the requested mint jacket and white pants in Omni. In H3 she keeps the black outfit from the reference."
+    },
+    "excerpt": {
+      "en": "@Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3.",
+      "zh": "图 2 的人穿薄荷绿夹克和白裤，蹲下调整图 3 的鞋子。"
+    },
+    "rewrite": {
+      "zh": "两边都指定图 2 的人调整鞋子。Omni 扩写按提示词改了衣裤，保留花纹围巾。H3 扩写要求保留参考图中的整套黑色服装。",
+      "en": "Both rewrites assign the adjustment to the woman in image 2. Omni changes her clothes and keeps her patterned scarf. H3 explicitly retains her original black outfit."
+    },
+    "prompt": "@Image1 is one subject, @Image2 is another subject, and @Image3 is the object. In a large industrial rehearsal room with raw architectural details and work lights, @Image1 slides one foot into @Image3. An ambient music track supports the setting. @Image2, wearing a mint-green jacket and white pants, kneels down to adjust the fit of @Image3. The sound of footsteps accompanies the action. @Image2 pulls the back of @Image3 into place and then tightens @Image3 firmly, with the focused lighting of the rehearsal space highlighting the action throughout the sequence."
+  },
+  {
+    "id": "reef",
+    "title": {
+      "zh": "海底快门",
+      "en": "Underwater shutter"
+    },
+    "cue": {
+      "zh": "看拿相机的角色。Omni 保留了图 1 的护耳帽和绿围巾，H3 露出圆耳朵，省去了帽子和围巾。",
+      "en": "Compare the camera operator’s outfit. Omni keeps both from image 1. H3 shows round ears and omits both accessories."
+    },
+    "excerpt": {
+      "en": "@Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2",
+      "zh": "图 1 的角色拿着图 2 的相机，举到眼前，再转动镜头环。"
+    },
+    "rewrite": {
+      "zh": "原文指定换上紫色背心和圆头靴。Omni 扩写还点名保留帽子和围巾，H3 扩写强调脸颊与圆耳朵。",
+      "en": "The prompt calls for a purple vest and rounded boots. Omni’s rewrite also names the hat and scarf. H3’s rewrite emphasizes cheeks and round ears."
+    },
+    "prompt": "@Image1 is the person, @Image2 is the object, and @Image3 is the background. In a cartoon style, @Image1, who is @Image1, is exploring @Image3's underwater coral reef. @Image1 wears a purple adventure vest with orange trim and rounded boots. As the sequence continues, @Image1 says, \"This place makes the moment feel real\". @Image1 holds @Image2, raises @Image2 to eye level, adjusts the ring on @Image2, and presses the button on @Image2 to capture the surroundings."
+  }
+]
