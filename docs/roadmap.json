@@ -1,0 +1,563 @@
+{
+  "schemaVersion": 1,
+  "revision": "features-and-technical-optimizations-r11",
+  "positioning": {
+    "en": "Real-time interactive spatial video models",
+    "zh": "实时互动空间视频模型"
+  },
+  "principles": [
+    {
+      "title": {
+        "en": "Coherent scene dynamics, lasting consequences.",
+        "zh": "连贯的场景动态，持续的互动后果。"
+      },
+      "description": {
+        "en": "Entity behavior, interaction relations and environmental changes remain connected through shared state and event memory, preserving continuity across views and generated chunks.",
+        "zh": "以共享状态与事件记忆关联主体行为、互动关系和环境变化，保持跨视角、跨生成块的动态连续性。"
+      }
+    },
+    {
+      "title": {
+        "en": "Code represents executable scenes.",
+        "zh": "Code 表征可执行场景。"
+      },
+      "description": {
+        "en": "A coding MLLM proposes and validates C/E/A programs. Physical composition, input-conditioned dynamics and appearance definitions stay distinct from runtime state and appearance memory.",
+        "zh": "Coding MLLM 生成并验证 C/E/A 程序，将空间组成、输入驱动的动态规则和外观定义，与运行状态、外观记忆分开维护。"
+      }
+    },
+    {
+      "title": {
+        "en": "Simulation drives state; models produce the experience.",
+        "zh": "模拟推进状态，模型生成体验。"
+      },
+      "description": {
+        "en": "Controllers and physics move lightweight proxies. State-conditioned audiovisual generation supplies appearance, sound and detail from the same object definition.",
+        "zh": "控制器与物理驱动轻量代理；音视频生成依据同一对象定义和状态，赋予外观、声音与细节。"
+      }
+    },
+    {
+      "title": {
+        "en": "Agents turn conversation into action.",
+        "zh": "智能体让交流成为行动。"
+      },
+      "description": {
+        "en": "A shared multimodal model uses independent role knowledge, memory and goals, evaluates isolated rollouts, and coordinates full-duplex dialogue with executed actions.",
+        "zh": "共享多模态模型结合角色独立认知、记忆与目标，在隔离分支中评价行动，并将全双工交流与正式执行对齐。"
+      }
+    }
+  ],
+  "stages": [
+    {
+      "id": "v1",
+      "version": "1.0",
+      "name": {
+        "en": "Interactive scene generation",
+        "zh": "交互式场景生成"
+      },
+      "focus": {
+        "en": "Playable interaction · open-ended AV · cross-view consistency · persistent consequences",
+        "zh": "可游戏化互动 · 无限流生成 · 跨视角一致 · 后果保持"
+      },
+      "status": {
+        "en": "In development",
+        "zh": "开发中"
+      },
+      "figureTitle": {
+        "en": "Interactive scene generation",
+        "zh": "交互式场景生成"
+      },
+      "figureLines": {
+        "en": [
+          "Respond to movement and actions",
+          "Generate coherent scene dynamics",
+          "Carry consequences forward"
+        ],
+        "zh": [
+          "响应移动、操作与情境选择",
+          "生成连贯场景动态与视听反馈",
+          "互动及其后果持续延续"
+        ]
+      },
+      "milestones": {
+        "en": "Interaction response → scene continuity → long-stream / real-time qualification",
+        "zh": "交互响应 → 场景连续性 → 长流与实时验收"
+      },
+      "gate": {
+        "en": "User input produces coherent scene dynamics and audiovisual feedback; identities, motion, spatial structure and consequences persist across viewpoints and generated chunks.",
+        "zh": "用户输入引起连贯的场景动态与视听反馈，身份、动作、空间结构与互动后果跨视角、跨生成块延续。"
+      },
+      "headline": {
+        "en": "Interactive scene generation",
+        "zh": "交互式场景生成"
+      },
+      "keywords": [
+        {
+          "en": "Dynamic interaction",
+          "zh": "动态交互"
+        },
+        {
+          "en": "Continuous generation",
+          "zh": "持续生成"
+        },
+        {
+          "en": "Spatiotemporal consistency",
+          "zh": "时空一致"
+        },
+        {
+          "en": "Persistent consequences",
+          "zh": "后果保持"
+        }
+      ],
+      "overview": {
+        "label": {
+          "en": "1.0 / PLAY",
+          "zh": "1.0 / 可玩"
+        },
+        "title": {
+          "en": "Interactive scene generation",
+          "zh": "交互式场景生成"
+        },
+        "scope": {
+          "en": "Respond · generate · continue",
+          "zh": "响应输入 · 连贯生成 · 延续变化"
+        },
+        "experience": {
+          "en": [
+            "Input shapes the scene as it unfolds.",
+            "Actions and consequences carry on."
+          ],
+          "zh": [
+            "用户输入推动场景动态展开",
+            "互动与后果在后续体验中延续"
+          ]
+        },
+        "technical": {
+          "en": [
+            "Interaction · continuous generation",
+            "Space-time consistency · persistence"
+          ],
+          "zh": [
+            "动态交互 · 持续生成",
+            "时空一致 · 后果保持"
+          ]
+        },
+        "extension": {
+          "en": "Interactive scene generation",
+          "zh": "交互式场景生成"
+        },
+        "titleLines": {
+          "en": [
+            "Interactive scene",
+            "generation"
+          ],
+          "zh": [
+            "交互式场景生成"
+          ]
+        }
+      },
+      "summary": {
+        "en": "Make a room or small connected scene continuously playable: input drives coherent scene dynamics, audiovisual generation continues, and identities and consequences persist across views.",
+        "zh": "让房间或小型连通场景成为可持续游玩的体验：输入驱动连贯场景动态，音视频持续生成，身份与互动后果跨视角延续。"
+      },
+      "landingSummary": {
+        "en": "Explore a room-scale scene with your audience: ring the bell, unfold the map and get a response. Audiovisual generation continues, and your changes persist when you look away and return.",
+        "zh": "和观众一起探索房间级场景：拨铃、展开地图，场景随操作回应。音视频持续生成，切换视角再回来，刚才的变化依然延续。"
+      },
+      "features": [
+        {
+          "title": {
+            "en": "Playable scene interaction",
+            "zh": "可游戏化的场景互动"
+          },
+          "optimization": {
+            "en": "Bind player input to the actor, target, action phase and event. Semantic conditioning and fast control drive coherent scene dynamics and audiovisual responses.",
+            "zh": "将玩家输入绑定到主体、目标、动作阶段与事件；通过语义条件和快速控制，驱动连贯的场景动态与视听反馈。"
+          }
+        },
+        {
+          "title": {
+            "en": "Continuous, open-ended AV generation",
+            "zh": "持续音视频生成／无限流"
+          },
+          "optimization": {
+            "en": "Extend fixed clips with block-causal generation and self-history continuation. Bounded context, long-term retrieval and cache management support long streams; few-step generation targets lower interaction latency.",
+            "zh": "将固定片长生成扩展为块因果生成与自身历史续写，结合有界上下文、长期记忆检索和缓存管理；通过少步生成等优化降低交互延迟。"
+          }
+        },
+        {
+          "title": {
+            "en": "Spatiotemporal consistency across views",
+            "zh": "跨视角的时空一致性"
+          },
+          "optimization": {
+            "en": "Add entity-level 3D perception, multi-view reconciliation and target-view reprojection. Treat static space and dynamic foregrounds separately, using depth, masks, tracks and pose evidence.",
+            "zh": "加入对象级 3D 感知、多视角一致化和目标视角重投影；分别处理静态空间与动态前景，以深度、掩码、轨迹和姿态约束生成。"
+          }
+        },
+        {
+          "title": {
+            "en": "Persistent interaction consequences",
+            "zh": "互动后果持续存在"
+          },
+          "optimization": {
+            "en": "Record changes in versioned state and event memory, and retrieve history valid for the current state. Prevent old appearance from overwriting new state or one-shot sounds from replaying.",
+            "zh": "以版本化状态和事件记忆保存变化，按当前状态读取有效历史；避免旧外观覆盖新状态，以及一次性声音重复播放。"
+          }
+        }
+      ],
+      "modelFocus": {
+        "en": "Retain the H3 U—MoT—G backbone and strengthen state, geometry and history conditioning. Looped refinement updates only the MoT condition bank; G has no internal loops. Initially qualify rooms or small connected scenes, with open-ended duration and spatial extent evaluated separately.",
+        "zh": "保留 H3 U—MoT—G 底座，强化状态、几何和历史条件。Looped 仅细化 MoT 条件 bank，G 内部不加循环。首阶段以房间或小型连通场景验收，时间无限流与空间规模分别验证。"
+      }
+    },
+    {
+      "id": "v2",
+      "version": "2.0",
+      "name": {
+        "en": "Large-scale spatial orchestration",
+        "zh": "大规模空间编排"
+      },
+      "focus": {
+        "en": "Connected spaces · language-based editing · generative objects · execution-constrained AV",
+        "zh": "连通空间 · 自然语言编辑 · 即时生成式对象 · 执行约束生成"
+      },
+      "status": {
+        "en": "Planned",
+        "zh": "规划中"
+      },
+      "figureTitle": {
+        "en": "Explore connected spaces",
+        "zh": "从房间扩展到连通空间"
+      },
+      "figureLines": {
+        "en": [
+          "MLLM plans regions and routes",
+          "Code stores objects and rules",
+          "Load locally; generate detail"
+        ],
+        "zh": [
+          "MLLM 规划区域与路线",
+          "代码保存对象与规则",
+          "邻近区域加载，细节按需生成"
+        ]
+      },
+      "milestones": {
+        "en": "Verified programs → state-conditioned AV → cross-region interaction",
+        "zh": "程序验证 → 状态约束 AV → 跨区域持续交互"
+      },
+      "gate": {
+        "en": "Navigate connected regions and revisit changed objects; geometry, topology and rule effects persist across boundaries.",
+        "zh": "跨区域探索与回访，保持几何、连接和物品状态一致，规则后果能跨区传播。"
+      },
+      "headline": {
+        "en": "Large-scale spatial orchestration",
+        "zh": "大规模空间编排"
+      },
+      "keywords": [
+        {
+          "en": "Coding agent + C/E/A",
+          "zh": "Coding Agent + C/E/A"
+        },
+        {
+          "en": "Coarse execution",
+          "zh": "粗模与分区执行"
+        },
+        {
+          "en": "Execution-conditioned AV",
+          "zh": "执行状态约束 AV"
+        }
+      ],
+      "overview": {
+        "label": {
+          "en": "2.0 / COMPOSE",
+          "zh": "2.0 / 可编排"
+        },
+        "title": {
+          "en": "Large-scale spatial orchestration",
+          "zh": "大规模空间编排"
+        },
+        "scope": {
+          "en": "Plan space · control rules",
+          "zh": "规划连通空间 · 控制场景规则"
+        },
+        "experience": {
+          "en": [
+            "Plan layouts and connected regions.",
+            "Explore, modify and simulate locally."
+          ],
+          "zh": [
+            "规划区域连接、布局与交互规则",
+            "进入探索，按需执行与局部编辑"
+          ]
+        },
+        "technical": {
+          "en": [
+            "Coding agent · executable C/E/A",
+            "State + geometry → streaming AV"
+          ],
+          "zh": [
+            "Coding Agent · 可执行 C/E/A",
+            "状态 + 几何 → 持续 AV"
+          ]
+        },
+        "extension": {
+          "en": "+ Spatial orchestration",
+          "zh": "+ 大规模空间编排"
+        },
+        "titleLines": {
+          "en": [
+            "Large-scale spatial",
+            "orchestration"
+          ],
+          "zh": [
+            "大规模空间编排"
+          ]
+        }
+      },
+      "summary": {
+        "en": "Make connected spaces and scene dynamics plannable, executable and controllable. Expand beyond room-scale interaction through hierarchical organization while retaining the shared AV generation core.",
+        "zh": "让连通空间与场景动态可规划、可执行、可控制。通过分层组织扩大空间规模，沿用共同的音视频生成底座。"
+      },
+      "landingSummary": {
+        "en": "Describe a larger scene, then shape connected streets, docks and a lighthouse. Create interactive objects, edit the layout and rules, and step inside to try the space you designed.",
+        "zh": "用自然语言构建更大的连通场景，从补给店扩展到街区、码头和灯塔。即时创建可交互对象，修改布局与规则，再进入试玩。"
+      },
+      "features": [
+        {
+          "title": {
+            "en": "Larger connected spaces",
+            "zh": "更大规模的连通空间"
+          },
+          "optimization": {
+            "en": "A coding MLLM plans regions, buildings, rooms and entities hierarchically. Global topology, local coordinates, regional loading and event-driven updates preserve state across exploration.",
+            "zh": "Coding MLLM 分层规划区域、建筑、房间与实体；通过全局拓扑、局部坐标、分区加载和事件驱动更新，实现跨区探索与状态延续。"
+          }
+        },
+        {
+          "title": {
+            "en": "Create and edit scenes with natural language",
+            "zh": "通过自然语言创建和编辑场景"
+          },
+          "optimization": {
+            "en": "A coding agent generates executable C/E/A representations: composition C, dynamics E, and appearance/sound A. Execution previews, constraint checks and local revisions improve reliability.",
+            "zh": "Coding Agent 生成 C／E／A 可执行表征：空间与物理组成 C、动态规则 E、外观与声音 A；通过执行预览、约束检查和局部修订提高可靠性。"
+          }
+        },
+        {
+          "title": {
+            "en": "Instant generative objects and entity-level control",
+            "zh": "即时生成式对象与实体级控制"
+          },
+          "optimization": {
+            "en": "Coarse geometry, collision proxies, joints and functional regions carry execution; generation adds appearance. Functional properties become rules and state changes; appearance stays bound to entity IDs and local coordinates.",
+            "zh": "用粗几何、碰撞体、关节和功能区域承载执行，生成模型赋予丰富外观。功能属性落实为规则与状态变化，外观通过实体 ID 和局部坐标绑定。"
+          }
+        },
+        {
+          "title": {
+            "en": "Execution-constrained audiovisual generation",
+            "zh": "模拟结果稳定约束视听生成"
+          },
+          "optimization": {
+            "en": "Use two conditioning paths: hierarchical state encoding → MoT for entities, relations and events; geometry/motion/appearance → G for position, occlusion, movement and visual identity.",
+            "zh": "增加两路条件：层级状态编码 → MoT，表达实体、关系与事件；几何／运动／外观条件 → G，约束位置、遮挡、运动和视觉身份。"
+          }
+        }
+      ],
+      "modelFocus": {
+        "en": "Extend 1.0 with an external coding agent, an executable scene runtime and execution-conditioned encoders. Keep program p, live state S and appearance memory M separate. The executor advances modeled dynamics; the generator presents AV. High-quality imagery still depends on generation; the key challenge is sustained fidelity to execution.",
+        "zh": "在 1.0 上增加外部 Coding Agent、可执行场景底座和执行条件编码。分别维护程序 p、执行状态 S、外观记忆 M；执行器推进已建模动态，生成器负责视听呈现。高质量画面仍依赖生成，主要研究难点是让它持续遵从执行结果。"
+      }
+    },
+    {
+      "id": "v3",
+      "version": "3.0",
+      "name": {
+        "en": "Agent-driven scene evolution",
+        "zh": "智能体驱动的场景演化"
+      },
+      "focus": {
+        "en": "Full-duplex interaction · autonomous roles · action rollouts · persistent evolution",
+        "zh": "全双工互动 · 自主角色 · 行动推演 · 持续演化"
+      },
+      "status": {
+        "en": "Research",
+        "zh": "研究中"
+      },
+      "figureTitle": {
+        "en": "Interact with characters",
+        "zh": "自然交流，自主演进"
+      },
+      "figureLines": {
+        "en": [
+          "Listen and speak concurrently",
+          "Characters plan and act",
+          "Conversations shape what follows"
+        ],
+        "zh": [
+          "边说边听，随时插话",
+          "角色记忆、规划并行动",
+          "对话与行动推动后续剧情"
+        ]
+      },
+      "milestones": {
+        "en": "Live duplex + one agent → multi-agent reasoning → persistent autonomous scene",
+        "zh": "在线全双工与单智能体 → 多智能体推演 → 长期自主演化"
+      },
+      "gate": {
+        "en": "Players can interrupt and redirect agents while other agents and the scene keep evolving coherently.",
+        "zh": "玩家能插话并调整任务，其他智能体与场景仍然一致地持续演化。"
+      },
+      "headline": {
+        "en": "Agent-driven scene evolution",
+        "zh": "智能体驱动的场景演化"
+      },
+      "keywords": [
+        {
+          "en": "Shared action model",
+          "zh": "共享多模态行动模型"
+        },
+        {
+          "en": "Isolated rollouts",
+          "zh": "独立分支推演"
+        },
+        {
+          "en": "Full-duplex interaction",
+          "zh": "全双工实时交互"
+        }
+      ],
+      "overview": {
+        "label": {
+          "en": "3.0 / EVOLVE",
+          "zh": "3.0 / 可演化"
+        },
+        "title": {
+          "en": "Agent-driven scene evolution",
+          "zh": "智能体驱动的场景演化"
+        },
+        "scope": {
+          "en": "Interact · reason · act autonomously",
+          "zh": "自然交流 · 推演决策 · 自主行动"
+        },
+        "experience": {
+          "en": [
+            "Agents pursue goals and revise plans.",
+            "Parallel actions keep the scene evolving."
+          ],
+          "zh": [
+            "智能体围绕目标进行推演和决策",
+            "并行互动持续推动场景演化"
+          ]
+        },
+        "technical": {
+          "en": [
+            "Role memory · goals · rollouts",
+            "Streaming perception · full duplex"
+          ],
+          "zh": [
+            "角色记忆 · 目标 · 独立推演",
+            "流式感知 · 全双工互动"
+          ]
+        },
+        "extension": {
+          "en": "+ Autonomous evolution",
+          "zh": "+ 智能体驱动演化"
+        },
+        "titleLines": {
+          "en": [
+            "Agent-driven scene",
+            "evolution"
+          ],
+          "zh": [
+            "智能体驱动的场景演化"
+          ]
+        }
+      },
+      "summary": {
+        "en": "Let agents converse, reason and act autonomously in 2.0’s executable spaces. Players can interrupt or revise intentions while agents with independent memories and goals keep the scene evolving.",
+        "zh": "让智能体在 2.0 的可执行空间中交流、推演和自主行动。玩家可以插话与改口，角色依据独立记忆和目标持续推动场景演化。"
+      },
+      "landingSummary": {
+        "en": "Talk to your guide while exploring and change the route mid-conversation. Characters remember their experience, weigh possible actions and pursue their goals together as the scene evolves.",
+        "zh": "边探索边与向导交流，随时插话、调整路线。角色记得经历、比较行动后果，并围绕各自目标协作，持续推动场景演化。"
+      },
+      "features": [
+        {
+          "title": {
+            "en": "Online full-duplex multimodal interaction",
+            "zh": "在线全双工多模态互动"
+          },
+          "optimization": {
+            "en": "Add streaming audio understanding, incremental multimodal context, dialogue control and speech decoding. Listen, speak and act concurrently; handle interruptions, corrections and cancellation while aligning lips, actions and sound.",
+            "zh": "增加流式音频理解、增量多模态上下文、对话控制和流式语音解码；角色边听、边说、边行动，支持插话、改口和取消，并同步口型、动作与声音。"
+          }
+        },
+        {
+          "title": {
+            "en": "Autonomous characters with memory and goals",
+            "zh": "具有记忆与目标的自主角色"
+          },
+          "optimization": {
+            "en": "Combine a shared multimodal MLLM with independent role context for knowledge, experiences, goals and relationships. Output dialogue, skills and action parameters; controllers execute high-frequency motion.",
+            "zh": "采用共享多模态 MLLM＋独立角色上下文，维护各自认知、经历、目标和关系；输出语言、技能选择和动作参数，高频动作交给控制器执行。"
+          }
+        },
+        {
+          "title": {
+            "en": "Compare consequences before acting",
+            "zh": "行动前比较可能后果"
+          },
+          "optimization": {
+            "en": "Build isolated branches from each role’s available knowledge. Reuse the 2.0 executor plus uncertain behavior predictions to evaluate candidate actions, mainly in state/coarse-model space to reduce cost.",
+            "zh": "从角色可知状态构建独立推演分支，复用 2.0 执行器，并结合不确定的行为预测评价候选动作；主要在状态与粗模层推演，降低计算成本。"
+          }
+        },
+        {
+          "title": {
+            "en": "Ongoing multi-agent interaction and scene evolution",
+            "zh": "多智能体持续互动与场景演化"
+          },
+          "optimization": {
+            "en": "Actions change tasks, resources and relationships; experiences inform later decisions. Shared time, action scheduling, conflict handling and hierarchical updates support continued evolution after the player leaves.",
+            "zh": "让行动改变任务、资源和关系，再由经历影响后续决策；通过共享时间、动作调度、冲突处理和分层更新，支持玩家离开后场景继续运行。"
+          }
+        }
+      ],
+      "modelFocus": {
+        "en": "Add a streaming multimodal action model with memory, goals and rollout-based reasoning, reusing 2.0’s executor and generation core. Maintain live facts, role beliefs and hypothetical branches separately. State-bound 3D/4DGS reuse remains an optional way to reduce long-running presentation cost.",
+        "zh": "新增具有记忆、目标和推演能力的流式多模态行动模型，复用 2.0 执行器与生成底座。正式场景事实、角色认知、假设推演分支分别维护；3D／4DGS 等复用技术作为降低长期运行成本的可选支撑。"
+      }
+    }
+  ],
+  "overview": {
+    "title": {
+      "en": "Play. Compose. Evolve.",
+      "zh": "可玩 · 可编排 · 可演化"
+    },
+    "subtitle": {
+      "en": "Real-time interactive spatial video · Livestreams and playable experiences",
+      "zh": "实时互动空间视频模型 · 面向互动直播与互动影游"
+    },
+    "description": {
+      "en": "Interactive scene generation responds to user input with coherent dynamics and persistent consequences. Large-scale spatial orchestration adds connected regions and executable rules. Agent-driven scene evolution adds autonomous goals, reasoning and full-duplex interaction on the same foundation.",
+      "zh": "交互式场景生成以连贯动态和持续后果响应用户；大规模空间编排扩展连通区域与可执行规则；智能体驱动的场景演化在同一底座上加入自主目标、推理与全双工交互。"
+    },
+    "continuity": {
+      "en": "Each version extends the same model foundation",
+      "zh": "同一生成底座，逐层扩展能力"
+    },
+    "foundation": {
+      "en": "Shared entity identity · spatial state · interaction history · audiovisual time",
+      "zh": "共用主体身份 · 空间状态 · 交互历史 · 音视频时间线"
+    },
+    "boundary": {
+      "en": "1.0 first qualifies bounded scenes; 2.0 expands space; 3.0 adds autonomous intelligence.",
+      "zh": "1.0 先验收有限场景，2.0 扩大空间规模，3.0 增加自主智能。"
+    }
+  },
+  "progression": {
+    "en": "1.0 deepens interaction and continuous generation; 2.0 expands spatial scale and control; 3.0 adds autonomous agents and real-time multimodal interaction.",
+    "zh": "1.0 深化交互与连续生成，2.0 扩大空间规模与控制能力，3.0 实现自主智能体与实时多模态互动。"
+  }
+}

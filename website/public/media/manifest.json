@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 1,
+  "revision": "localized-cover-zh-r18",
+  "conceptOnly": true,
+  "architectureKind": "GPT Image 2 product and mechanism illustrations",
+  "privateReceiptsRetained": true,
+  "items": [
+    {
+      "id": "overview",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "Montage assembled from the selected scenario films.",
+      "scene": "Animal-free courtyard studio; separate demonstration branches",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/overview.webp",
+          "sha256": "5564505c223dd6336a4dc6e26bc4df6e604c3a3598132f3d2c02026daae94344",
+          "bytes": 326624
+        },
+        {
+          "path": "media/video/overview.mp4",
+          "sha256": "1bd4172395685b461efadeacf3388a790c2d9fc00655af981fde4007270f0f90",
+          "bytes": 5129931,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 24,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/overview.en.vtt",
+          "sha256": "28db4c8859b8aad66f69f06c354b1f4c588bd4a6fd2d40c65cce84e801150491",
+          "bytes": 498
+        },
+        {
+          "path": "media/captions/overview.zh.vtt",
+          "sha256": "705d41738fd0c6875991cc6b81e29935687259afc20852f7ce9a3a74dd7fda40",
+          "bytes": 481
+        }
+      ]
+    },
+    {
+      "id": "v1-persistence",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "Generated cup-break footage followed by a camera excursion over its final frame, with one impact sound and continuous ambience.",
+      "scene": "Animal-free courtyard studio; separate demonstration branches",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/v1-persistence.webp",
+          "sha256": "304b30d472ed28906c7ca1d3924a67387c9d6b08a671699856d664d4ae42766f",
+          "bytes": 291576
+        },
+        {
+          "path": "media/video/v1-persistence.mp4",
+          "sha256": "e69b967f221c64cd10139c815a3afe84629b4ab6137d5380032505f256aee3d2",
+          "bytes": 4481534,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 16,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/v1-persistence.en.vtt",
+          "sha256": "d09ca24473e9a89f18f5de7ed831577f3d6b19db5b9922ca4593dcc97d5ec0e9",
+          "bytes": 427
+        },
+        {
+          "path": "media/captions/v1-persistence.zh.vtt",
+          "sha256": "8928c106377acb77770a13ea3c505db2c7358aac86a6ba9dc1803ed87a31c758",
+          "bytes": 408
+        }
+      ]
+    },
+    {
+      "id": "v1-perception",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "Generated imagery with interface animation, edited audio and bilingual subtitles.",
+      "scene": "Animal-free courtyard studio; separate demonstration branches",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/v1-perception.webp",
+          "sha256": "6f5c89017d6b3128dbb9d2be7114db170434e1f52946fb2f46a629f3b40a1a79",
+          "bytes": 321834
+        },
+        {
+          "path": "media/video/v1-perception.mp4",
+          "sha256": "160fb0c515ec16ccebefb2c2b86bbe6d2894bdbeff661ca9b3c18915bae9ef8a",
+          "bytes": 1859868,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 6,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/v1-perception.en.vtt",
+          "sha256": "d6b8edf5ba2a06cc5503b3009bc785cfe5f41758779b013cc7be85e1ddbb9bf9",
+          "bytes": 194
+        },
+        {
+          "path": "media/captions/v1-perception.zh.vtt",
+          "sha256": "c13f14673af6f231a3a92fba775871b8a4493dd7c0b7aa0a9287a817338cab55",
+          "bytes": 183
+        }
+      ]
+    },
+    {
+      "id": "v1-reconciliation",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "Generated imagery with interface animation, edited audio and bilingual subtitles.",
+      "scene": "Animal-free courtyard studio; separate demonstration branches",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/v1-reconciliation.webp",
+          "sha256": "cf004a92cc48662fecde884f3481ab45b6fea346a2e9b0f709617504ca1c9fdd",
+          "bytes": 295020
+        },
+        {
+          "path": "media/video/v1-reconciliation.mp4",
+          "sha256": "0dd3d24de973f15f59eed5cf151e903266b84e2677daf521036887ca8f42a498",
+          "bytes": 1594671,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 6,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/v1-reconciliation.en.vtt",
+          "sha256": "e707adbcc9519d17d55158a14717b7ce0ec8b3d49e6315470c110df00d9de7cf",
+          "bytes": 181
+        },
+        {
+          "path": "media/captions/v1-reconciliation.zh.vtt",
+          "sha256": "52b1a5b3222cbfc54004aa0c1b6ff4c2dda973e3b3c69625c00cc7eb1223f6ea",
+          "bytes": 180
+        }
+      ]
+    },
+    {
+      "id": "v2-executable",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "Generated imagery with interface animation, edited audio and bilingual subtitles.",
+      "scene": "Animal-free courtyard studio; separate demonstration branches",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/v2-executable.webp",
+          "sha256": "124392d4f2d398b0bf11134cac02a44e455915d6085b3e3ee00714d615f7e565",
+          "bytes": 231778
+        },
+        {
+          "path": "media/video/v2-executable.mp4",
+          "sha256": "dc3baa3abd7e2d9b42bb74742085017d34a89ce475e3579041943e253380aa34",
+          "bytes": 3391298,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 16,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/v2-executable.en.vtt",
+          "sha256": "7e9499442d8788c044c65b455e2083913277d1cafbdb0515a5674e19eca5b009",
+          "bytes": 393
+        },
+        {
+          "path": "media/captions/v2-executable.zh.vtt",
+          "sha256": "a529fbe1a7dfef1601c52ab42fe4624691bf990a620c72d76b49dcea3c745958",
+          "bytes": 366
+        }
+      ]
+    },
+    {
+      "id": "v2-physics",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "Generated door motion with an animated controller diagram.",
+      "scene": "Animal-free courtyard studio; separate demonstration branches",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/v2-physics.webp",
+          "sha256": "b609ecc8ea9baf9b7e4e2d4bec3dcf2ef6e4b01a37ca5c6924c0ed50dd0c489a",
+          "bytes": 104836
+        },
+        {
+          "path": "media/video/v2-physics.mp4",
+          "sha256": "478b9ac412d680a0ebcb01117c1ead38dee927655a0616a770ee24a37243743c",
+          "bytes": 1003143,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 6,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/v2-physics.en.vtt",
+          "sha256": "083267458b4f566392992efa78d7e04ecb27e4666e393109857b0f64e89a1b3f",
+          "bytes": 186
+        },
+        {
+          "path": "media/captions/v2-physics.zh.vtt",
+          "sha256": "d2da279eed24104268d845be46e902ddcac0bc45b55f7cdb782109a7fd28953c",
+          "bytes": 174
+        }
+      ]
+    },
+    {
+      "id": "v2-neural-render",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "Generated imagery with interface animation, edited audio and bilingual subtitles.",
+      "scene": "Animal-free courtyard studio; separate demonstration branches",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/v2-neural-render.webp",
+          "sha256": "28318b14b0cc6a1eebc84105c531e7bc82f63666fda4ba94572b9c528f46be51",
+          "bytes": 269410
+        },
+        {
+          "path": "media/video/v2-neural-render.mp4",
+          "sha256": "40e076cb869da4ee3ccf9413b072dad8e6b33be3eefb8b90e7c6083f789e376f",
+          "bytes": 1752423,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 6,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/v2-neural-render.en.vtt",
+          "sha256": "beb35ad36d2504961364138902f077c433540128b3292a4e6af2a4839a54e829",
+          "bytes": 190
+        },
+        {
+          "path": "media/captions/v2-neural-render.zh.vtt",
+          "sha256": "bc09da8fa32d4230f92e1151c67f4381f86d2642b205a8383bcd5c355fec2938",
+          "bytes": 168
+        }
+      ]
+    },
+    {
+      "id": "v3-world-engine",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "An edited comparison, selected action and generated continuation of the scene.",
+      "scene": "Animal-free courtyard studio; separate demonstration branches",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/v3-world-engine.webp",
+          "sha256": "527fb13924b469dcbedd9d36a5207cb4d86603257452a8f6522e1d6bbce2d8ff",
+          "bytes": 480114
+        },
+        {
+          "path": "media/video/v3-world-engine.mp4",
+          "sha256": "11a896b95b97c276a1986f8af203206f4c40b190e6e9f0bdd8748b135003df74",
+          "bytes": 5096422,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 16,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/v3-world-engine.en.vtt",
+          "sha256": "2b5b4c18d4a55ab5561ff6332e23528515c70c1edb6912b900da1b042b632303",
+          "bytes": 474
+        },
+        {
+          "path": "media/captions/v3-world-engine.zh.vtt",
+          "sha256": "2b82d1649e832727e37fd4737dcc7d0a969d8dc41543c2d8e5aae364f24d394d",
+          "bytes": 469
+        }
+      ]
+    },
+    {
+      "id": "v3-counterfactual",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "Two generated action outcomes retimed to a shared comparison, followed by an edited selection.",
+      "scene": "Animal-free courtyard studio; separate demonstration branches",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/v3-counterfactual.webp",
+          "sha256": "dae2f8ef4f1cbcbd3e094218851de17e202460794e24d093ffdd1937f50d875c",
+          "bytes": 201906
+        },
+        {
+          "path": "media/video/v3-counterfactual.mp4",
+          "sha256": "70e24e482afad46cc55cb802319335b4f9f9caa1be2bc9d2aabacb8097958ada",
+          "bytes": 658916,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 6,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/v3-counterfactual.en.vtt",
+          "sha256": "979dfac0de154faab878a73caf14df1fc12a9e083d382beacdf94504dfa16888",
+          "bytes": 169
+        },
+        {
+          "path": "media/captions/v3-counterfactual.zh.vtt",
+          "sha256": "3546888fb18dab50071274c5226f46c2da980157e2f3086ef12174f188e4bf47",
+          "bytes": 174
+        }
+      ]
+    },
+    {
+      "id": "v3-assets",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "A Gaussian-inspired generated still composited with a local action region.",
+      "scene": "Animal-free courtyard studio; separate demonstration branches",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/v3-assets.webp",
+          "sha256": "e5fe5a51a2c5c856c0930a1f2e6589ff408373e27f3709e4296a185bbe66b907",
+          "bytes": 605768
+        },
+        {
+          "path": "media/video/v3-assets.mp4",
+          "sha256": "7d6e9942a951461132cf073042a08217d7a326e541b6a8c23c667f7f0e77d90e",
+          "bytes": 757219,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 6,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/v3-assets.en.vtt",
+          "sha256": "c2fa92f4e1d5d87a09505c03bb4c932c8678d8ce0490c06c5884b63da9e2182b",
+          "bytes": 187
+        },
+        {
+          "path": "media/captions/v3-assets.zh.vtt",
+          "sha256": "6dd68cd2cf16cdea3c4e564809b066ac95627bd02e781a750d9912e2b24fc1ce",
+          "bytes": 186
+        }
+      ]
+    },
+    {
+      "id": "applications-reel",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "The complete 12-second game and spatial-exploration films joined at original speed, with a 0.3-second audio fade on either side of the cut and corresponding subtitles.",
+      "scene": "Fictional cliff observatory followed by an orbital garden",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/entertainment-reel.webp",
+          "sha256": "a0d7a17ccfc7f07b710ae075ed4d293c0c990378a19f947cdc0fde1699c8347d",
+          "bytes": 263634
+        },
+        {
+          "path": "media/video/entertainment-reel.mp4",
+          "sha256": "7560fc149d471dfafb93ddaa1fb21d08b1dbc4fde7560f4895800748b6148eb9",
+          "bytes": 17062487,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 24.021,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/entertainment-reel.en.vtt",
+          "sha256": "6890a7c9be40ea19ac47e4246cd160cea497bbd53b067c2d038342fc84c22845",
+          "bytes": 517
+        },
+        {
+          "path": "media/captions/entertainment-reel.zh.vtt",
+          "sha256": "693aaec3b315527543efbec5efbff181f8e2187c64092e994c56d5361914b221",
+          "bytes": 506
+        }
+      ],
+      "sourceDemos": [
+        "app-games",
+        "app-vr"
+      ]
+    },
+    {
+      "id": "app-games",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "A scripted first-person CGI sequence from a fixed camera: a mechanical hand operates a spring-return lever and a door opens.",
+      "scene": "Fictional cliff observatory; one mechanical hand, one lever and one circular stone door",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/app-games.webp",
+          "sha256": "44ad501eb60686f82871a52c5dda5c29993b7ac41e5d54f969d5846ed3601a25",
+          "bytes": 497000
+        },
+        {
+          "path": "media/video/app-games.mp4",
+          "sha256": "7be6faf8f2989ad16a8909b76cf59b04dca673325b97a2ff2faa36c7186b4d4f",
+          "bytes": 5806059,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 12,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/app-games.en.vtt",
+          "sha256": "5c8603b79e8032f5774bf73472dca37f2c6d87bae1485428767a363e44ac0e82",
+          "bytes": 255
+        },
+        {
+          "path": "media/captions/app-games.zh.vtt",
+          "sha256": "26bb9c4121e460112e056360a15397e40364abeba746aceb502f015ddd25e986",
+          "bytes": 253
+        }
+      ]
+    },
+    {
+      "id": "app-vr",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 fast",
+      "method": "Generated monocular camera travel through a spatial garden, showing viewpoint changes and parallax.",
+      "scene": "Fictional orbital garden; continuous monocular camera path, no characters",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/app-vr.webp",
+          "sha256": "d5d687075777903678898b7c3d712fc345955c6d0b9a712f371bb872def3d076",
+          "bytes": 516740
+        },
+        {
+          "path": "media/video/app-vr.mp4",
+          "sha256": "39d7d40054e0364252d16432dd6266f62f0b80ba4572aa62cc69450e48b20484",
+          "bytes": 10971968,
+          "width": 1280,
+          "height": 720,
+          "fps": 24,
+          "duration": 12,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/app-vr.en.vtt",
+          "sha256": "77da82d6b3928dbf63ad69c9f21a6923a3e65291490b29fc1485c19c4f1b0b0a",
+          "bytes": 269
+        },
+        {
+          "path": "media/captions/app-vr.zh.vtt",
+          "sha256": "8bf948d41348d39953ddc4976006b285f8859aa038fbace48de4bf1c8ea307bc",
+          "bytes": 260
+        }
+      ]
+    },
+    {
+      "id": "live-room",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 standard",
+      "method": "Generated shop arrival, bell response, map unfolding and a first/last-frame-conditioned look away and back. The compass and chart remain on the counter; input controls are authored and dialogue comes from the bell source take.",
+      "scene": "Shared harbor supply shop, shopkeeper, ceramic-and-brass guide, dock, oak boat and lighthouse",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/lighthouse-v1-r14.webp",
+          "sha256": "32c423a7b3f4e86899538f935f3ad343fe9edd06135133ffcbbe15417dcbdde8",
+          "bytes": 479888
+        },
+        {
+          "path": "media/video/lighthouse-v1-r14.mp4",
+          "sha256": "c442e4b4f6081e98f61c10744b1d9c7d9b87084075282b042f756c110eccfb66",
+          "bytes": 20708868,
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "duration": 24,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/lighthouse-v1-r14.en.vtt",
+          "sha256": "94ee4c827cd1d1b73e9bc3d9391a25b32fc65285f2a676d061a97ce12073585d",
+          "bytes": 1108
+        },
+        {
+          "path": "media/captions/lighthouse-v1-r14.zh.vtt",
+          "sha256": "9aeccd569071000f069ac8336cca4f32ff4719010e34364a8522c10bd551f97d",
+          "bytes": 1066
+        }
+      ]
+    },
+    {
+      "id": "create-explore",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 standard",
+      "method": "An animated coarse layout connects the shop, streets, docks and lighthouse with a water route. Generated boarding and departure footage is combined with staged editor input, a mooring condition and harbor ambience.",
+      "scene": "Shared harbor supply shop, shopkeeper, ceramic-and-brass guide, dock, oak boat and lighthouse",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/lighthouse-v2-r14.webp",
+          "sha256": "c7fd29cdffb9651de1ecc7cbe7147fe8b7d6882844e13c4d2f336f1bfe6c9121",
+          "bytes": 350394
+        },
+        {
+          "path": "media/video/lighthouse-v2-r14.mp4",
+          "sha256": "ae6438d7e0c152028a4afa43f34f6068cd4e45df00badb17805982479901e1ce",
+          "bytes": 19574840,
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "duration": 28,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/lighthouse-v2-r14.en.vtt",
+          "sha256": "9b264432df703f53157d32d97f7bbe7f5994553e0d50380f95f466f2a582f9b2",
+          "bytes": 1067
+        },
+        {
+          "path": "media/captions/lighthouse-v2-r14.zh.vtt",
+          "sha256": "5bc7f748a88e3cc3bab075c551c737475bda326846ce6183f8e9880f2564c871",
+          "bytes": 1033
+        }
+      ]
+    },
+    {
+      "id": "live-companions",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 standard",
+      "method": "Generated goal, interruption and revised-plan dialogue uses the harbor guide and lighthouse destination. Walking, a rope handoff and boat preparation are edited together with animated task cards.",
+      "scene": "Shared harbor supply shop, shopkeeper, ceramic-and-brass guide, dock, oak boat and lighthouse",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/lighthouse-v3-r14.webp",
+          "sha256": "17b4362254d6c92b6eb303ce530ca67eba9136118b5a22888e2626215d47b9ee",
+          "bytes": 557880
+        },
+        {
+          "path": "media/video/lighthouse-v3-r14.mp4",
+          "sha256": "8c927099997614d13abd03de33b95312a5e57fbd4cdf0eee637f4a9764741f0f",
+          "bytes": 25742353,
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "duration": 30,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/lighthouse-v3-r14.en.vtt",
+          "sha256": "38188343f9433c4678824b3f100f6729fd3f50a3aeb38e57ee6b68ab662e6036",
+          "bytes": 1342
+        },
+        {
+          "path": "media/captions/lighthouse-v3-r14.zh.vtt",
+          "sha256": "7b1219ff0a35ee5a7b0590e7edf2425860761f482259969f30e52e437f1f4b64",
+          "bytes": 1281
+        }
+      ]
+    },
+    {
+      "id": "experience-reel",
+      "kind": "concept",
+      "reviewed": true,
+      "modelResult": false,
+      "provider": "Polaris",
+      "imageModel": "gpt-image-2",
+      "videoModel": "Seedance 2.0 standard",
+      "method": "A 102-second product walkthrough following user input, response, result and explanation. Five dedicated holds total 21 seconds: persistent chart, connected layout, mooring rule, revised plan and coordinated completion. Four reference-matched Seedance idle shots keep scene motion alive. The 1.0 bell/map dialogue and the full 3.0 interruption and task replies retain native timing. Layout, proxy-to-appearance transition, controls, blocked-departure feedback and task states are authored UI. Voice narration is generated at native timing with no pitch shifting or post-production time stretching. Only the closing shot departs.",
+      "scene": "Shared harbor supply shop, shopkeeper, ceramic-and-brass guide, dock, oak boat and lighthouse",
+      "reviewScope": "Visual continuity, action/result order, object identity, dialogue timing, bilingual subtitles, video/audio decoding and encoding profile.",
+      "assets": [
+        {
+          "path": "media/posters/everworld-mission-r17.webp",
+          "bytes": 467128,
+          "sha256": "103a3ebb77c03853c1dfdc01ee93f76f59c4228a1609a1a648519cf51b100829"
+        },
+        {
+          "path": "media/video/everworld-mission-r17.mp4",
+          "bytes": 63467715,
+          "sha256": "b5470a49987b478d0cc42be4edc10beb767fff2d4fae9e7abec5b1f1fb744abc",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24,
+          "duration": 102,
+          "codec": "h264",
+          "audioStreams": 1
+        },
+        {
+          "path": "media/captions/everworld-mission-r17.en.vtt",
+          "bytes": 2538,
+          "sha256": "0dd5b624ad439391e2374461b19607e6905f7770361ec425060b90aaf011af00"
+        },
+        {
+          "path": "media/captions/everworld-mission-r17.zh.vtt",
+          "bytes": 2370,
+          "sha256": "3fcd0f52398d851c0b9427bb0b03aaf674f3b60dac4e966d1446b2d3331d4089"
+        }
+      ],
+      "sharedSourceFilms": [
+        "live-room",
+        "create-explore",
+        "live-companions"
+      ],
+      "narrationProvider": "Polaris Seedance 2.0 standard",
+      "narrationVoice": "Calm adult Mandarin male; technical product explanation"
+    }
+  ],
+  "supportingAssets": [
+    {
+      "path": "brand/everworld-mark.svg",
+      "sha256": "afb7e01ba2dd6145dec4e4d6322b0710519ccfea33e4c6c593f0a2cbd6ea6744",
+      "bytes": 652
+    },
+    {
+      "path": "brand/everworld-logo-dark.svg",
+      "sha256": "875a8481f1b480c598093c00cbe71abd99d9e08282f9b67107d67491bac1e75d",
+      "bytes": 795
+    },
+    {
+      "path": "brand/everworld-logo-light.svg",
+      "sha256": "0a4980b689d7c946d5f0fa79045cb2f4be674a151b8a578941ca9d4aa74af2b7",
+      "bytes": 795
+    },
+    {
+      "path": "brand/world-engine-en.svg",
+      "sha256": "9e94e7aa5b0cb0f4b25bdbb7090374749d6daaf480dbb70f19b510733f791643",
+      "bytes": 301370,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "brand/world-engine-zh.svg",
+      "sha256": "eb3d18de01d759632d128556525e3f5e43300090a6d23a9318cb6816872dab5e",
+      "bytes": 280888,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "brand/everworld-social.svg",
+      "sha256": "1870baa86cb0962655b667ee42658d9fb00a8d103cfdda602b080404ec76d60f",
+      "bytes": 152108,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "media/og.webp",
+      "sha256": "9777e568b3e35ac53ee9a8cd806d46892e01c1280e3143ad9c2b9f52adbbc4ab",
+      "bytes": 113750,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "media/comparison-preview.webp",
+      "sha256": "ad63fa4f74cc84cd2c115b04964cf0c5bb230ff4b746315d97d295210f9148a8",
+      "bytes": 141880
+    },
+    {
+      "path": "media/comparison-appearance.webp",
+      "sha256": "873dd8e0aa57717ac0d28f38c5f8fa5d32089303fe488f31cd91b2955b7bf365",
+      "bytes": 390628
+    },
+    {
+      "path": "diagrams/architecture-v1-en.svg",
+      "sha256": "ee7bb95db5f49d188d8a652c679ab269fa3a822f93c8bf29e04e6480c7ee48a8",
+      "bytes": 287405,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/architecture-v1-zh.svg",
+      "sha256": "fe379520f0f58ed29f4061cdbf0b4b011bee6c60bad72bdb54dca319200f09c4",
+      "bytes": 297170,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/architecture-v2-en.svg",
+      "sha256": "18aee5ed8f8fa3769030701717f0fbaec4eb50607b2bd6c3d697cf96fd99d436",
+      "bytes": 309566,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/architecture-v2-zh.svg",
+      "sha256": "8d3e84b0cedfa02c04f44839f6f14941b1644641a449a6461772abfae53ded46",
+      "bytes": 286821,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/architecture-v3-en.svg",
+      "sha256": "0f6c7fcaa2ad63a93e725ce67ecb587737b05682cd2d8f7e08765457aac3f03f",
+      "bytes": 249899,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/architecture-v3-zh.svg",
+      "sha256": "0cb376522ca8bed0e1155a32827b8f83b16273595ce9cf2e9f96701d0cd2f3f0",
+      "bytes": 251788,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "brand/world-engine-en.webp",
+      "sha256": "6267b2b256a769da8ae14101c3501a1a7dd739291e4c3acb84c1a3bf17a59edc",
+      "bytes": 225682,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "brand/world-engine-zh.webp",
+      "sha256": "7ce3224f699078fd52a52d481f1a20c78d499e871d2d96254082bca00d31ccc9",
+      "bytes": 210324,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/architecture-v1-en.webp",
+      "sha256": "5ba55be978b10d58a44f104a3ee95f41a0c552d1a477b494eb9e83374d1e7171",
+      "bytes": 215214,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/architecture-v1-zh.webp",
+      "sha256": "d65118459a7e2b7a5ec7a248de67ac1ce028b9326dece829b08632550fe9e6f6",
+      "bytes": 222558,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/architecture-v2-en.webp",
+      "sha256": "a4eb63bf4809347a41b0b32777d13e2c98e0c8651937bc1ab0742461400b7b69",
+      "bytes": 231836,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/architecture-v2-zh.webp",
+      "sha256": "cc72ae1e0af2cb8737d3ccfe335343f8cdb1d4453df9297d57edac8436af05af",
+      "bytes": 214794,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/architecture-v3-en.webp",
+      "sha256": "55c14b25884f4bf8ac66a479eba9bbdc090ad07ea546e03d8f25e4db3a448e19",
+      "bytes": 187098,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/architecture-v3-zh.webp",
+      "sha256": "e0b712add82077047e5d9ba078e73ca37d818513704ed66f71f5398832a874ef",
+      "bytes": 188526,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/mechanism-system.webp",
+      "sha256": "71d2ac2fd41508c3b33785cebdcd7e19c07f1769a61027f36cff78c10d44312e",
+      "bytes": 198842,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/mechanism-memory.webp",
+      "sha256": "424ac94901e3d586562395c70f9af6ed336456123b95aca1933b83a912f60516",
+      "bytes": 232280,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/mechanism-stream.webp",
+      "sha256": "a3b4b1c8cca56e8729584bcd926e8be709a7e9966713cd54b6076679510a4ea8",
+      "bytes": 175762,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/mechanism-loop.webp",
+      "sha256": "f4aa9562b4c735f99f9ec044753dbfa2ed5517023f259dd03ee65967585d572e",
+      "bytes": 165088,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "diagrams/mechanism-ports.webp",
+      "sha256": "364d4e0d1c53997184e97243ad00a459c3d593a73e0bf3667a7228e004988ca7",
+      "bytes": 204344,
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "media/og-zh.webp",
+      "bytes": 110070,
+      "sha256": "4be8e23d8a89eb0e8afce5ac3643df602296d124183a96b73e7dd397da870778",
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    },
+    {
+      "path": "brand/everworld-social-zh.svg",
+      "bytes": 147204,
+      "sha256": "a49e9fbdc69516dba68efa17acc0c14de0e791dd062ed62b80b822b63600153b",
+      "imageModel": "gpt-image-2",
+      "kind": "product and mechanism illustration"
+    }
+  ],
+  "designRevision": "features-and-technical-optimizations-r11"
+}

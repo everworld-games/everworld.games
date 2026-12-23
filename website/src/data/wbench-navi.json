@@ -1,0 +1,91 @@
+{
+  "leaderboard": "https://meituan-longcat.github.io/WBench/#leaderboard",
+  "paperTable": "https://arxiv.org/html/2605.25874v1#A2.T7",
+  "leaderboardUpdated": "2026-12-09",
+  "snapshot": "2026-12-11",
+  "task": "Navi (158)",
+  "judge": "Doubao-Seed-2.0-lite",
+  "everworld": {
+    "name": "EverWorld 1.0",
+    "size": "1.5B",
+    "overall": 75.2,
+    "interaction": 86.2
+  },
+  "peers": [
+    {
+      "name": "Cosmos 2.5",
+      "size": "2B",
+      "overall": 74.6,
+      "interaction": 63.1
+    },
+    {
+      "name": "InSpatio-World",
+      "size": "1.3B",
+      "overall": 73.9,
+      "interaction": 73.2
+    },
+    {
+      "name": "Infinite-World",
+      "size": "1.5B",
+      "overall": 72.8,
+      "interaction": 75.4
+    },
+    {
+      "name": "Matrix-Game 2.0",
+      "size": "2B",
+      "overall": 68.7,
+      "interaction": 80.3
+    },
+    {
+      "name": "Astra",
+      "size": "2B",
+      "overall": 63.7,
+      "interaction": 66.9
+    }
+  ],
+  "largerModels": [
+    {
+      "name": "Matrix-Game 3.0",
+      "size": "6B",
+      "overall": 71.3,
+      "interaction": 83.6
+    }
+  ],
+  "matrixGameRelease": "https://github.com/SkyworkAI/Matrix-Game/blob/main/Matrix-Game-3/README.md",
+  "copy": {
+    "en": {
+      "source": "Official WBench leaderboard",
+      "scope": "Navi navigation task · 6 models with up to 2 billion parameters",
+      "result": "leads the WBench Navi comparison in overall and interaction scores",
+      "overall": "Overall",
+      "interaction": "Interaction",
+      "details": "Compare scores, including Matrix-Game 3.0",
+      "model": "Model",
+      "size": "Parameters",
+      "snapshot": "Scores checked",
+      "peerSource": "Model sizes follow WBench Table 7, which lists Matrix-Game 3.0 at 6B. Skywork labels its public weights 5B.",
+      "table": "WBench paper, Table 7",
+      "peerGroup": "Models with up to 2B parameters",
+      "largerGroup": "Reference above 2B parameters",
+      "release": "Skywork model documentation",
+      "explainer": "WBench tests how video models respond to a series of instructions. In Navi, the interaction score measures whether the camera follows directions like “move forward, then turn left.” The overall score also reflects picture quality and whether the scene stays consistent from turn to turn."
+    },
+    "zh": {
+      "source": "WBench 官方榜单",
+      "scope": "Navi 导航 · 6 款模型，均不超过 20 亿参数（2B）",
+      "result": "在 WBench Navi 同量级对比中综合与交互双第一",
+      "overall": "综合得分",
+      "interaction": "交互得分",
+      "details": "查看模型得分（含 Matrix-Game 3.0）",
+      "model": "模型",
+      "size": "参数量",
+      "snapshot": "得分核对日期",
+      "peerSource": "对照模型的参数量采用 WBench 论文表 7 的口径。表中将 Matrix-Game 3.0 记为 6B，Skywork 将其公开权重标为 5B。",
+      "table": "WBench 论文表 7",
+      "peerGroup": "2B 及以下模型",
+      "largerGroup": "跨量级参考（超过 2B）",
+      "release": "Skywork 模型说明",
+      "explainer": "WBench 测试生成的视频能否跟上人的连续操作。在 Navi 导航任务里，如果让镜头先前进、再左转，交互分看镜头是否照做，综合分还看画质和场景是否连贯。"
+    }
+  }
+}

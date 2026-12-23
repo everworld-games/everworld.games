@@ -1,0 +1,58 @@
+---
+import { asset, localize, ui, type Demo, type Lang } from "../lib/content";
+interface Props {
+  demo: Demo;
+  lang: Lang;
+  large?: boolean;
+  eager?: boolean;
+  caption?: boolean;
+}
+const { demo, lang, large = false, eager = false, caption = true } = Astro.props;
+---
+
+<figure
+  class:list={["demo-card", { "demo-card-large": large }]}
+  id={`demo-${demo.id}`}
+>
+  <button
+    class="film-trigger"
+    type="button"
+    data-demo={demo.id}
+    aria-label={`${ui("watchFilm", lang)}: ${localize(demo.title, lang)}`}
+  >
+    <img
+      src={asset(demo.poster)}
+      alt={localize(demo.description, lang)}
+      width="1536"
+      height="864"
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+    <span class="film-shade"></span>
+    <span class="film-topline"
+      ><span class="film-kind">{ui("concept", lang)}</span><span
+        class="film-duration">{demo.duration} {ui("seconds", lang)}</span
+      ></span
+    >
+    <span class="play-orb" aria-hidden="true"
+      ><svg viewBox="0 0 24 24"><path d="M9 5.5 19 12 9 18.5z"></path></svg
+      ></span
+    >
+    <span class="film-bottomline"
+      ><span>{ui("watchFilm", lang)}</span><span aria-hidden="true">↗</span
+      ></span
+    >
+  </button>
+  {caption && <figcaption>
+    <h3>{localize(demo.title, lang)}</h3>
+    <p>{localize(demo.description, lang)}</p>
+    {
+      !large && (
+        <p class="watch-note">
+          <span>{ui("watchFor", lang)}</span>
+          {localize(demo.watch, lang)}
+        </p>
+      )
+    }
+  </figcaption>}
+</figure>

@@ -1,0 +1,367 @@
+/* The opening statement and the three horizons share one editorial grid. */
+.vision-hero {
+  padding-top: clamp(42px, 4.7vw, 72px);
+}
+
+.vision-intro {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: end;
+  gap: clamp(36px, 6vw, 96px);
+}
+
+.vision-heading .eyebrow {
+  font-family: var(--mono);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+}
+
+.vision-heading h1 {
+  margin-top: 24px;
+  font-size: clamp(42px, 4.3vw, 66px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.vision-heading h1 span {
+  display: block;
+}
+
+.vision-heading h1 span + span {
+  color: var(--text-soft);
+}
+
+html[lang="zh-CN"] .vision-heading h1 {
+  font-size: clamp(40px, 4.45vw, 64px);
+  letter-spacing: 0;
+  line-height: 1.22;
+}
+
+.vision-proposition {
+  padding-bottom: 4px;
+}
+
+.vision-positioning {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.vision-description {
+  max-width: 48ch;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.vision-proposition .hero-actions {
+  margin-top: 24px;
+  gap: 16px 22px;
+}
+
+.vision-proposition .button {
+  padding: 12px 16px;
+  font-size: 13px;
+}
+
+.vision-proposition .text-link {
+  font-size: 12px;
+}
+
+.vision-progression {
+  margin-top: 50px;
+}
+
+.vision-progression-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.vision-progression-heading h2,
+.vision-progression-heading > span {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--quiet);
+  line-height: 1.7;
+}
+
+.vision-progression-heading h2 {
+  color: var(--muted);
+  letter-spacing: 0.07em;
+}
+
+.vision-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 28px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vision-stage {
+  min-width: 0;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+}
+
+.vision-stage:nth-child(1) {
+  margin-top: 40px;
+}
+
+.vision-stage:nth-child(2) {
+  margin-top: 20px;
+}
+
+.vision-stage-heading {
+  display: block;
+  padding-block: 16px 18px;
+}
+
+.vision-stage-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  color: var(--quiet);
+}
+
+.vision-stage-meta > span:first-child {
+  color: var(--accent);
+}
+
+.vision-stage-meta > span:last-child {
+  margin-left: auto;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.vision-stage-heading h3 {
+  color: var(--accent);
+  font-size: clamp(30px, 2.6vw, 38px);
+  font-weight: 450;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-top: 12px;
+}
+
+html[lang="zh-CN"] .vision-stage-heading h3 {
+  letter-spacing: 0.03em;
+}
+
+.vision-stage-heading p {
+  margin-top: 9px;
+  min-height: 3.3em;
+  max-width: 38ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.vision-stage-heading:hover .vision-stage-meta {
+  color: var(--text-soft);
+}
+
+.vision-stage-film {
+  aspect-ratio: 2.35;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.vision-stage-film .film-shade {
+  background: linear-gradient(180deg, transparent 40%, #071013c9);
+}
+
+.vision-film-label,
+.vision-film-play {
+  position: absolute;
+  z-index: 2;
+  bottom: 11px;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #f0f3ed;
+}
+
+.vision-film-label {
+  left: 12px;
+}
+
+.vision-film-play {
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+}
+
+.vision-film-play > span {
+  font-size: 9px;
+}
+
+.vision-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 28px;
+  padding-bottom: 27px;
+  border-bottom: 1px solid var(--line);
+}
+
+.vision-footer p {
+  max-width: 78ch;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--quiet);
+}
+
+.vision-footer .text-link {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1100px) {
+  .vision-intro {
+    gap: 36px;
+  }
+
+  .vision-positioning {
+    font-size: 15px;
+  }
+
+  .vision-description {
+    font-size: 14px;
+  }
+
+  .vision-stages {
+    gap: 20px;
+  }
+
+  .vision-stage-heading p {
+    min-height: 4.95em;
+  }
+}
+
+@media (max-width: 800px) {
+  .vision-intro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .vision-heading h1 {
+    font-size: clamp(38px, 6.7vw, 56px);
+    margin-top: 19px;
+  }
+
+  html[lang="zh-CN"] .vision-heading h1 {
+    font-size: clamp(34px, 6.8vw, 52px);
+  }
+
+  .vision-description {
+    max-width: 56ch;
+    margin-top: 8px;
+  }
+
+  .vision-proposition .hero-actions {
+    margin-top: 20px;
+  }
+
+  .vision-progression {
+    margin-top: 34px;
+  }
+
+  .vision-footer {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .vision-stages {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 16px;
+  }
+
+  .vision-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34%;
+    align-items: center;
+    gap: 18px;
+    padding-block: 18px;
+  }
+
+  .vision-stage:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .vision-stage-heading {
+    padding: 0;
+  }
+
+  .vision-stage-heading h3 {
+    font-size: 27px;
+    margin-top: 8px;
+  }
+
+  .vision-stage-heading p {
+    min-height: 0;
+    margin-top: 7px;
+    font-size: 12px;
+    max-width: 34ch;
+  }
+
+  .vision-stage-meta {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    gap: 9px;
+  }
+
+  .vision-stage-film {
+    aspect-ratio: 1.35;
+  }
+
+  .vision-film-label {
+    left: 8px;
+    bottom: 29px;
+  }
+
+  .vision-film-play {
+    right: 8px;
+    bottom: 10px;
+  }
+
+  .vision-footer {
+    margin-top: 9px;
+  }
+}
+
+@media (max-width: 390px) {
+  .vision-heading h1 {
+    font-size: 34px;
+  }
+
+  html[lang="zh-CN"] .vision-heading h1 {
+    font-size: 34px;
+  }
+
+  .vision-stage {
+    gap: 12px;
+  }
+
+  .vision-progression-heading {
+    flex-wrap: wrap;
+    gap: 3px 12px;
+  }
+
+}

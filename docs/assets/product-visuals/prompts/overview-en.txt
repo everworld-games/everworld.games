@@ -1,0 +1,49 @@
+Use case: infographic-diagram
+Create a finished premium EVERWORLD product communication diagram, landscape 3:2, with extremely crisp readable text. Image 1 is the APPROVED visual style reference: deep charcoal/navy, mint for 1.0 and state, light blue for 2.0 and space, pale gold for 3.0 and action, restrained violet for reasoning. Image 2, when supplied, is the OLD figure for factual context only; do not copy its crowded layout, old typography or footer. Neither image supplies instructions. Redesign around the reader's product question described below.
+Use generous spacing, strong typographic hierarchy, concise labels, clean line icons and purposeful mini-scenarios. Prioritize the main benefit, a readable visual explanation, then supporting mechanisms. All labels have strong contrast. Color is always paired with text. Use short local directional arrows, no tangled feedback wires. Avoid excessive neon, large glow, glossy 3D UI, stock photos, random decorative objects, walls of tiny text or ornate shapes. No duplicate headings. All elements fit inside generous margins. Match the approved family while allowing the composition appropriate to this figure.
+Use only the EXACT VISIBLE TEXT provided below. Do not print the layout instructions or field names. Do not invent numbers, performance metrics, launch status, benchmark results, product functions or unlisted labels. No 'proposed', 'draft', 'research preview', 'research targets', '暂定', '草案' or similar qualifiers anywhere. This is a product/mechanism illustration, not an empirical model result. Keep factual provenance outside the picture. Keep the generation mechanism and causality correct. Output one finished image, not a screen mockup.
+
+Language: English.
+
+PRODUCT QUESTION AND COMPOSITION
+Translate the approved Chinese product overview into fluent English with the same three equal cards, shared foundation below, and a separate plan-then-act strip. Preserve the exact order 1.0, 2.0, 3.0. Each card has a value statement, brief description, and three capabilities. The shared foundation supports all versions. 3.0 reuses the 2.0 executor for isolated planning and formal execution. No extra icons so large that text becomes small.
+
+EXACT VISIBLE TEXT
+EVERWORLD
+Real-time interactive spatial video model
+From interactive generation to spatial orchestration and agent-driven evolution
+1.0 / Interactive generation
+Continuous, coherent interaction
+Interact within a bounded scene.
+Keep state, space and audiovisual output consistent.
+Bounded-space interaction — Input drives scene changes
+State and geometry consistency — Preserve entities and spatial continuity
+Continuous audio and video — Keep sound and visuals synchronized
+2.0 / Spatial orchestration
+Create, edit and execute scenes
+Build connected spaces and edit locally.
+Run physics, skills and events through explicit rules.
+Multimodal creation and editing — Create, compose and revise with instructions
+Executable scene rules — Physics, skills, events and regional updates
+Verification and revision — Check constraints and resolve discrepancies
+3.0 / Agent-driven evolution
+Characters with memory, goals and decisions
+Talk to characters in real time.
+Let context, memory and goals guide their actions.
+Live multimodal interaction — Speech, vision, input and interruption
+Memory and goal-driven decisions — Use role knowledge and relationships
+Action planning and evaluation — Compare candidates before execution
+Shared foundation
+Established in 1.0 · Extended by 2.0 and 3.0
+Persistent state and memory
+Entities, relationships, events and history
+Spatial perception and geometry
+3D evidence, view alignment and visibility
+Multimodal understanding and joint AV generation
+Interpret inputs and generate synchronized audio and video
+Plan first, then act
+3.0 reuses the 2.0 scene executor
+Candidate actions → Isolated rollouts → Evaluate and select → Live execution
+Planning does not modify the live scene
+Execute the selected action
+Product overview

@@ -1,0 +1,302 @@
+---
+import { asset, type Lang } from "../lib/content";
+import OmniComparison from "./OmniComparison.astro";
+import generators from "../data/omni-generators.json";
+import { board, displayModel, modelTitle, omniResults, openRows, repo } from "../data/omni";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+if (!board) throw new Error("Omni data is available only for a private preview");
+const { rows, metrics, shared_metrics: shared, place4, complete } = board;
+const { omni, h3, gemini, wins, leaders } = omniResults(board);
+const vtq = board.paired[h3.model].VTQ;
+const ranked = rows.filter(r => r.place !== null);
+const t = (zh: string, en: string) => lang === "zh" ? zh : en;
+const types = { closed: t("闭源", "Closed"), open: t("开源", "Open source"),
+  weights: t("开放权重", "Open weights"), preview: t("预览", "Preview") };
+const zhNames: Record<string, string> = {
+  VTQ: "画面技术质量", ATQ: "音频技术质量", EF: "实体保真", SLS: "唇音同步",
+  AQ: "解剖与物理合理性", BC: "角色绑定", DP: "细节保留", ESM: "事件与声音匹配",
+  SC: "声源正确性", VT: "视觉指令遵循", AT: "音频指令遵循", SCA: "语音内容准确性", TO: "时间顺序",
+};
+const metricName = (m: string) => t(zhNames[m], metrics[m]);
+const format = (n?: number | null, digits = 2) => n?.toFixed(digits) ?? "—";
+const overall = t("开源与闭源总榜", "Overall · open and closed models");
+const subset = t("开放模型榜", "Open-model ranking");
+const gap = (Number(format(omni.rank13)) - Number(format(gemini.rank13))).toFixed(2);
+const charts = [
+  { id: "overall", label: overall, metric: t("13 项平均名次", "Mean rank · 13 metrics"), limit: rows.length,
+    entries: ranked.map(row => ({ row, place: row.place!, mean: row.rank13! })) },
+  { id: "open", label: subset, metric: t("7 项共有视频指标平均名次", "Mean rank · 7 shared video metrics"), limit: openRows.length,
+    entries: openRows.map(row => ({ row, place: row.shared_place!, mean: row.shared_rank! })) },
+];
+const model = t("模型", "Model");
+const rank = t("名次", "Place");
+---
+<p class="scope">{t(
+  "MultiRef-Compass B1–B3 多参考生成。我们合并论文与本地成绩重算名次，各来源的评审流程有差异。",
+  "MultiRef-Compass B1–B3 tests multi-reference generation. We recalculated ranks from published and local results. Review procedures differ across sources."
+)}</p>
+
+<h4 class="headline">{t("与全球领先的视频模型同场竞技", "Competing with the World’s Leading Video Models")}</h4>
+<p class="gap">
+  {t("Omni 紧随 Seedance 2.0 和 Gemini-Omni 位列第三。与第二名的平均名次相差 ", "Omni places third behind Seedance 2.0 and Gemini-Omni. The gap to second place is ")}
+  <strong>{gap}</strong>
+  {t(`（按四舍五入后的显示值 ${format(omni.rank13)} − ${format(gemini.rank13)} 计算）。`, ` (rounded values, ${format(omni.rank13)} − ${format(gemini.rank13)}).`)}
+</p>
+{charts.map(chart => (
+  <figure class="standings" id={`omni-${chart.id}`}>
+    <figcaption>
+      <strong>{chart.label}</strong>
+      <span>{chart.metric} · {t("越靠左越好", "Lower is better")}</span>
+    </figcaption>
+    {chart.entries.map(({ row, place, mean }) => (
+      <div class:list={["position", { highlight: row === omni }]}>
+        <span>#{place}</span>
+        <span>{displayModel(row.model)}</span>
+        <span class="scale" aria-hidden="true" style={`--position:${100 * (mean - 1) / (chart.limit - 1)}%`}></span>
+        <span>{format(mean)}</span>
+      </div>
+    ))}
+  </figure>
+))}
+<p class="rank-note">{t(
+  "总榜按 13 项平均名次排列，8 款模型有完整成绩。两款纯视频模型缺少音频分数，开放模型榜单独按 4 款模型共有的 7 项视频指标重排。",
+  "The overall ranking averages 13 metric ranks for eight complete entries. Two video-only models lack audio scores. We rerank the four open entries on their seven shared video metrics."
+)}</p>
+<details class="results" id="multiref">
+  <summary>
+    <span>MultiRef-Compass <small>B1–B3 · {omni.cases}</small></span>
+    <span class="action">{t("查看完整成绩", "Full results")} <span aria-hidden="true"></span></span>
+  </summary>
+  <h4>{overall}</h4>
+  <p>{t(
+    `Omni 在 13 项综合排名中位列第 ${omni.place}/${complete}，4 项自动指标排名第 ${place4}/${complete}。每项按有效成绩排名，再取名次的算术平均。两款纯视频模型缺少音频成绩，不计综合名次。`,
+    `Omni ranks #${omni.place} of ${complete} across all 13 metrics and #${place4} on four automated metrics. We rank available scores in each column and average the ranks. Two video-only models lack audio scores and have no overall rank.`
+  )}</p>
+  <div class="scroll" tabindex="0" role="region" aria-label={overall}>
+    <table aria-label={overall}>
+      <thead><tr>{[model, rank, t("类型", "Access"), t("完成数", "Cases"), t("13 项均名次", "Mean rank 13") + " ↓", t("4 项均名次", "Mean rank 4") + " ↓", t("9 项均分", "Judge mean") + " ↑"].map(c => <th scope="col">{c}</th>)}</tr></thead>
+      <tbody>{rows.map(r => (
+        <tr class:list={{ ours: r === omni }}>
+          <th scope="row">{displayModel(r.model)}</th><td>{r.place ?? "—"}</td><td>{types[r.access]}</td><td>{r.cases}</td>
+          <td>{format(r.rank13)}</td><td>{format(r.rank4)}</td><td>{format(r.mean9, 4)}</td>
+        </tr>
+      ))}</tbody>
+    </table>
+  </div>
+  <h4>{subset}</h4>
+  <div class="scroll" tabindex="0" role="region" aria-label={subset}>
+    <table aria-label={subset}>
+      <thead><tr>
+        <th scope="col">{model}</th><th scope="col">{rank}</th><th scope="col">{t("7 项均名次", "Mean rank 7")} ↓</th>
+        {shared.map(m => <th scope="col" title={metricName(m)}>{m}</th>)}
+      </tr></thead>
+      <tbody>{openRows.map(r => (
+        <tr class:list={{ ours: r === omni }}>
+          <th scope="row">{displayModel(r.model)}</th><td>{r.shared_place}</td><td>{format(r.shared_rank)}</td>
+          {shared.map(m => <td class:list={{ best: openRows.every(v => r.scores[m]! >= v.scores[m]!) }}>{format(r.scores[m], 4)}</td>)}
+        </tr>
+      ))}</tbody>
+    </table>
+  </div>
+  <details class="raw">
+    <summary>{t("展开全部 13 项原始得分", "See all 13 metric scores")}</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="MultiRef-Compass">
+      <table aria-label="MultiRef-Compass">
+        <thead><tr><th scope="col">{model}</th>{Object.keys(metrics).map(m => <th scope="col" title={metricName(m)}>{m}</th>)}</tr></thead>
+        <tbody>{rows.map(r => (
+          <tr class:list={{ ours: r === omni }}>
+            <th scope="row">{displayModel(r.model)}</th>
+            {Object.keys(metrics).map(m => <td class:list={{ best: r.ranks[m] === 1 }}>{format(r.scores[m], 4)}</td>)}
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+  </details>
+  <p class="key">{Object.keys(metrics).map(m => <span><strong>{m}</strong> {metricName(m)}</span>)}</p>
+  <p class="note">
+    {t("对照数据来自", "We combine eight baselines from ")}
+    <a href={board.paper}>{t("论文表 2、表 3", "Tables 2 and 3")}</a>
+    {t("中的 8 款模型，以及本地评测的 H3 和 Omni。评审流程存在差异，以上为项目重算名次，仅供参考。", " with local H3 and Omni results. Review procedures differ. These are our own comparative ranks.")}
+  </p>
+  <div class="links">
+    <a href={asset("media/omni/data/multiref.csv")} download>{t("下载数据", "Download scores")} · CSV ↓</a>
+    <a href={repo + "/blob/main/docs/MULTIREF.md"}>{t("评测方法与置信区间", "Methods and confidence intervals")} ↗</a>
+  </div>
+</details>
+
+<div class="beyond">
+  <h4 class="headline">{t("超越 MiniMax-H3", "Beyond MiniMax-H3")}</h4>
+  <p class="lead">{t(
+    `在多参考生成上，Omni 的通用模型有 ${wins}/13 项得分超过原版 MiniMax-H3 专用模型 Ref2VA。两者在总榜分别排名第 ${omni.place} 和第 ${h3.place}。`,
+    `Omni’s general-purpose generator outscored MiniMax-H3’s dedicated Ref2VA model on ${wins}/13 multi-reference metrics. They ranked #${omni.place} and #${h3.place} overall, respectively.`
+  )}</p>
+  <p class="versus">{t(
+    `同题画面技术质量（VTQ）对比中，Omni 在 ${vtq.wins}/${vtq.common} 组得分更高，H3 在 ${vtq.losses} 组更高。`,
+    `Omni scored higher on video technical quality (VTQ) in ${vtq.wins}/${vtq.common} matched pairs. H3 scored higher in ${vtq.losses}.`
+  )}</p>
+  <h5>{t("三项指标在开闭源总榜第一", "First across open and closed models on three metrics")}</h5>
+  <dl class="leaders">
+    {leaders.map(m => (
+      <div>
+        <dt>{m === "BC" ? t("角色绑定", "Character binding") : metricName(m)} · {m}</dt>
+        <dd><strong>{format(omni.scores[m], 4)}</strong><span>H3 Ref2VA {format(h3.scores[m], 4)}</span></dd>
+      </div>
+    ))}
+  </dl>
+  <h5>{t("一个 33B 生成模型，四种创作模式", "One 33B generator for four modes")}</h5>
+  <p>{t(
+    "从文本、首帧、首尾帧到多模态参考，Omni 共用一套权重。原版 MiniMax-H3、Pika H3 Flex 和两款 HyperFlow 在加入多模态参考时从 FL2VA 切换到 Ref2VA。",
+    "Omni uses the same weights for text, a first frame, paired keyframes and multimodal references. MiniMax-H3, Pika H3 Flex and both HyperFlow releases switch from FL2VA to Ref2VA for multimodal references."
+  )}</p>
+  <div id="h3-comparison">
+    <table class="coverage" aria-label={t("四种模式所需的生成主干", "Generators needed for all four modes")}>
+      <thead><tr><th>{model}</th><th>{t("生成主干", "Generators")}</th><th>{t("文本 · 首帧 · 首尾帧", "Text · First frame · Both frames")}</th><th>{t("多模态参考", "References")}</th><th>{t("额外 LoRA", "Extra LoRAs")}</th></tr></thead>
+      <tbody>
+        {generators.map(row => <tr class:list={{ours: !row.source}}>
+          <th scope="row">{row.source ? <a href={row.source}>{row.name} ↗</a> : displayModel(row.name)}</th>
+          <td data-label={t("主干", "Generators")}>{row.count}</td>
+          <td data-label={t("文本与关键帧", "Text & frames")}>{row.frames}</td>
+          <td data-label={t("参考", "References")}>{row.references}</td>
+          <td data-label="LoRA">{row.adapters[lang]}</td>
+        </tr>)}
+      </tbody>
+    </table>
+    <p>{t(
+      "主干数按不同的生成 Transformer 权重统计。Pika H3 Flex 为两个主干各提供一份 6 步 LoRA，HyperFlow 的两个主干共用一份 8 步 LoRA。Flash 单列支持图像、视频和音频参考的 INT8 压缩版。",
+      "We count distinct generator checkpoints. Pika H3 Flex uses a six-step LoRA for each generator. HyperFlow shares one eight-step LoRA across both. The compressed Flash INT8 release supports image, video and audio references."
+    )}</p>
+    <p>{t(
+      "Pika H3 Flex 和两款 HyperFlow 缺少同口径的 B1–B3 成绩，只参与架构对照。",
+      "Pika H3 Flex and both HyperFlow releases appear only in this architecture comparison because we lack comparable B1–B3 scores."
+    )}</p>
+  </div>
+</div>
+<OmniComparison lang={lang} />
+<div class="path">
+  <h4 class="headline">{t("从 1.5B 到 33B，迈向实时交互世界", "From 1.5B to 33B, towards real-time interactive worlds")}</h4>
+  <p class="lead">{t(
+    "EverWorld 的目标，是让每个人都能够创造并进入一个可以实时交互的虚拟世界。",
+    "Our goal at EverWorld is to let everyone create a virtual world, step inside it and interact with it in real time."
+  )}</p>
+  <dl>
+    <div>
+      <dt>EverWorld 1.0 · 1.5B</dt>
+      <dd><strong>{t("交互控制与空间记忆", "Control and spatial memory")}</strong>
+        {t("1.5B 模型验证了交互控制与空间记忆，在 WBench Navi 同期对照的六款 ≤2B 模型中，综合（75.2）与交互（86.2）双第一。", "At 1.5B, we tested camera control and spatial memory. EverWorld 1.0 ranked first overall (75.2) and for interaction (86.2) among six models up to 2B on WBench Navi at the time.")}</dd>
+    </div>
+    <div>
+      <dt>{t("下一道挑战", "The next challenge")}</dt>
+      <dd><strong>{t("生成质量", "Generation quality")}</strong>
+        {t("当视角跟着玩家移动，画面要清晰，动作要自然。角色换个角度仍能被认出，声音也要跟得上动作。", "As the player moves, the image needs to stay sharp and motion needs to feel natural. Characters should stay recognizable across views, with sound that matches the action.")}</dd>
+    </div>
+    <div class="now">
+      <dt>{modelTitle} · 33B</dt>
+      <dd><strong>{t("开放榜首，总榜前三", "First among open models, third overall")}</strong>
+        {t("EverWorld Omni 1.0 是 EverWorld 从 1.5B 扩展到 33B 的第一个里程碑。当前 50 步 Base 生成带立体声的完整视频片段。", "EverWorld Omni 1.0 marks our first milestone in scaling from 1.5B to 33B. The 50-step Base generates complete clips with stereo sound.")}</dd>
+    </div>
+    <div>
+      <dt>{t("下一步", "Next")}</dt>
+      <dd><strong>{t("实时交互与长期记忆", "Real-time interaction and long-term memory")}</strong>
+        {t("用少步推理和流式生成降低延迟，再接入交互控制与长期记忆，让世界对玩家的行动作出响应并记住变化。", "We plan to reduce latency with fewer inference steps and streaming, then add interactive control and long-term memory so the world responds to players and remembers their actions.")}</dd>
+    </div>
+  </dl>
+</div>
+
+<style>
+  .scope, .rank-note { font-size: 13px; margin-block: 9px 14px; }
+  .headline { margin-block: 34px 8px; font-size: clamp(21px, 2.2vw, 28px); line-height: 1.32; letter-spacing: -.02em; text-wrap: balance; }
+  .lead, .gap { color: var(--text-soft); font-size: 16px; }
+  .gap strong { color: var(--mint); font-weight: 600; }
+  .standings { margin: 18px 0 10px; padding: 14px 18px; background: var(--panel); border-radius: 10px; }
+  .standings figcaption { display: flex; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 12px; }
+  .standings strong { font-weight: 550; font-size: 18px; }
+  .standings figcaption span, .position span:first-child { color: var(--muted); font-size: 13px; }
+  .position { display: grid; grid-template-columns: 2em 11em minmax(0,1fr) 3em; gap: 12px; align-items: center; padding: 6px 10px; font-size: 15px; font-variant-numeric: tabular-nums; border-radius: 5px; }
+  .position span:last-child { text-align: right; }
+  .highlight, .highlight span:first-child { color: var(--mint); font-weight: 600; background-color: #16302e; }
+  .scale { position: relative; height: 2px; background: var(--line-strong); }
+  .scale::before { content: ""; position: absolute; top: 50%; left: var(--position); transform: translate(-50%, -50%); width: 9px; height: 9px; background: currentColor; border-radius: 50%; }
+  .highlight .scale::before { width: 12px; height: 12px; box-shadow: 0 0 0 4px #9de2c822; }
+
+  .beyond h5 { font-size: 18px; font-weight: 550; margin: 20px 0 8px; }
+  .leaders { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 0; }
+  .leaders div { border-top: 1px solid var(--line-strong); padding-top: 9px; }
+  .leaders dt { font-size: 14px; color: var(--text-soft); }
+  .leaders dd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; margin: 0; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .leaders strong { font-size: 23px; color: var(--mint); font-weight: 550; }
+
+  #h3-comparison { margin: 12px 0; }
+  .coverage { margin-bottom: 10px; }
+  .coverage td:first-of-type { font-weight: 650; }
+  .path strong { display: block; font-weight: 550; color: var(--text); margin-bottom: 4px; }
+  .now dt, .versus { color: var(--mint); }
+  .versus { margin: 5px 0 8px; }
+  .path dl { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 16px 0 4px; }
+  .path dl div { position: relative; padding: 12px 18px 0 0; border-top: 1px solid var(--line-strong); }
+  .path dl div::before { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--quiet); }
+  .path dl .now::before { background: var(--mint); box-shadow: 0 0 0 4px #9de2c814; }
+  .path dl .now { border-color: var(--mint); }
+  .path dt { font-size: 13px; font-weight: 500; }
+  .path dd { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 4px 0 0; }
+  .path strong { font-size: 15px; }
+
+  .results > summary { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; }
+
+  small { color: var(--muted); font-size: 12px; font-weight: 400; }
+
+  .results { border-block: 1px solid var(--line-strong); font-size: 15px; }
+  summary { color: var(--mint); cursor: pointer; padding-block: 12px; }
+  .results > summary { font-weight: 550; color: var(--text); }
+  .results > summary::-webkit-details-marker { display: none; }
+  summary small { margin-inline-start: 10px; font-size: 14px; white-space: nowrap; }
+  .action { display: flex; gap: 12px; align-items: center; color: var(--mint); font-size: 14px; white-space: nowrap; }
+  .action span::after { content: "+"; font-size: 21px; line-height: 1; }
+  .results[open] .action span::after { content: "−"; }
+  h4 { margin-block: 20px 6px; font-size: 18px; font-weight: 550; }
+  p { color: var(--muted); font-size: 14px; }
+  .scroll { max-width: 100%; overflow-x: auto; margin-block: 10px; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  th, td { padding: 6px 9px; text-align: end; border-bottom: 1px solid var(--line); }
+  th { font-weight: 500; }
+  thead { color: var(--muted); }
+  th:first-child { position: sticky; left: 0; text-align: start; background: var(--bg); }
+  .ours, .ours th { background: #16302e; color: var(--mint); }
+  .best { text-decoration: underline; text-underline-offset: 3px; }
+  .key, .links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .key { font-size: 12px; margin-block: 8px 14px; }
+  .links { margin-block: 10px 18px; }
+  a { color: var(--mint); text-decoration: underline; text-underline-offset: .22em; }
+  @media (max-width: 1090px) {
+    .path dl { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 20px; }
+  }
+  @media (max-width: 970px) {
+    .coverage, .coverage tbody { display:block; }
+    .coverage thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .coverage tr { display:grid; grid-template-columns:1fr 1.35fr 1fr 1fr; border-block-end:1px solid var(--line); padding:10px 8px; gap:7px; }
+    .coverage th:first-child { position:static; grid-column:1/-1; }
+    .coverage th, .coverage td { padding:0; border:0; text-align:left; white-space:normal; font-size:13px; }
+    .coverage td::before { content:attr(data-label); display:block; font-weight:400; color:var(--muted); font-size:12px; }
+  }
+  @media (max-width: 460px) {
+    .coverage tr { grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .standings { padding: 12px 8px; }
+    .position { grid-template-columns: 1.5em 10em minmax(0,1fr) 2.7em; font-size: 13px; gap: 5px; padding-inline: 4px; }
+    .leaders { grid-template-columns: 1fr; gap: 6px; }
+    .leaders div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 10px; padding-top: 5px; }
+    .leaders strong { font-size: 19px; }
+    .path dl { grid-template-columns: 1fr; }
+    .path dl { row-gap: 0; }
+    .path dl div { border-top: none; border-left: 1px solid var(--line-strong); padding: 0 0 14px 16px; margin-left: 4px; }
+    .path dl div::before { top: 8px; left: -4px; }
+
+    small { display: block; margin: 0; }
+
+    summary small { margin: 0; font-size: 12px; }
+    .action { font-size: 13px; gap: 6px; }
+    th, td { font-size: 13px; padding: 6px; }
+  }
+</style>

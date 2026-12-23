@@ -1,0 +1,32 @@
+---
+import { content, localize, type Lang } from "../lib/content";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const recipe = content.objectRecipe;
+---
+
+<section class="object-recipe" aria-labelledby="object-recipe-title">
+  <div class="mechanism-intro">
+    <p class="eyebrow">INSTANT 3D OBJECT + SCENE SIMULATION</p>
+    <h3 id="object-recipe-title">{localize(recipe.title, lang)}</h3>
+    <p>{localize(recipe.description, lang)}</p>
+  </div>
+  <div class="recipe-identity">
+    <span class="recipe-object-id">sword-01</span>
+    <span>{lang === "en" ? "One executable generation recipe" : "同一份可执行生成配方"}</span>
+  </div>
+  <div class="recipe-grid">
+    {recipe.parts.map((part, index) => (
+      <article>
+        <span class="mechanism-index">0{index + 1}</span>
+        <h4>{localize(part.title, lang)}</h4>
+        <p>{localize(part.description, lang)}</p>
+      </article>
+    ))}
+  </div>
+  <div class="recipe-flows">
+    <p><strong>{lang === "en" ? "Create" : "创建"}</strong><span>{localize(recipe.creation, lang)}</span></p>
+    <p><strong>{lang === "en" ? "Run" : "运行"}</strong><span>{localize(recipe.runtime, lang)}</span></p>
+  </div>
+  <p class="mechanism-note">{localize(recipe.note, lang)}</p>
+</section>

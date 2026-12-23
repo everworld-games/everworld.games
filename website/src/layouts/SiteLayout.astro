@@ -1,0 +1,154 @@
+---
+import "../styles/site.css";
+import "@fontsource-variable/inter/index.css";
+import "@fontsource-variable/noto-sans-sc/index.css";
+import "../styles/typography.css";
+import { asset, graphic, page, github, ui, content, localize, type Lang } from "../lib/content";
+interface Props {
+  lang: Lang;
+  title?: string;
+  guide?: boolean;
+}
+const { lang, title, guide = false } = Astro.props;
+const alternate: Lang = lang === "en" ? "zh" : "en";
+const suffix = guide ? "guide/" : "";
+const canonical = new URL(page(lang, suffix), Astro.site);
+---
+
+<!doctype html>
+<html lang={lang === "zh" ? "zh-CN" : "en"} data-language={lang} data-roadmap-revision={content.designRevision}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1114" />
+    <title>{title ?? ui("pageTitle", lang)}</title>
+    <meta name="description" content={ui("pageDescription", lang)} />
+    <link rel="canonical" href={canonical} />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href={new URL(page("en", suffix), Astro.site)}
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href={new URL(page("zh", suffix), Astro.site)}
+    />
+    <link rel="icon" type="image/svg+xml" href={asset("favicon.svg")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title ?? ui("pageTitle", lang)} />
+    <meta property="og:description" content={ui("pageDescription", lang)} />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:image"
+      content={new URL(graphic(localize(content.brand.cover, lang)), Astro.site)}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{ui("skip", lang)}</a>
+    <header class="site-header">
+      <div class="header-inner shell">
+        <a class="wordmark" href={page(lang)} aria-label="EverWorld">
+          <img class="brand-icon" src={asset("brand/everworld-mark.svg")} width="32" height="32" alt="" />
+          <span>EverWorld</span>
+        </a>
+        <nav
+          id="main-nav"
+          class="main-nav"
+          aria-label={lang === "en" ? "Main navigation" : "主导航"}
+        >
+          <a href={`${page(lang)}#vision`}>{ui("navVision", lang)}</a>
+          <a href={`${page(lang)}#applications`}>{ui("navApplications", lang)}</a>
+          <a href={`${page(lang)}#versions`}>{ui("navVersions", lang)}</a>
+          <a href={`${page(lang)}#architecture`}
+            >{ui("navArchitecture", lang)}</a
+          >
+          <a href={`${page(lang)}#join`}>{ui("navResearch", lang)}</a>
+        </nav>
+        <div class="header-actions">
+          <a
+            class="language-switch"
+            href={page(alternate, suffix)}
+            data-language-switch
+            hreflang={alternate === "zh" ? "zh-CN" : "en"}
+            >{alternate === "zh" ? "中文" : "EN"}</a
+          >
+          <a
+            class="repository-link"
+            href={github()}
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+          <button
+            class="menu-toggle"
+            aria-controls="main-nav"
+            aria-expanded="false"
+            type="button">{lang === "en" ? "Menu" : "菜单"}</button
+          >
+        </div>
+      </div>
+    </header>
+    <main id="main-content"><slot /></main>
+    <footer class="site-footer shell">
+      <div class="footer-top">
+        <a class="wordmark" href={page(lang)}
+          ><img class="brand-icon" src={asset("brand/everworld-mark.svg")} width="32" height="32" alt="" />EverWorld</a
+        ><p>{ui("footerTag", lang)}</p>
+      </div>
+      <div class="footer-bottom">
+        <p>{ui("sourceNote", lang)}</p><a
+          href={github()}
+          target="_blank"
+          rel="noopener noreferrer">{ui("repoAccess", lang)} ↗</a>
+      </div>
+    </footer>
+    <dialog
+      id="film-dialog"
+      aria-labelledby="film-title"
+      aria-describedby="film-description"
+    >
+      <div class="film-dialog-body">
+        <div class="dialog-heading">
+          <span></span><button
+            id="film-close"
+            class="close-button"
+            type="button"
+            aria-label={ui("close", lang)}
+            ><span>{ui("close", lang)}</span><span aria-hidden="true">×</span
+            ></button>
+        </div>
+        <h2 id="film-title"></h2>
+        <p id="film-description"></p>
+        <video
+          id="film-video"
+          controls
+          playsinline
+          preload="none"
+          muted
+          aria-label={ui("watchFilm", lang)}></video>
+        <p id="film-error" role="alert" hidden></p>
+        <p class="dialog-note">{ui("sound", lang)}</p>
+        <details class="production-note">
+          <summary>{ui("productionLabel",lang)}</summary>
+          <p>{ui("productionNote",lang)}</p>
+          <p id="film-mechanism"></p>
+        </details>
+      </div>
+    </dialog>
+    <dialog id="diagram-dialog" aria-labelledby="diagram-title">
+      <div class="diagram-toolbar">
+        <h2 id="diagram-title"></h2>
+        <div>
+          <button id="diagram-zoom" type="button" aria-pressed="false">{lang === "zh" ? "放大查看" : "Zoom in"}</button>
+          <button id="diagram-close" type="button" aria-label={lang === "zh" ? "关闭图片" : "Close image"}>{lang === "zh" ? "关闭" : "Close"} <span aria-hidden="true">×</span></button>
+        </div>
+      </div>
+      <div class="diagram-viewport"><img id="diagram-image" alt="" /></div>
+    </dialog>
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>

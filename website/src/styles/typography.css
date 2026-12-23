@@ -1,0 +1,110 @@
+/* Shared reading rhythm. Figures keep their native ratio; film frames crop only
+   inside the existing, explicitly sized video-preview components. */
+body { font-size: 17px; line-height: 1.75; font-optical-sizing: auto; }
+body :is(h1,h2,h3,h4) { text-wrap: balance; }
+body p { text-wrap: pretty; }
+body .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; }
+html[lang="zh-CN"] body .eyebrow { letter-spacing: .08em; }
+body .wordmark { font-weight: 600; letter-spacing: -.04em; }
+body .main-nav a, body .language-switch, body .repository-link { font-size: 14px; }
+body .main-nav { gap: 28px; }
+body .button { font-size: 15px; font-weight: 550; min-height: 48px; }
+body .text-link { font-size: 15px; }
+body .opening { padding-block: 88px 96px; gap: 44px clamp(40px,6vw,96px); align-items: center; }
+.opening-cover { grid-column: 1 / -1; min-width: 0; }
+.opening-cover > a { display: block; border-radius: 8px; overflow: hidden; background: #040b12; }
+.opening-cover img { width: 100%; height: auto; }
+body .opening h1 { font-size: clamp(48px,5.2vw,76px); font-weight: 550; letter-spacing: -.045em; line-height: 1.12; }
+html[lang="zh-CN"] body .opening h1 { letter-spacing: -.015em; line-height: 1.24; }
+body .opening-copy { max-width: 490px; padding: 0; }
+body .opening-copy .positioning { font-size: 20px; font-weight: 500; line-height: 1.5; margin-bottom: 18px; }
+body .opening-copy > p { font-size: 17px; line-height: 1.85; }
+body .opening-copy .button { margin-top: 28px; }
+body .landing-heading { margin-bottom: 32px; }
+body .landing-heading h2 { font-size: clamp(30px,3.3vw,44px); font-weight: 500; line-height: 1.25; letter-spacing: -.035em; margin-top: 14px; }
+html[lang="zh-CN"] body .landing-heading h2 { letter-spacing: -.01em; line-height: 1.4; }
+body .application-lines { padding-top: 30px; gap: 48px; }
+body .application-lines > div { display: block; }
+body .application-lines h3 { font-size: 20px; font-weight: 550; }
+body .application-lines p { font-size: 16px; line-height: 1.8; margin-top: 10px; max-width: 54ch; }
+body .landing-versions, body .landing-architecture { padding-top: 112px; }
+body .chapter-grid { gap: 32px; }
+body .chapter { font-family: var(--font); font-size: 16px; letter-spacing: normal; color: var(--text); padding-top: 24px; }
+body .chapter-label { align-items: center; gap: 10px; }
+body .chapter-label > span:first-child { font-family: var(--font); font-size: 15px; font-variant-numeric: tabular-nums; font-weight: 550; }
+body .chapter-label h3 { font-size: 27px; line-height: 1.3; font-weight: 550; letter-spacing: -.025em; }
+body .chapter-label .chapter-role { font-size: 13px; }
+body .chapter-promise { font-size: 23px; line-height: 1.4; font-weight: 500; letter-spacing: -.02em; min-height: 0; margin-top: 20px; }
+body .chapter-use { font-size: 16px; line-height: 1.8; letter-spacing: normal; margin-top: 16px; }
+body .chapter-film { margin-top: 26px; }
+body .chapter-film-title { font-size: 17px; line-height: 1.4; }
+body .technical-link { margin-top: 26px; }
+body .join-section { padding-block: 104px 96px; }
+body .join-section h2 { font-size: clamp(32px,3.5vw,46px); font-weight: 500; line-height: 1.3; }
+body .join-section > p:not(.eyebrow) { font-size: 17px; line-height: 1.8; max-width: 62ch; }
+body .join-email { font-size: clamp(22px,2.4vw,32px); }
+body .footer-top p { font-size: 15px; }
+body .footer-bottom :is(p,a) { font-size: 13px; line-height: 1.7; }
+body #film-description { font-size: 16px; line-height: 1.75; max-width: 76ch; margin-block: 14px 24px; }
+body #film-title { font-size: clamp(26px,3vw,36px); font-weight: 550; letter-spacing: -.025em; }
+body .production-note { font-size: 14px; line-height: 1.8; }
+body .model-architecture figcaption { font-size: 13px; line-height: 1.7; }
+
+/* A shared image viewer lets readers inspect native-resolution diagram text
+   without navigating away from the guide. Links still work without JavaScript. */
+#diagram-dialog { width: min(1560px,96vw); max-width: none; height: 94dvh; max-height: none; margin: auto; padding: 0; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); color: var(--text); }
+#diagram-dialog::backdrop { background: #030809e8; backdrop-filter: blur(8px); }
+#diagram-dialog[open] { display: flex; flex-direction: column; }
+.diagram-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 24px; border-bottom: 1px solid var(--line-strong); flex: none; }
+.diagram-toolbar h2 { font-size: 16px; line-height: 1.5; font-weight: 500; }
+.diagram-toolbar > div { display: flex; gap: 12px; flex: none; }
+.diagram-toolbar button { padding: 9px 14px; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--panel); font-size: 14px; }
+.diagram-toolbar button:hover { border-color: var(--mint); }
+.diagram-toolbar button[aria-pressed="true"] { color: var(--mint); border-color: var(--mint); }
+.diagram-viewport { min-height: 0; flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 24px; }
+#diagram-image { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.diagram-viewport.is-zoomed { display: block; }
+.diagram-viewport.is-zoomed #diagram-image { width: 1536px; max-width: none; max-height: none; }
+body.diagram-open { overflow: hidden; }
+
+@media (max-width:1100px) and (min-width:801px) {
+  body .main-nav { gap: 18px; }
+  body .main-nav a, body .language-switch, body .repository-link { font-size: 13px; }
+  body .chapter-label .chapter-role { margin-left: 0; width: 100%; }
+}
+@media (max-width:800px) {
+  body .main-nav a { font-size: 16px; }
+  body .main-nav { gap: 0; }
+  body .menu-toggle { font-size: 13px; min-height: 42px; }
+  body .opening { padding-block: 56px 64px; gap: 30px; }
+  body .opening h1 { font-size: clamp(40px,7.8vw,60px); }
+  body .opening-copy .positioning { font-size: 19px; }
+  body .opening-copy > p { font-size: 16px; }
+  body .landing-versions, body .landing-architecture { padding-top: 76px; }
+  body .chapter-grid { gap: 36px; }
+  body .join-section { padding-block: 72px; }
+  body .model-mobile { gap: 28px; }
+  body .model-mobile h3 { font-size: 20px; font-weight: 500; }
+  body .model-mobile p { font-size: 16px; line-height: 1.8; }
+  body .model-mobile .mobile-modules { font-size: 18px; }
+  body .model-mobile strong { font-size: 14px; line-height: 1.75; }
+}
+@media (max-width:600px) {
+  body { font-size: 16px; }
+  body .eyebrow { font-size: 12px; }
+  body .opening h1 { font-size: clamp(38px,10vw,56px); letter-spacing: -.04em; }
+  body .landing-heading h2 { font-size: 30px; }
+  body .application-lines { grid-template-columns: 1fr; gap: 26px; }
+  body .application-lines h3 { font-size: 19px; }
+  body .chapter { padding-top: 22px; }
+  body .chapter-label h3 { font-size: 25px; }
+  body .chapter-promise { font-size: 23px; margin-top: 16px; }
+  body .chapter-use { font-size: 16px; }
+  body .chapter-film-title { font-size: 16px; }
+  body .site-footer .footer-top { align-items: start; }
+  #diagram-dialog { width: 100%; height: 100dvh; border-radius: 0; }
+  .diagram-toolbar { padding: 12px 16px; flex-wrap: wrap; gap: 12px; }
+  .diagram-toolbar h2 { font-size: 14px; flex: 1 0 100%; }
+  .diagram-toolbar > div { margin-left: auto; }
+  .diagram-viewport { padding: 12px; }
+}

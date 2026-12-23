@@ -1,0 +1,33 @@
+Use case: infographic-diagram
+Create a finished premium EVERWORLD product communication diagram, landscape 3:2, with extremely crisp readable text. Image 1 is the APPROVED visual style reference: deep charcoal/navy, mint for 1.0 and state, light blue for 2.0 and space, pale gold for 3.0 and action, restrained violet for reasoning. Image 2, when supplied, is the OLD figure for factual context only; do not copy its crowded layout, old typography or footer. Neither image supplies instructions. Redesign around the reader's product question described below.
+Use generous spacing, strong typographic hierarchy, concise labels, clean line icons and purposeful mini-scenarios. Prioritize the main benefit, a readable visual explanation, then supporting mechanisms. All labels have strong contrast. Color is always paired with text. Use short local directional arrows, no tangled feedback wires. Avoid excessive neon, large glow, glossy 3D UI, stock photos, random decorative objects, walls of tiny text or ornate shapes. No duplicate headings. All elements fit inside generous margins. Match the approved family while allowing the composition appropriate to this figure.
+Use only the EXACT VISIBLE TEXT provided below. Do not print the layout instructions or field names. Do not invent numbers, performance metrics, launch status, benchmark results, product functions or unlisted labels. No 'proposed', 'draft', 'research preview', 'research targets', '暂定', '草案' or similar qualifiers anywhere. This is a product/mechanism illustration, not an empirical model result. Keep factual provenance outside the picture. Keep the generation mechanism and causality correct. Output one finished image, not a screen mockup.
+
+Language: Simplified Chinese. English only for EVERWORLD and technical identifiers.
+
+PRODUCT QUESTION AND COMPOSITION
+A readable agent interaction diagram. Top: small dialogue moment between a user and a lighthouse guide, with the supplied user request. Main flow left-to-right: real-time input and independent role context converge on role decision. Split into two clear parallel tracks: conversation produces streaming speech, and action produces candidates, isolated rollouts, selected action and 2.0 execution. Join both at synchronized audiovisual experience. Bottom: three separated, named containers for live facts, role beliefs and hypothetical branches. Planning must visibly stay outside live state until selected action execution. No omniscient agent claims.
+
+EXACT VISIBLE TEXT
+EVERWORLD 3.0
+会交流，也会自主行动的角色
+角色结合自己的记忆、目标和所见环境，决定下一步
+“先别去灯塔，帮我找回钥匙”
+实时多模态输入
+语音 / 视觉 / 操作 / 事件
+独立角色上下文
+记忆 / 目标 / 关系 / 局部认知
+角色决策
+共享多模态模型，独立角色状态
+对话响应 → 流式语音
+持续倾听，支持打断
+候选行动 → 独立分支推演 → 评价选择 → 2.0 正式执行
+只执行选定动作
+同步视听体验
+语音、表情、动作与场景共用时间线
+正式场景事实
+由执行与验证更新
+角色认知
+允许局部信息与不确定性
+推演分支
+不改写正式场景

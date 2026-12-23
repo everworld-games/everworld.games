@@ -1,0 +1,83 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import ObjectRecipe from "../../components/ObjectRecipe.astro";
+import LiveInteraction from "../../components/LiveInteraction.astro";
+import DiagramFigure from "../../components/DiagramFigure.astro";
+import VisionEn from "../../../../docs/vision.md";
+import VisionZh from "../../../../docs/vision.zh-CN.md";
+import "../../styles/guide.css";
+import { page, ui, stages, graphic, github, localize, type Lang } from "../../lib/content";
+import { technicalFigures } from "../../lib/technical-figures";
+export function getStaticPaths() { return ["en", "zh"].map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const Content = lang === "en" ? VisionEn : VisionZh;
+const t = (en: string, zh: string) => lang === "zh" ? zh : en;
+const names = { v1: t("Interactive generation", "交互生成"), v2: t("Spatial orchestration", "空间编排"), v3: t("Agent evolution", "智能体演化") };
+---
+<SiteLayout lang={lang} title={`${ui("guideTitle", lang)} — EverWorld`} guide>
+  <div class="shell guide-shell">
+    <a class="text-link guide-back" href={page(lang)}>← {ui("back", lang)}</a>
+    <div class="guide-layout">
+      <aside class="guide-sidebar">
+        <nav class="guide-toc" aria-label={t("On this page", "本页目录")}>
+          <p>{t("ON THIS PAGE", "本页目录")}</p>
+          <a href="#guide-overview" data-guide-link="guide-overview">{t("Overview", "愿景与路线")}</a>
+          {stages.map(stage => <a href={`#architecture-${stage.id}`} data-guide-link={`architecture-${stage.id}`}><span>{stage.version}</span>{names[stage.id]}</a>)}
+          <a href="#core-mechanisms" data-guide-link="core-mechanisms">{t("Core mechanisms", "核心机制图解")}</a>
+          <a href="#further-reading" data-guide-link="further-reading">{t("Further reading", "继续阅读")}</a>
+        </nav>
+      </aside>
+      <article class="guide-main">
+        <header id="guide-overview" class="guide-intro" data-guide-section>
+          <p class="eyebrow">EVERWORLD / {t("THE GUIDE", "产品与技术指南")}</p>
+          <div class="prose"><Content /></div>
+        </header>
+        {stages.map((stage) => <section id={`architecture-${stage.id}`} class={`guide-technical theme-${stage.accent}`} data-guide-section aria-labelledby={`title-${stage.id}`}>
+          <header class="guide-section-heading">
+            <p class="eyebrow"><span class="guide-version">{stage.version}</span>{t("CAPABILITIES & ARCHITECTURE", "产品能力与技术架构")}</p>
+            <h2 id={`title-${stage.id}`}>{localize(stage.subtitle,lang)}</h2>
+            <p class="guide-stage-summary">{localize(stage.description,lang)}</p>
+          </header>
+          <DiagramFigure src={graphic(`diagrams/architecture-${stage.id}-${lang}.webp`)} title={`${stage.version} · ${names[stage.id]}`} description={stage.architecture.map(x=>localize(x,lang)).join(' · ')} lang={lang} />
+          <div class="guide-capabilities">
+            <h3>{t("What makes it work", "能力如何实现")}</h3>
+            <dl class="feature-list">
+              {stage.features.map((feature, index) => <div>
+                <dt><span class="feature-index">0{index + 1}</span>{localize(feature.title,lang)}</dt>
+                <dd>{localize(feature.optimization,lang)}</dd>
+              </div>)}
+            </dl>
+          </div>
+          <div class="guide-model-focus"><h3>{t("Model focus", "模型重点")}</h3><p>{localize(stage.modelFocus,lang)}</p></div>
+          {stage.id==='v2' && <ObjectRecipe lang={lang} />}
+          {stage.id==='v3' && <LiveInteraction lang={lang} />}
+        </section>)}
+        <section id="core-mechanisms" class="guide-mechanisms" data-guide-section aria-labelledby="mechanisms-title">
+          <header class="guide-section-heading">
+            <p class="eyebrow">{t("A CLOSER LOOK", "深入理解")}</p>
+            <h2 id="mechanisms-title">{t("Inside the shared foundation", "共享底座如何工作")}</h2>
+            <p class="guide-stage-summary">{t("Explore the mechanisms behind coherent interaction, persistent memory and continuous generation.", "从连贯交互、持久记忆到连续生成，按你关心的问题展开图解。")}</p>
+          </header>
+          <div class="mechanism-library">
+            {technicalFigures.map((figure, index) => <details id={`mechanism-${figure.id}`} class="mechanism-figure">
+              <summary><span class="mechanism-number">0{index + 1}</span><span>{localize(figure.title,lang)}</span><span class="mechanism-toggle" aria-hidden="true">+</span></summary>
+              <div class="mechanism-body">
+                <p>{localize(figure.description,lang)}</p>
+                <DiagramFigure src={graphic(`diagrams/mechanism-${figure.file}.webp`)} title={localize(figure.title,lang)} description={localize(figure.description,lang)} lang={lang} englishArtwork />
+              </div>
+            </details>)}
+          </div>
+        </section>
+        <section id="further-reading" class="guide-reading" data-guide-section aria-labelledby="reading-title">
+          <p class="eyebrow">{t("EXPLORE FURTHER", "继续阅读")}</p>
+          <h2 id="reading-title">{t("From the experience to the details", "从产品体验，走向实现细节")}</h2>
+          <div class="reading-links">
+            <a href={github(lang === "zh" ? "README.zh-CN.md" : "README.md")}><strong>{t("Project overview", "项目总览")}</strong><span>{t("Full roadmap and implementation context", "完整路线、研发重点与实现背景")}</span><span aria-hidden="true">↗</span></a>
+            <a href={github("docs/architecture.md")}><strong>{t("Architecture atlas", "详细架构文档")}</strong><span>{t("Algorithms, interfaces and state contracts", "算法、接口与状态约定")}</span><span aria-hidden="true">↗</span></a>
+            <a href={github("docs/status.md")}><strong>{t("Release status", "发布状态")}</strong><span>{t("Current implementation and evaluation evidence", "当前实现进展与评测证据")}</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+</SiteLayout>

@@ -1,0 +1,18 @@
+---
+const english = new URL("/en/omni/", Astro.site);
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EverWorld Omni 1.0 · 33B Multimodal Video</title>
+<link rel="canonical" href={english} />
+<meta name="description" content="Explore EverWorld Omni 1.0, a 33B multimodal video foundation model. Compare synchronized examples and benchmark scores."/>
+<meta property="og:title" content="EverWorld Omni 1.0" />
+<meta property="og:image" content={new URL("/media/omni-1/velvet-cover.webp",Astro.site)} />
+<script is:inline>
+  const lang = /^zh/i.test(navigator.language) ? 'zh' : 'en';
+  location.replace('/' + lang + '/omni/' + location.search + location.hash);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/en/omni/" /></noscript>
+</head>
+<body><a href="/en/omni/">EverWorld Omni 1.0</a> · <a href="/zh/omni/">中文版</a></body></html>

@@ -1,0 +1,134 @@
+---
+import { asset, type Lang } from "../lib/content";
+import { modelTitle, scenes } from "../data/omni";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = (zh: string, en: string) => lang === "zh" ? zh : en;
+const clip = (id: string, voice: string) => asset(`media/omni/comparison/${id}-${voice}.mp4`);
+---
+<div id="matched">
+  <div class="top">
+    <h4>{t("同题视频对照", "From references to results")}</h4>
+    <div class="scenes" role="group" aria-label={t("选择场景", "Choose a scene")}>
+      {scenes.map(({ id, title }, i) =>
+        <button type="button" aria-pressed={i === 0 ? "true" : "false"}
+          aria-controls={`scene-${id}`}>{title[lang]}</button>)}
+    </div>
+  </div>
+  <p class="foot">{t(
+    "每组使用相同的三张参考图、原始提示词和随机种子，各自扩写。左右同步播放，可切换两套生成流程的原声。",
+    "Each pair uses the same three reference images, original prompt and seed. Each pipeline rewrites the prompt separately. Switch soundtracks while both results play in sync."
+  )}</p>
+  {scenes.map((item, i) =>
+    <div class="brief" hidden={i !== 0} id={`scene-${item.id}`}>
+      <blockquote>{item.excerpt[lang]}</blockquote>
+      <video controls playsinline preload="none" aria-label={item.title[lang] + " · " + modelTitle + " / MiniMax-H3 Ref2VA"}
+        poster={asset(`media/omni/comparison/${item.id}.jpg`)} src={clip(item.id, "omni")}></video>
+      <div class="tools">
+        <div class="voices" role="group" aria-label={t("选择原声", "Soundtrack")}>
+          <span>{t("原声", "Audio")}</span>
+          <button type="button" data-voice={clip(item.id, "omni")} aria-pressed="true">Omni</button>
+          <button type="button" data-voice={clip(item.id, "h3")} aria-pressed="false">H3 Ref2VA</button>
+        </div>
+        <button type="button" class="enlarge" aria-haspopup="dialog">{t("查看静帧", "View still")} ↗</button>
+      </div>
+      <p class="cue">{item.cue[lang]}</p>
+      <p class="rewrite">{item.rewrite[lang]}</p>
+      <details>
+        <summary>{t("完整英文提示词", "Full original prompt")}</summary>
+        <p lang="en">{item.prompt}</p>
+      </details>
+    </div>)}
+  <p class="credit foot">
+    {t("参考图与原文来自 ", "Reference images and prompts from ")}
+    <a href="https://github.com/zxhhh0201/MultiRef-Compass">MultiRef-Compass</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    {t("。参考图等比缩放，提示词节选附中文翻译。", ". References are scaled to fit. Excerpts include Chinese translations.")}
+  </p>
+  <dialog aria-label={t("放大对照图", "Enlarged comparison")}>
+    <form method="dialog"><button type="submit">{t("关闭", "Close")} ×</button></form>
+    <div class="zoom" tabindex="0"></div>
+  </dialog>
+</div>
+<script is:inline>
+  (() => {
+    const root = document.getElementById("matched");
+    const buttons = root.querySelectorAll(".scenes button");
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        for (const other of buttons) {
+          other.setAttribute("aria-pressed", String(button === other));
+          const panel = document.getElementById(other.getAttribute("aria-controls"));
+          if (button !== other) panel.querySelector("video").pause();
+          panel.hidden = button !== other;
+        }
+      });
+    }
+    for (const panel of root.querySelectorAll(".brief")) {
+      const movie = panel.querySelector("video");
+      const voices = panel.querySelectorAll("[data-voice]");
+      let position = 0;
+      let switching = false;
+      for (const voice of voices) {
+        voice.addEventListener("click", () => {
+          if (voice.getAttribute("aria-pressed") === "true") return;
+          const playing = !movie.paused;
+          if (!switching) position = movie.ended ? 0 : movie.currentTime;
+          switching = true;
+          for (const item of voices) item.setAttribute("aria-pressed", String(voice === item));
+          movie.pause();
+          movie.onloadedmetadata = () => {
+            movie.onloadedmetadata = null;
+            movie.currentTime = position;
+            switching = false;
+          };
+          movie.src = voice.dataset.voice;
+          movie.preload = "metadata";
+          movie.load();
+          if (playing) movie.play().catch(() => {});
+        });
+      }
+    }
+    const lightbox = root.querySelector("dialog");
+    for (const button of root.querySelectorAll(".enlarge")) {
+      button.addEventListener("click", () => {
+        const zoom = lightbox.querySelector(".zoom");
+        const movie = button.closest(".brief").querySelector("video");
+        movie.pause();
+        const img = new Image();
+        img.src = movie.poster;
+        img.alt = movie.getAttribute("aria-label");
+        zoom.replaceChildren(img);
+        lightbox.showModal();
+        zoom.scrollTo(0, 0);
+      });
+    }
+    lightbox.addEventListener("click", event => { if (event.target === lightbox) lightbox.close(); });
+  })();
+</script>
+<style>
+  #matched { margin-block: 36px; min-width: 0; }
+  .top, .scenes { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .top { justify-content: space-between; gap: 14px; }
+  h4 { font-size: clamp(21px, 2vw, 28px); font-weight: 550; }
+  button { background: transparent; border: 0; color: var(--muted); font-size: 14px; padding: 8px 11px; border-radius: 6px; cursor: pointer; }
+  button:hover, button[aria-pressed=true] { background: #9de2c81a; color: var(--mint); }
+  .foot, .rewrite, details p { font-size: 14px; margin-top: 10px; color: var(--text-soft); line-height: 1.65; }
+  .credit { font-size: 13px; }
+  .credit a, summary { color: var(--mint); }
+  summary { padding: 12px 0; cursor: pointer; }
+  .brief { margin-top: 18px; }
+  blockquote { margin: 0 0 14px; border-inline-start: 2px solid var(--mint); padding-inline-start: 12px; line-height: 1.5; }
+  video { display: block; width: 100%; aspect-ratio: 1400/720; background: #080f13; border-radius: 8px; }
+  .tools, .voices { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+  .tools { justify-content: space-between; margin-block: 8px; }
+  .voices span { color: var(--muted); font-size: 14px; margin-right: 5px; }
+  .enlarge { cursor: zoom-in; color: var(--mint); }
+  .cue { font-size: 16px; margin-top: 16px; }
+  dialog { background: var(--bg); width: min(96vw, 1400px); max-width: 96vw; color: var(--text); border: 1px solid var(--line-strong); border-radius: 8px; padding: 0; }
+  dialog::backdrop { background: #03090be6; }
+  form { display: flex; justify-content: end; }
+  .zoom { overflow: auto; max-height: 80dvh; }
+  .zoom img { display: block; width: 100%; height: auto; min-width: min(1400px, 240vw); max-width: none; }
+  @media (max-width: 680px) { .tools button, .scenes button { padding: 7px; } }
+</style>

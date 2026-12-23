@@ -1,0 +1,63 @@
+---
+import type { Comparison } from "../data/milestones";
+
+interface Props {
+  comparison: Comparison;
+}
+const { comparison } = Astro.props;
+---
+<details>
+  <summary>{comparison.label}</summary>
+  <div class="table-scroll">
+    <table>
+      <caption>{comparison.checked.label} <time datetime={comparison.checked.date}>{comparison.checked.date}</time> · {comparison.setting}</caption>
+      <thead>
+        <tr>{comparison.columns.map((column) => <th scope="col">{column}</th>)}</tr>
+      </thead>
+      {comparison.groups.map((group) => (
+        <tbody>
+          <tr><th scope="rowgroup" colspan={comparison.columns.length}>{group.label}</th></tr>
+          {group.rows.map(([name, ...values]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              {values.map((value) => <td>{value}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+  </div>
+  <p class="reference">
+    {comparison.note}
+    {comparison.links.map((link, index) => (
+      <Fragment>{index > 0 && " · "}<a href={link.href}>{link.label}</a></Fragment>
+    ))}
+  </p>
+</details>
+
+<style>
+  details { min-width: 0; margin-top: 12px; }
+  summary { width: fit-content; cursor: pointer; color: var(--text-soft); font-size: 14px; }
+  a { text-decoration: underline; text-underline-offset: .22em; }
+  a:hover, summary:hover { color: var(--mint); }
+  .table-scroll { max-width: 100%; overflow-x: auto; }
+  table {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: collapse;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+  caption, .reference { color: var(--muted); font-size: 13px; text-align: start; }
+  caption { margin-bottom: 8px; }
+  th, td { padding: 6px 10px; text-align: end; border-bottom: 1px solid var(--line); }
+  th { font-weight: 500; }
+  th:first-child { padding-inline-start: 0; text-align: start; }
+  th[scope="rowgroup"] { padding-top: 14px; color: var(--muted); font-size: .9em; }
+  thead { color: var(--muted); }
+  .reference { margin-top: 10px; }
+  @media (max-width: 680px) {
+    table { font-size: 13px; }
+    th, td { padding-inline: 3px; }
+  }
+</style>

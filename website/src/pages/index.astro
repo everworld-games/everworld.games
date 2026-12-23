@@ -1,0 +1,27 @@
+---
+import { page } from "../lib/content";
+const target = page("en");
+---
+
+<!doctype html>
+<html lang="en">
+  <head
+    ><meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width,initial-scale=1"
+    /><meta http-equiv="refresh" content={`0;url=${target}`} /><title>
+      EverWorld
+    </title><link
+      rel="canonical"
+      href={new URL(target, Astro.site)}
+    /></head
+  >
+  <body
+    style="background:#0b1114;color:#edf2ef;font-family:system-ui;padding:3rem"
+    ><h1>EverWorld</h1><p>
+      <a style="color:#9de2c8" href={target}>Explore EverWorld in English</a> · <a
+        style="color:#9de2c8"
+        href={page("zh")}>简体中文</a>
+    </p></body
+  >
+</html>

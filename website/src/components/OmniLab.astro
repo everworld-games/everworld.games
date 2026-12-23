@@ -1,0 +1,256 @@
+---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { refScenes, firstScenes, textScenes, sourceDir } from "../../scripts/omni-assets.mjs";
+interface Props {lang:"en"|"zh"}
+const {lang}=Astro.props;
+const t=(cn:string,en:string)=>lang==="zh"?cn:en;
+type L = Record<"zh"|"en",string>;
+type Original = {id:string;excerpt:L;prompt:string};
+const raw: Original[]=JSON.parse(readFileSync(join(sourceDir,"scenes.json"),"utf8"));
+const prompts: Record<string,string>=JSON.parse(readFileSync(join(sourceDir,"additional.json"),"utf8"));
+const translations:Record<string,string>={
+ kiln:"古老的制陶作坊里，炉火轻轻噼啪作响，偶尔传来陶器相碰的清脆声。火焰的声音在砖墙间回荡，温暖的余响让人感到平静、专注。背景里隐约听见风从窗外吹进来，更衬出室内的安静。",
+ court:"室内篮球场的木地板上，篮球轻轻弹跳，发出清脆的撞击声。橡胶球面与坚硬的木地板相撞，声音短促有力，带着轻微回声。弹跳声节奏分明，在空旷的空间里散开，逐渐消退。注意声源的位置和反射声的细节，让声音的传播符合球馆的空间特征。",
+ heron:"一只鹭鸟在平静的湖面上捕食，溅起水花，水声轻微。它的动作迅捷有力，伴有羽毛轻轻摩擦和划破水面的声响。远处偶尔传来水鸟的鸣叫，构成自然的声景。音色清晰自然，声源定位准确，表现出鹭鸟与水面的互动。",
+ ink:"声音从单个分子的尺度开始。墨水分子在水中无声地扩散、碰撞。视角拉远，一滴浓墨落进清水，发出轻微的“扑通”声。随后，墨水在水中散开，旋涡发出几乎听不见的极低频声。镜头继续拉远，玻璃杯被碰倒，水洒出来，杯子在地板上摔碎，声音转为玻璃破碎的脆响和水花四溅的声音。最后，墨水在地面洇开，只剩液体慢慢渗入地面的细微声响。",
+ storm:"一个人站在悬崖边，望着远处一场巨大的龙卷风横扫平原。这个人脸上流露出一种深沉、令人脊背发凉的敬畏，毫无惧色。",
+ whales:"巨鲸在城市上空的云层中穿行，低沉悠扬的歌声在高楼夹成的峡谷间回荡。它们的鳍偶尔擦过摩天大楼的天线，发出响亮的金属刮擦声。",
+ bridge:"图 1 和图 2 分别是两个人物，图 3 是物品。雪夜的人行桥上，钠灯泛着暖橙色的光。图 1 的人穿着棕褐色帆布外套站在桥上，接着把图 3 的衣服套在原有衣服外面，伴随着布料摩擦的窸窣声。",
+ orbit:"图 1、2、3 是同一个人。精致的科幻动画风格。图 1 的人物起初目光平静，背景是脉动的科幻合成器音乐。图 2 的人物缓缓歪头，专注地扫视远方。看向显示屏时，图 3 的人物露出温暖灿烂的笑容，随即又惊讶起来，像是看到了新的数据。图 1 的人物保持警觉，扫视前方。余下的时间里，图 2 的人物稍作停顿，用一个小手势调整全息界面，稳稳转身，最终站定。让整套动作在十秒内清晰展开。",
+ library:"图 1、2、3 是同一个人。下沉式图书馆中庭里尘埃飘浮，书架高耸。图 1 的人穿着米白色绞花毛衣，外搭深绿色绗缝背心。镜头开始时，他微微歪头，面向镜头温暖地微笑，做出邀请的手势，接着缓缓转身，呈现图 2 中平静的侧脸。他望向宽广的书架区，保持图 3 中温和放松的神情，说出“请看着我这边。”十秒内穿插短暂停顿、细微的手部动作、克制的转身，最后站定，让图书馆的氛围衬托出这些安静而从容的动作。",
+ bow:"图 1、2、3 是同一个角色。俏皮的玩具动画风格。角色穿波西米亚风的多层披肩，戴手工耳环、宽檐帽和装饰吊坠，配以卡通风格的拨弦音乐。角色起初侧身站立，神情平静而好奇，慢慢转向正面，表情柔和下来，露出会意的神色。接着它俯身查看地面上的一个小点，歪头专注地看，层叠的披肩向前垂下。片刻后重新直起身正对镜头，露出大大的笑容。余下的时间里稍作停顿，做个小手势，缓缓转身带动耳环摇摆，最后站定。让整套动作在十秒内清晰展开。",
+ velvet:"图 1、2、3 是同一角色。第一幕，玩具动画风格的全景，童话般的弦乐响起。图 1 的角色站在小剧场后台，厚重的丝绒幕布垂落。它穿着哥特式丝绒外套，搭配深色金属饰品和同款帽子，面向前方，神情平静而好奇。第二幕，中景。图 2 的角色缓慢向左转，侧身望向昏暗的侧台。深色金属纽扣和吊坠在微弱的舞台灯光下闪烁。第三幕，特写。图 3 的角色迅速转回正面，表情变得平静而坚定。丝绒戏服上可以看见精致的深色金属耳环和胸针。第四幕，定格片刻。图 1 的角色亮出一卷精巧的卷轴，稳稳地拿在手里。它在丝绒幕布前站定，直视前方，露出自信的浅笑。",
+ reef:"图 1 是角色，图 2 是物件，图 3 是背景。卡通风格，图 1 的角色在图 3 的海底珊瑚礁中探索。它穿着橙色滚边的紫色探险背心和圆头靴，接着说出英文台词 “This place makes the moment feel real”。它拿着图 2 的相机，举到眼前，调整镜头环，按下快门，拍下周围的景色。",
+ laces:"图 1 和图 2 分别是两个角色，图 3 是物件。在一间保留工业建筑细节、亮着工作灯的大排练室里，图 1 的角色将一只脚伸进图 3 的鞋里，背景响起氛围音乐。图 2 的角色穿着薄荷绿夹克和白裤子，蹲下来调整图 3 的鞋，动作伴随着脚步声。图 2 的角色拉好鞋跟，再把鞋系紧。排练室的聚光照明始终突出这一系列动作。",
+ luggage:"图 1 和图 2 是两位人物，图 3 是场景。在图 3 的机场航站楼里，图 1 的人提起行李箱拉杆并扶稳。图 2 的人将行李牌绕过拉杆，拉紧带子，指向行李牌。图 1 的人问“能帮我一下吗？”图 2 的人回答“好，我就在你旁边。”随后图 1 的人拉着行李箱向前穿过航站楼。采用电影写实风格。",
+};
+const base="/media/omni-1/";
+const hashes:Record<string,string>=JSON.parse(readFileSync(join(sourceDir,"manifest.json"),"utf8"));
+const duration=243/24;
+type Evidence = {
+ title:string; label:string; headline:string; highlight:string; cue:string;
+ metric?:string; values?:[string,string]; listen?:number; points?:[number,string][]; excerpt?:string;
+};
+const notes:Record<string,Evidence>={
+ kiln:{
+   title:t("窑火","Kiln fire"),
+   label:t("运镜与环境声","Camera and sound"),
+   headline:t("镜头离开炉火，窗边的陶罐才露出来","A slow pullback reveals the potter’s workshop"),
+   highlight:t("Omni 从窑口缓缓后退，先带出木架上的陶罐，再露出提示词里的窗。火苗的噼啪声也随之变轻。H3 推向窑口，画面最后只剩下火焰和砖墙。","Omni pulls back from the fire to reveal the pots on the shelf, then the window mentioned in the prompt. The crackle softens as the camera retreats. H3 pushes in until the flames and brickwork fill the frame."),
+   excerpt:t("古老的制陶作坊里，炉火轻响，偶尔有陶器相碰的声音。风从窗外吹来。","A fire crackles in an old pottery workshop. Ceramics occasionally clink and a breeze comes in through the window."),
+   cue:t("从窑口看向画面右侧。窗格出现时，回听开头两秒的火声，留意镜头和声源之间的距离。","Look to the right as the window comes into view. Compare the crackle with the first two seconds, when the camera is closest to the fire."),
+   metric:t("画面问答得分","Visual QA score"),
+   values:["1.00","0.80"],
+   points:[[0.35,t("听近处的炉火","Near the fire")],[7.65,t("窗边陶罐","By the window")]]},
+ court:{
+   title:t("空球馆","Empty court"),
+   label:t("声场层次","Sound layering"),
+   headline:t("球弹到远端，落地声也跟着远去","The bounce recedes with the ball"),
+   highlight:t("第一下落地声就在耳边。球弹向球馆另一端，Omni 的最后两声渐渐隐进回响里，H3 的最后一下依然很响。","The first impact sounds close. As the ball crosses the court, the last two bounces fade into the room in Omni. In H3, the final impact still rings out."),
+   excerpt:t("篮球在空球馆的木地板上弹跳。每一下都短促、清脆，带一点回声。声音在场馆里散开，逐渐消退。","A basketball bounces on a hardwood floor. Short, crisp impacts echo across the empty gym and gradually fade."),
+   cue:t("从第一次落地听到最后一次。取 2.60 秒和 8.92 秒前后各 0.245 秒，比较同一音轨两个片段的均方根电平。数值越大，球声变轻的幅度越大。","Listen from the first bounce to the last. We compared RMS levels within each track using 0.49-second windows centered at 2.60 and 8.92 seconds. A larger drop means a quieter final bounce."),
+   metric:t("首末两次落地的电平降幅 · dB","First-to-last level drop · dB"),
+   values:["27.9","4.8"],
+   listen:2.05},
+ heron:{
+   title:t("苍鹭捕食","Heron strike"),
+   label:t("复杂运动","Complex motion"),
+   headline:t("一头扎进水里，翅膀随之扬起","The head dives as the wings lift"),
+   highlight:t("苍鹭收颈蓄力，接着向前猛探。最后一阵水声响起时，Omni 里的鸟头还在水下，翅膀上扬，水花在颈边卷起。H3 的苍鹭已经抬头，翅膀仍贴在背上。","The heron coils its neck and lunges. As the last splash swells, Omni shows the head submerged, the wings rising and a sheet of water curling up alongside the neck. In H3 the head is already above water and the wings stay folded."),
+   excerpt:t("苍鹭在湖面捕食，动作迅捷有力。听羽毛摩擦、破水的声音和远处水鸟的叫声。","A heron hunts on a still lake. Its swift strikes send up splashes. Feathers rustle and distant waterbirds call."),
+   cue:t("先看 7.8 秒时收起的脖颈，再定格在 9.12 秒。沿着翅尖、长颈和飞起的水珠看这一扑。","Watch the neck coil at 7.8 seconds, then freeze the dive at 9.12. Follow the wingtips, the outstretched neck and the spray."),
+   points:[[7.8,t("收颈蓄力","Before the strike")],[9.12,t("破水瞬间","The splash")]]},
+ ink:{
+   title:t("碎玻璃与墨","Glass and ink"),
+   label:t("材质与造型","Material and form"),
+   headline:t("杯壁碎成棱角，墨水漫过碎片","The glass splinters. The ink keeps spreading."),
+   highlight:t("玻璃杯翻倒，Omni 里弧形的杯壁裂成大小不一的薄片。墨水向外流，几块尖角从黑色的水面露出来。H3 里，杯身断开后仍能看到两个清晰的圆环。","In Omni, the curved wall of the tumbler breaks into thin, uneven shards. Sharp edges catch the light as the ink spreads around them. In H3, two distinct circles remain after the glass breaks."),
+   excerpt:t("镜头从水中晕开的墨滴拉远。杯子翻倒摔碎，墨水洒在地板上，慢慢洇开。","Pull back from a drop of ink blooming in water. The glass tips and shatters, spilling ink across the floor."),
+   cue:t("从 6.2 秒跟着杯口往下看。到 7.8 秒，留意前景里透明碎片的边缘和墨水的流向。","Follow the rim from 6.2 seconds. At 7.8 seconds, look for the edges of the clear shards in the dark pool."),
+   points:[[6.2,t("杯身倾倒","The spill")],[7.83,t("碎片散开","The shards")]]},
+ storm:{
+   title:t("风暴前沿","Storm front"),
+   label:t("空间构图","Sense of scale"),
+   headline:t("悬崖上的人，平原上的风暴","A lone figure gives the storm its scale"),
+   highlight:t("Omni 把人留在左下角，镜头刚抬起，两道漏斗云就隔着整片平原显出远近。此时 H3 的画面大半还是脚下的林地，风柱只露出底部。","Omni keeps the figure low on the left and reveals two funnels at different depths across the plain. At the same moment, the forest below fills most of the H3 frame. Only the base of the storm is visible."),
+   excerpt:t("一个人站在悬崖边，敬畏地望着巨大的龙卷风横扫远方的平原。","A person on a cliff watches in awe as a massive tornado rips across the distant plains."),
+   cue:t("2.6 秒看地平线以上露出了多少天空。到 9.3 秒，两边都已拉开全景，再看人物、风柱和右侧树梢的比例。","Compare the sky above the horizon at 2.6 seconds. By 9.3 seconds both shots are wide. Notice how the tree on the right frames the storm in Omni."),
+   points:[[2.62,t("风暴入画","The reveal")],[9.3,t("悬崖全景","Wide view")]]},
+ whales:{
+   title:t("云端鲸歌","Whales overhead"),label:t("声音设计","Sound design"),
+   headline:t("巨鲸掠过楼顶，一声长鸣穿过配乐","A whale call rises above the score"),
+   highlight:t("第一头鲸掠过天线，第二头从楼间浮现。Omni 的鲸鸣在低频轰响中升高，又缓缓回落。H3 的低鸣更多地融进了管弦乐。","As one whale passes overhead, a second emerges between the towers. In Omni, a distinct call climbs above the rumble and falls away. In H3, the low call blends into the strings."),
+   excerpt:t("巨鲸在城市上空的云层中穿行，歌声低沉悠扬，在高楼之间回荡。鱼鳍偶尔擦过天线，发出金属刮擦声。","Whales weave through clouds over a city. Their low songs echo between towers, punctuated by the scrape of fins against antennas."),
+   cue:t("从 4.50 秒开始播放，分别听两路原声。留意鲸腹划过天际线时，旋律上方那条先升后降的声音。","Play from 4.50 seconds on each track. Listen for the rising and falling pitch just as the whale crosses the skyline."),
+   listen:4.5},
+ bridge:{
+   title:t("雪夜红伞","The red umbrella"),label:t("双人参考保留","Two identities"),
+   headline:t("雪桥上，第二个人也入镜了","Two portraits share the same snowy bridge"),
+   highlight:t("图 1 的女子在前景展开衬衫。Omni 让图 2 的女子撑着红伞站在她身后，H3 只拍到了前景人物。","As the woman from image 1 unfolds the shirt, look over her shoulder. Omni keeps the woman with the red umbrella from image 2 in view. H3 shows only the first woman."),
+   excerpt:t("雪夜的桥上，钠灯泛着暖橙色的光。图 1 的人把图 3 的衬衫套在帆布外套上，布料沙沙作响。","On a snowy bridge under amber lights, the first woman slips the shirt from image 3 over a canvas jacket. The fabric rustles."),
+   cue:t("先放大第二张参考图，再分别看首秒和结尾。镜头推近，红伞和浅色外套仍然清楚可辨。","Open the second reference, then compare the first and last seconds. The red canopy and pale coat stay visible as the camera moves in."),
+   metric:t("细节保留","Detail preservation"),values:["5.00","3.50"],
+   points:[[0.92,t("双人站位","Both figures")],[8.70,t("回看红伞","The umbrella")]]},
+ orbit:{
+   title:t("全息控制台","Hologram"),label:t("手势与反馈","Gesture response"),
+   headline:t("指尖抬起，全息屏点亮","A gesture brings the display to life"),
+   highlight:t("两段里，宇航员都抬了手。第 8 秒，Omni 在指尖前点亮一块青色全息屏，H3 的手势停在半空。","Both astronauts raise a hand. Eight seconds in, a cyan hologram lights up beside the fingertips in Omni. In H3, the hand moves through empty air."),
+   excerpt:t("宇航员看到新数据，神情从微笑转为惊讶。她稍作停顿，抬手调整全息界面，然后转身站定。","The astronaut reacts to new data, pauses, makes a small hand gesture to adjust a holographic interface, then turns and holds still."),
+   cue:t("对照两个时间点。三张参考图里都没有屏幕，界面来自提示词最后一句。","Compare the two moments. None of the three references shows a display. The instruction to adjust it comes in the final sentence."),
+   metric:t("视觉指令遵循","Visual instruction following"),values:["5.00","2.67"],
+   points:[[7.62,t("手势","The gesture")],[8.75,t("界面亮起","Display on")]]},
+ library:{
+   title:t("藏书阁","The library"),label:t("指定换装","Wardrobe control"),
+   headline:t("保留面孔，换掉三张照片里的蓝色工装","Same face, new wardrobe"),
+   highlight:t("三张参考图里，他都穿着蓝色工装。Omni 留下了针织帽和熟悉的笑容，按提示换上了深绿背心和米白毛衣。H3 沿用了蓝色工装。","He wears a blue work jacket in all three photos. Omni keeps his knit cap and smile, then follows the prompt for a green vest over a cream sweater. H3 keeps the blue jacket."),
+   excerpt:t("图书馆里，他穿深绿色绗缝背心和米白色绞花毛衣，微笑着向镜头招手，慢慢转到侧面。","In a library, he wears a dark green quilted vest over a cream cable-knit sweater, smiles, gestures and turns to the side."),
+   cue:t("从正面转到侧面，留意衣领、肩线和露出的毛衣袖口。两处定格都能看见这两层衣服。","Follow the collar and shoulder seam through the turn. Both the sweater and the vest are visible in the front and side views."),
+   points:[[1.75,t("正面招手","Front view")],[7.50,t("侧身","Profile")]]},
+ bow:{
+   title:t("草帽机器人","The little robot"),label:t("姿态与轮廓","Body motion"),
+   headline:t("帽檐遮住眼睛，身体轮廓依然清晰","A deep bow with a clear silhouette"),
+   highlight:t("机器人低头查看地板时，Omni 让披肩顺着身体向前垂下。H3 里的帽檐几乎盖住了整个身体。","As the robot leans down to inspect the floor, its shawl falls forward in Omni. In H3 the brim nearly covers the whole body."),
+   excerpt:t("戴宽檐帽的机器人转向正面，俯身查看地面上的小点，披肩向前垂下。随后它重新站直，露出笑容。","The robot turns, leans over a speck on the floor and lets its layered shawl fall forward. It straightens up with a smile."),
+   cue:t("在俯身最低处对照帽檐下的空间。Omni 里仍能分辨披肩、双腿和脚的位置。","Pause at the lowest point of the bow. Look beneath the brim for the folds of the shawl, the legs and the feet."),
+   metric:t("解剖与物理","Anatomy and physics"),values:["5.00","2.50"],
+   points:[[4.50,t("俯身","Leaning in")],[5.50,t("最低点","The bow")]]},
+ velvet:{
+   title:t("丝绒戏服","Velvet on stage"),label:t("角色一致性","Character identity"),
+   headline:t("换上指定戏服，保留角色特征","A new costume for the same character"),
+   highlight:t("Omni 把蘑菇帽和绿斗篷换成了黑色丝绒戏服。从侧脸到正面特写，小猫的橘白花纹依然清晰。","Omni swaps the mushroom hat and green cape for dark velvet. The kitten keeps its orange and white markings as it turns from profile to close-up."),
+   cue:t("在小猫亮出卷轴时对比两顶帽子。Omni 的帽子与丝绒外套配套，H3 保留了参考图里的蘑菇帽。","Pause at the scroll reveal. Omni matches the hat to the velvet coat, while H3 keeps the mushroom hat from the references."),
+   metric:t("视觉指令遵循","Visual instruction following"),values:["5.00","2.67"],
+   points:[[4.0,t("侧身","Profile")],[9.08,t("亮出卷轴","Scroll reveal")]]},
+ reef:{
+   title:t("海底快门","Underwater shutter"),label:t("参考细节保留","Reference fidelity"),
+   headline:t("镜头推近，角色配饰依然完整","Fine details survive the close-up"),
+   highlight:t("Omni 把三张图里的角色、相机和珊瑚礁放进同一个镜头。角色举起相机遮住半张脸，护耳帽和绿围巾仍能一眼认出。","Omni brings the character, camera and reef together from three images. Even as the camera covers the character’s face, the ear flaps and green scarf remain visible."),
+   cue:t("对照图 1 和举起相机的特写。Omni 保留了帽子与围巾，H3 露出圆耳朵，两件配饰都消失了。","Compare the close-up with image 1. Omni retains the hat and scarf. H3 reveals round ears and drops both accessories."),
+   metric:t("细节保留","Detail preservation"),values:["5.00","4.00"],
+   points:[[2.5,t("海底全景","Wide shot")],[7.33,t("举起相机","Close-up")]]},
+ laces:{
+   title:t("排练室","Rehearsal"),label:t("多角色指令遵循","Instruction following"),
+   headline:t("更精准地遵循多角色指令","Precise direction for each character"),
+   highlight:t("Omni 让图 2 的人换上指定的薄荷绿夹克和白裤，保留花纹围巾，再蹲下帮图 1 的人系鞋带。","Omni gives the woman in image 2 the requested mint jacket and white pants, keeps her patterned scarf and has her kneel to tie the other dancer’s shoe."),
+   cue:t("第 4 秒，H3 中蹲下的人仍穿着参考图中的黑衣黑裤。继续看 Omni 的手部特写，她先提好鞋跟，再拉紧黄色鞋带。","At four seconds, the woman in H3 still wears black. In Omni, the close-up then follows her hands as she adjusts the heel and tightens the yellow laces."),
+   metric:t("视觉指令遵循","Visual instruction following"),values:["4.10","2.60"],
+   points:[[4.04,t("人物与服装","Outfit")],[4.68,t("提鞋跟","Heel")],[8.88,t("拉紧鞋带","Laces")]]},
+ luggage:{
+   title:t("机场行李牌","At the terminal"),label:t("动作连贯性","Action continuity"),
+   headline:t("双人配合，动作自然衔接","Two travelers, one continuous action"),
+   highlight:t("一人扶稳拉杆，另一人系上行李牌。Omni 让两人的手围绕同一根拉杆配合，直到旅客拉着箱子转身离开。","One traveler steadies the handle while the other fastens a tag. Omni follows their hands working on the same handle, then the traveler turning away with the suitcase."),
+   excerpt:t("图 1 的人扶稳拉杆，图 2 的人绕上行李牌、拉紧并指给对方看。对话后，图 1 的人拉箱离开。","One traveler holds the suitcase handle steady. The other fastens a luggage tag and points to it. After a brief exchange, the first walks away with the bag."),
+   cue:t("第 9 秒，Omni 画面里的黄色行李牌依然挂在拉杆上。H3 已经切到人物迎面走来的镜头。","At nine seconds, the yellow tag is still on the suitcase in Omni. H3 has cut to the traveler walking toward the camera."),
+   metric:t("细节保留","Detail preservation"),values:["5.00","3.17"],
+   points:[[4.1,t("挂上行李牌","The tag")],[9.0,t("拉箱离开","Departure")]]},
+};
+const modes=[
+ {key:"ref2va",name:"Ref2VA",title:t("多参考生成","Multi-reference"),ids:refScenes,
+  summary:t("MultiRef-Compass · 300 题，Omni 在 9/13 项领先 H3。","MultiRef-Compass · Omni leads H3 on 9 of 13 metrics across 300 cases.")},
+ {key:"i2va",name:"I2VA",title:t("首帧生成","Image to video"),ids:firstScenes,
+  summary:t("VABench · 从同一张首帧出发，比较运动、运镜和声音。","VABench · One starting image. Compare motion, camera and sound.")},
+ {key:"t2va",name:"T2VA",title:t("文本生成","Text to video"),ids:textScenes,
+  summary:t("VABench · 仅输入文字，两边使用相同的种子和 50 步采样。","VABench · Text only, with a shared seed and 50 sampling steps.")}
+];
+const scenes=modes.flatMap(({key,ids})=>ids.map((id:string)=>{
+ const original=raw.find(r=>r.id===id);
+ const n=notes[id];
+ const prompt=original?.prompt??prompts[id];
+ if(!n||!prompt||!translations[id]||(!n.points?.length && n.listen===undefined))throw Error("Incomplete example "+id);
+ return {...n,id,key,prompt,excerpt:original?.excerpt[lang]??n.excerpt};
+}));
+
+---
+<section class="wrap chapter" id="showcase" aria-labelledby="show-title">
+ <div class="eyebrow">03　 /　 {t("视频生成","Video generation")}</div>
+ <h2 id="show-title">Showcase</h2>
+ <div class="scenes">
+  <div class="mode-line">
+   <div class="mode-tabs" role="group" aria-label={t("生成模式","Generation mode")}>
+    {modes.map((mode,i)=><button data-task={mode.key} aria-pressed={i===0}>{mode.name}<span>{mode.title}</span></button>)}
+   </div>
+   {modes.map((mode,i)=><p class="sample-summary" data-summary={mode.key} hidden={i!==0}>{mode.summary}</p>)}
+  </div>
+  <div class="filmstrip" role="group" aria-label={t("选择案例","Choose a clip")}>
+   {scenes.map((s,i)=><button data-scene={s.id} data-group={s.key} aria-pressed={i===0} hidden={s.key!=="ref2va"}>
+     <img data-preview={base+s.id+"-tiny.webp"} alt="" width="100" height="57" fetchpriority="low" />
+     <span><strong>{s.label}</strong><small>{s.title}</small></span>
+   </button>)}
+  </div>
+ </div>
+ {scenes.map((s,i)=><article class="case" data-case={s.id} hidden={i!==0} aria-label={s.title}>
+  <div class:list={["brief",{still:s.key==="i2va"}]}>
+   {s.key!=="t2va" && <div class:list={["refs",{first:s.key==="i2va"}]}>
+    {(s.key==="ref2va"?[1,2,3]:[1]).map(j=><button data-reference aria-label={s.key==="ref2va"?t("放大参考图 ","Expand reference ")+j:t("放大首帧","Expand first frame")}>
+     <img decoding="async" data-thumb={base+s.id+"-"+j+"-thumb.webp"} data-full={base+s.id+"-"+j+".webp"} alt={s.key==="ref2va"?t("参考图 ","Reference ")+j:t("输入首帧","Starting frame")} width="110" height="110"/><span>{s.key==="ref2va"?"@Image"+j:t("输入首帧","First frame")}</span>
+    </button>)}
+   </div>}
+   <div class="direction">
+    <h3>{s.headline}</h3>
+    <p class="highlight">{s.highlight}</p>
+    <p class="prompt"><small>{t("提示词摘要","Prompt summary")}</small>{s.excerpt}</p>
+    <details><summary>{t("完整英文原文与中译","Read the full prompt")}</summary>
+     <p lang="en">{s.prompt}</p>{lang==="zh"&&<p>{translations[s.id]}</p>}
+    </details>
+   </div>
+  </div>
+  <div class="player" data-mode="split">
+   <div class="views">
+   {["omni","h3"].map((key,j)=><div class="pane">
+    <video muted playsinline preload="none" width="1344" height="768" data-poster={base+s.id+"-"+key+"-poster.webp"} data-src={base+s.id+"-"+key+".mp4"} data-version={hashes[s.id+"-"+key+".mp4"].slice(0,16)} aria-label={s.title+" · "+(j?"MiniMax-H3":"EverWorld Omni 1.0")}></video>
+    <span>{j?(s.key==="ref2va"?"MiniMax-H3 Ref2VA":"MiniMax-H3"):"EverWorld Omni 1.0"}</span>
+   </div>)}
+   <span class="buffer" role="status">{t("正在同步加载…","Buffering both views…")}</span>
+   <button class="screen" aria-label={t("播放或暂停","Play or pause")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18L21 12Z"/></svg></button>
+   </div>
+   <div class="transport">
+    <button class="play" aria-label={t("播放","Play")}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="triangle" d="M5 3v18l16-9Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+    <output>0.00</output>
+    <input type="range" value="0" min="0" step="0.001" max={duration} aria-label={t("视频进度","Playback position")}/>
+    <span>{duration.toFixed(2)} s</span>
+    <span class="resolution">1344 × 768</span>
+    <button class="full" aria-label={t("全屏","Fullscreen")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+   </div>
+   <div class="switches">
+    <div role="group" aria-label={t("画面","View")}><span>{t("画面","View")}</span>
+     {["split","omni","h3"].map((m,j)=><button data-view={m} aria-pressed={j===0}>{[t("双屏","Split"),"Omni","H3"][j]}</button>)}
+    </div>
+    <div role="group" aria-label={t("原声","Audio")}><span>{t("原声","Audio")}</span>
+     {["omni","h3","mute"].map((m,j)=><button data-audio={m} aria-pressed={j===0}>{["Omni","H3",t("静音","Mute")][j]}</button>)}
+    </div>
+   </div>
+   <p hidden class="error" role="alert">{t("视频加载失败，请打开原片查看。","Could not load video. Open a clip directly.")} <a href={base+s.id+"-omni.mp4"}>Omni ↗</a> · <a href={base+s.id+"-h3.mp4"}>H3 ↗</a></p>
+  </div>
+  <div class="reading">
+   <div class="moments">
+    {s.listen!==undefined && ["omni","h3"].map((model,i)=><button class="seek" data-time={s.listen} data-listen={model}>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+     {s.listen!.toFixed(2)} s <span>{t("试听 ","Play ")}{i?"H3":"Omni"}</span>
+    </button>)}
+    {s.points?.map(([sec,label])=><button class="seek" data-time={sec}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M10 5l10 7-10 7Z"/></svg>{sec.toFixed(2)} s <span>{label}</span></button>)}
+    <button class="copy" aria-live="polite">{t("复制案例链接","Copy link")} ↗</button>
+   </div>
+   <div class="observation">
+    <p>{s.cue}</p>
+    {s.values && <div class="clip-score">
+     <small>{t("本例","This clip")} · {s.metric}</small>
+     <span>Omni <b>{s.values[0]}</b></span><span>H3 <b>{s.values[1]}</b></span>
+    </div>}
+   </div>
+  </div>
+ </article>)}
+ <div class="method" data-method="ref2va">
+  <p class="note">{t("从 300 组中选出 8 组。两边使用同一组参考图、原始提示词和随机种子。两边分别扩写提示词，比较的是完整生成流程。单例得分采用 5 分制。","Eight examples selected from 300. Both models start with the same images, original prompt and seed. Each rewrites the prompt separately, so the comparison covers both pipelines. Clip scores are out of 5.")} <a href="#benchmark">{t("查看完整榜单","See full results")} ↘</a></p>
+  <p class="note credit">{t("图片和提示词来自 ","Images and prompts from ")}<a href="https://huggingface.co/datasets/zxhhhhhh/MultiRef-Compass">MultiRef-Compass</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · {t("图片经等比缩放，提示词含节选、摘要与中译。","Images resized. Prompts excerpted, summarized and translated.")}</p>
+ </div>
+ <div class="method" data-method="i2va" hidden>
+  <p class="note">{t("每组共用首帧、提示词和种子。《窑火》和《空球馆》来自两边分别编码的 20 题评测，《苍鹭捕食》的两路生成共用同一份预编码。在这 20 题的 11 项均值中，Omni 领先 8 项，持平 1 项。H3 的音频美学得分更高，平均声画偏移更小（0.625 秒，Omni 为 0.735 秒）。","Each pair shares the first frame, prompt and seed. Kiln fire and Empty court come from a 20-case evaluation with different encoding pipelines. Both models use the same encoded inputs for Heron strike. Across those 20 cases, Omni leads on eight of 11 metrics and ties on one. H3 scores higher on audio aesthetics and has lower mean AV offset (0.625 s vs. 0.735 s).")} <a href={base+"vabench.csv"} download>{t("下载 20 题的 11 项均值","Download all 11 means for the 20-case subset")} ↓</a></p>
+  <p class="note credit">{t("首帧和提示词来自 ","First frames and prompts from ")}<a href="https://github.com/tanABCC/VABench">VABench</a> · <a href="https://huggingface.co/datasets/tanABBCC/VABench_I2AV">{t("图像集","Image set")}</a> · <a href={base+"VABench-LICENSE.txt"}>Apache 2.0</a> · {t("首帧经等比缩放，提示词含摘要与中译。","Frames resized. Prompts summarized and translated.")}</p>
+ </div>
+ <div class="method" data-method="t2va" hidden>
+  <p class="note">{t("从 38 组 VABench 文生视频中选取 3 组。每组共用英文提示词、V3 文本编码和随机种子，均采样 50 步。观察只针对所示片段。","Three examples selected from 38 VABench text prompts. Each pair uses the same English prompt, V3 text embeddings, seed and 50 sampling steps. The observations apply to the clips shown here.")}</p>
+  <p class="note credit">{t("提示词来自 ","Prompts from ")}<a href="https://github.com/tanABCC/VABench">VABench</a> · <a href={base+"VABench-LICENSE.txt"}>Apache 2.0</a> · {t("提示词附摘要与中译。","Prompts summarized and translated.")}</p>
+ </div>
+ <dialog id="ref-view"><button aria-label={t("关闭","Close")}>×</button><img alt=""/></dialog>
+</section>

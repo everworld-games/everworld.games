@@ -1,0 +1,42 @@
+[
+  {
+    "name": "EverWorld-Omni-1.0",
+    "source": null,
+    "count": 1,
+    "frames": "Omni",
+    "references": "Omni",
+    "adapters": { "zh": "无需", "en": "None" }
+  },
+  {
+    "name": "MiniMax-H3",
+    "source": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+    "count": 2,
+    "frames": "FL2VA",
+    "references": "Ref2VA",
+    "adapters": { "zh": "无需", "en": "None" }
+  },
+  {
+    "name": "Pika H3 Flex",
+    "source": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
+    "count": 2,
+    "frames": "FL2VA",
+    "references": "Ref2VA",
+    "adapters": { "zh": "2 份专用", "en": "2 task-specific" }
+  },
+  {
+    "name": "HyperFlow for MiniMax-H3",
+    "source": "https://github.com/Video-Rebirth/hyperflow",
+    "count": 2,
+    "frames": "FL2VA",
+    "references": "Ref2VA",
+    "adapters": { "zh": "1 份共用", "en": "1 shared" }
+  },
+  {
+    "name": "HyperFlow H3 Flash (INT8)",
+    "source": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
+    "count": 2,
+    "frames": "FL2VA",
+    "references": "Ref2VA",
+    "adapters": { "zh": "无需", "en": "None" }
+  }
+]

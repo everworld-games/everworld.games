@@ -1,0 +1,203 @@
+{
+  "revision": "product-visuals-gpt-image2-r2-zh-cover",
+  "figures": [
+    {
+      "id": "overview-en",
+      "path": "docs/assets/roadmap/model-overview-en.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d8c2d77fa5845cc96de026bb6225f504c4bb8a3ccd69a74ebb9b4db255ff45d8",
+      "prompt": "docs/assets/product-visuals/prompts/overview-en.txt",
+      "reviewed": true
+    },
+    {
+      "id": "roadmap-en",
+      "path": "docs/assets/roadmap/roadmap-en.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8f9c9f582f9a2413e4fc297b3f706cfec96297c0eaa926547967812056ec81d3",
+      "prompt": "docs/assets/product-visuals/prompts/roadmap-en.txt",
+      "reviewed": true
+    },
+    {
+      "id": "v1-en",
+      "path": "docs/assets/roadmap/v1-stream-en.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "ea61f18f47f729f3f3172172cb8b6731fb92c1c218239854b40e72954259813e",
+      "prompt": "docs/assets/product-visuals/prompts/v1-en.txt",
+      "reviewed": true
+    },
+    {
+      "id": "v2-en",
+      "path": "docs/assets/roadmap/v2-generative-objects-en.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c6b4e94655a381e4afab27d5a1a356474b6e5e555fea2880be7a6979ccdeea94",
+      "prompt": "docs/assets/product-visuals/prompts/v2-en.txt",
+      "reviewed": true
+    },
+    {
+      "id": "v3-en",
+      "path": "docs/assets/roadmap/v3-live-world-en.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "eadcb8be42af13aaecc4d9780ee3a80d70537415cfc1d8ed89f2219cd938c14b",
+      "prompt": "docs/assets/product-visuals/prompts/v3-en.txt",
+      "reviewed": true
+    },
+    {
+      "id": "roadmap-zh",
+      "path": "docs/assets/roadmap/roadmap-zh.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c3527b6dbd327cf1437b6e35e35fed5e124fc9656b4cd517228d3ee0234515ff",
+      "prompt": "docs/assets/product-visuals/prompts/roadmap-zh.txt",
+      "reviewed": true
+    },
+    {
+      "id": "v1-zh",
+      "path": "docs/assets/roadmap/v1-stream-zh.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "9313a6a77d03c0d03bf1d1834e37f96a3da48208a62aab82cb4694d7b7a09dec",
+      "prompt": "docs/assets/product-visuals/prompts/v1-zh.txt",
+      "reviewed": true
+    },
+    {
+      "id": "v2-zh",
+      "path": "docs/assets/roadmap/v2-generative-objects-zh.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "699905f5f63d89a02c5f8b2ba5285a96d8aed0189e43424a1c3e1cc4ccf34f6f",
+      "prompt": "docs/assets/product-visuals/prompts/v2-zh.txt",
+      "reviewed": true
+    },
+    {
+      "id": "v3-zh",
+      "path": "docs/assets/roadmap/v3-live-world-zh.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2b74ea160a9d92768730457a544ca265b72cbad2a25c53049dbeeecf3ff70d83",
+      "prompt": "docs/assets/product-visuals/prompts/v3-zh.txt",
+      "reviewed": true
+    },
+    {
+      "id": "system",
+      "path": "docs/assets/architecture.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "16b9bff0682e57891eb11b84850b6fbf1e8ed81f80909d31b254af231ec67944",
+      "prompt": "docs/assets/product-visuals/prompts/system.txt",
+      "reviewed": true
+    },
+    {
+      "id": "ports",
+      "path": "docs/assets/model-ports.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "e290261f9eaf583e2250e63a30b7fc2c87b355cd5e45cdc066f933342b1e66bb",
+      "prompt": "docs/assets/product-visuals/prompts/ports.txt",
+      "reviewed": true
+    },
+    {
+      "id": "loop",
+      "path": "docs/assets/looped-mot.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "72f3e2c4635f2acb90d8773843e763f00a072b3d4d642c1be4385446363cd343",
+      "prompt": "docs/assets/product-visuals/prompts/loop.txt",
+      "reviewed": true
+    },
+    {
+      "id": "memory",
+      "path": "docs/assets/state-memory.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "37a0277198d833e61968029cbfece6682407287b7145b6614e2b885081312278",
+      "prompt": "docs/assets/product-visuals/prompts/memory.txt",
+      "reviewed": true
+    },
+    {
+      "id": "stream",
+      "path": "docs/assets/streaming-runtime.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "2bfcde665f1443f978f09543b5d0e6097f03000053c790bd64dac25bb4b97254",
+      "prompt": "docs/assets/product-visuals/prompts/stream.txt",
+      "reviewed": true
+    },
+    {
+      "id": "cover",
+      "path": "docs/assets/everworld.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "d67dc4385a1cf48789c4d39822ba0daddcd376aaab9835bfe8260c07e88b0ffd",
+      "prompt": "docs/assets/product-visuals/prompts/cover.txt",
+      "reviewed": true
+    },
+    {
+      "id": "social",
+      "path": "docs/assets/product-visuals/everworld-social.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "c76814150bf062811f3d3e51722aa69a46490a8ad230aaeb446f3eae92e38b32",
+      "prompt": "docs/assets/product-visuals/prompts/social.txt",
+      "reviewed": true
+    },
+    {
+      "id": "overview-zh",
+      "path": "docs/assets/roadmap/model-overview-zh.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "7f7cffa52fb5571e31b7fbd0a4afdd21915fb55315cd6dd13d4ab4bd76c3d150",
+      "prompt": "docs/assets/product-visuals/prompts/overview-zh.txt",
+      "reviewed": true
+    },
+    {
+      "id": "social-zh",
+      "path": "docs/assets/product-visuals/everworld-social-zh.png",
+      "model": "gpt-image-2",
+      "kind": "product and mechanism illustrations",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "7279c59552ed0283bd954c914cff4fefeb20f37148888baeedeb053d8f655542",
+      "prompt": "docs/assets/product-visuals/prompts/social-zh.txt",
+      "reviewed": true
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+---
+import "@fontsource-variable/inter/index.css";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import omniStyle from "../../styles/omni.css?inline";
+import OmniLab from "../../components/OmniLab.astro";
+import OmniRanks from "../../components/OmniRanks.astro";
+import OmniRoadmap from "../../components/OmniRoadmap.astro";
+import generators from "../../data/omni-generators.json";
+import { repo, weights } from "../../data/omni";
+import { sceneIds, showcaseIds, sourceDir } from "../../../scripts/omni-assets.mjs";
+export function getStaticPaths(){ return ["en","zh"].map(lang => ({params:{lang}})) }
+const lang = Astro.params.lang as 'en'|'zh';
+const zh = lang === 'zh';
+const t = (cn:string,en:string) => zh ? cn : en;
+const url = (s:string)=> new URL(s,Astro.site);
+const home = "/" + lang + "/";
+const canonical = url(home+"omni/");
+const category = t("All-in-One 多模态视频生成基础模型","All-in-One Multimodal Video Foundation Model");
+const description = t("EverWorld Omni 1.0 是 EverWorld 首个基于开源 MiniMax-H3 的 All-in-One 多模态视频生成基础模型。33B 生成主干完整支持文本、首帧、首尾帧与多模态参考输入，原生生成同步音视频。","EverWorld Omni 1.0 is EverWorld’s first all-in-one multimodal video foundation model built on open-weight MiniMax-H3. Its 33B backbone generates synchronized video and audio from text, keyframes or multimodal references.");
+const nav = [["model",t("模型架构","Architecture")],["benchmark",t("评测","Benchmarks")],["showcase",t("作品展示","Showcase")],["roadmap",t("技术路线","Roadmap")],["release",t("获取模型","Get the model")]];
+const thumbs = sceneIds.map((id:string) =>
+  "data:image/webp;base64," + readFileSync(join(sourceDir, id + "-tiny.webp")).toString("base64")
+);
+const cjk = zh ? "/media/omni-1/han.woff2" :
+  "data:font/woff2;base64," + readFileSync(join(sourceDir, "labels.woff2")).toString("base64");
+const titles = [t("丝绒戏服","Velvet on stage"),t("海底快门","Underwater shutter"),t("排练室系鞋带","Lacing up for rehearsal")];
+const alt = [t("红幕前，戴黑色丝绒帽的小猫转向镜头","A kitten in a velvet hat turns to face the audience."),t("海底，一只戴着护耳帽的小动物举起相机","A small photographer in a fur hat raises a camera underwater."),t("舞者在排练室试穿蓝色运动鞋","A dancer tries on blue sneakers in a rehearsal studio.")];
+const modes = [
+  ["T2VA",t("文本","Text")],
+  ["I2VA",t("首帧","First frame")],
+  ["FL2VA",t("首尾帧","First + last frames")],
+  ["Ref2VA",t("多模态参考","Multimodal references")]
+];
+---
+<!doctype html>
+<html lang={t("zh-CN","en")}>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>EverWorld Omni 1.0 — {category}</title>
+<meta name="description" content={description}/><meta name="theme-color" content="#090d0d"/>
+<link rel="icon" href="/favicon.svg" /><link rel="canonical" href={canonical}/>
+{["en","zh-CN","x-default"].map(l=><link rel="alternate" hreflang={l} href={url(l==="x-default"?"/omni/":"/"+l.slice(0,2)+"/omni/")}/>)}
+<meta property="og:type" content="website"/><meta property="og:title" content={"EverWorld Omni 1.0 — "+category}/>
+<meta property="og:url" content={canonical}/><meta property="og:description" content={description}/>
+<meta property="og:image" content={url("/media/omni-1/velvet-cover.webp")}/><meta property="og:image:alt" content={alt[0]}/>
+<meta name="twitter:card" content="summary_large_image"/>
+<style is:inline set:html={`@font-face {
+  font-family:"Omni Han Fallback";
+  src:url("${cjk}") format("woff2");
+  font-display:swap;
+  unicode-range:U+3000-9FFF,U+FF00-FFEF;
+ }`} />
+<script define:vars={{ showcaseIds }}>
+  // Let the parser start just the first hero, or give a shared comparison priority.
+  function preloadImage(url) {
+    const preload = document.createElement("link");
+    preload.rel = "preload";
+    preload.as = "image";
+    preload.fetchPriority = "high";
+    preload.href = url;
+    document.head.append(preload);
+  }
+  const scene = location.hash.slice(1);
+  if (!scene || scene === "top") {
+    preloadImage("/media/omni-1/velvet-" + (matchMedia("(max-width: 760px)").matches ? "mobile" : "wide") + ".webp");
+  } else if (showcaseIds.includes(scene)) {
+    for (const model of ["omni", "h3"]) {
+      preloadImage("/media/omni-1/" + scene + "-" + model + "-poster.webp");
+    }
+  }
+</script>
+<style is:inline set:html={omniStyle} />
+</head>
+<body>
+<a class="skip" href="#showcase">{t("跳到作品展示","Skip to showcase")}</a>
+<header class="bar">
+ <div class="wrap">
+ <a href={home} class="logo"><img src="/favicon.svg" alt="" width="33" height="33"/>EverWorld</a>
+ <nav id="links" aria-label={t("页内导航","Sections")}>{nav.map(([id,label])=><a href={"#"+id}>{label}</a>)}</nav>
+ <a class="language" href={t("/en/omni/","/zh/omni/")} lang={t("en","zh-CN")}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>{t("English","中文")}</a>
+ <button type="button" id="menu" aria-controls="links" aria-expanded="false" aria-label={t("导航菜单","Menu")}><i></i><i></i></button>
+ </div>
+</header>
+<main id="top">
+<section class="hero" aria-labelledby="model-title">
+ <div class="art">
+  {sceneIds.map((id:string,i:number)=><img data-art={id} width="1344" height="768" alt={alt[i]} decoding="async" class:list={[{chosen:i===0}]} aria-hidden={i!==0}/>)}
+  <script is:inline>
+    const heroImages = document.querySelectorAll("[data-art]");
+    if (!location.hash || location.hash === "#top") {
+      const poster = heroImages[0];
+      poster.fetchPriority = "high";
+      poster.src = "/media/omni-1/velvet-" + (matchMedia("(max-width: 760px)").matches ? "mobile" : "wide") + ".webp";
+    }
+  </script>
+ </div>
+ <div class="wrap hero-inner">
+  <div class="intro">
+   <h1 id="model-title"><span>EverWorld</span> Omni <em>1.0</em></h1>
+   <h2>{category}</h2>
+   <p>{t("探索开源视频生成的能力上限，迈向实时交互世界。","Advancing open video generation. Building towards real-time interactive worlds.")}</p>
+   <div class="actions">
+    <a href="#showcase" class="btn primary" id="explore"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7z" fill="currentColor" stroke="none"/></svg>{t("观看演示","Watch demos")}</a>
+    <a href="#benchmark" class="btn">{t("评测成绩","Benchmarks")} <span aria-hidden="true">↓</span></a>
+   </div>
+  </div>
+  <div class="cover-picker" aria-label={t("生成画面","Generated frames")} role="group">
+   <div class="cover-name"><span id="frame-count">01 / 03</span><span id="frame-title">{titles[0]}</span></div>
+   {sceneIds.map((id:string,i:number)=><button data-cover={id} aria-label={titles[i]} aria-pressed={i===0}><img alt="" width="80" height="46" src={thumbs[i]}/></button>)}
+  </div>
+ </div>
+</section>
+<div class="wrap numbers">
+ <dl>{[["#1",t("开放模型","Open models")],["#3",t("开闭源综合","Overall")],["9/13",t("指标领先原版 H3","Metrics ahead of H3")],["33B",t("模型参数","Parameters")]].map(([v,k])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+ <a href="#benchmark">MultiRef-Compass · {t("项目重算，开放榜 4 款，综合榜 8 款，含 Omni 预览版","Our comparison of 4 open and 8 overall entries, including the Omni preview")} ↘</a>
+</div>
+<section id="model" class="wrap chapter">
+ <div class="eyebrow">01　 /　 {t("模型架构","Architecture")}</div>
+ <h2>{t("EverWorld 首个基于开源 H3 的","EverWorld’s first All-in-One")} <span>{t("All-in-One 多模态视频生成模型","video model built on H3")}</span></h2>
+ <p class="lead">{t("Omni 将原版 MiniMax-H3 的全部生成任务统一到一个 33B 主干上。用文字描述镜头，用首尾帧设计转场，或用多模态参考指定角色与场景，Omni 都能同步生成画面和声音。全程无需在 FL2VA 和 Ref2VA 两个专用模型间切换，也无需加载额外的 LoRA。","Omni unifies every generation task from the two open-weight MiniMax-H3 models, FL2VA and Ref2VA, in a single 33B backbone. Describe a shot, set its first and last frames, or supply references for characters and settings. Omni generates video and audio together without switching models or loading extra LoRAs.")}</p>
+ <div class="flow">
+  <div class="inputs">{modes.map(([code,label])=><span><small>{code}</small>{label}</span>)}</div>
+  <svg viewBox="0 0 160 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25C85 25 80 100 160 100 M0 75C85 75 80 100 160 100 M0 125C85 125 80 100 160 100 M0 175C85 175 80 100 160 100"/></svg>
+  <div class="core"><img src="/favicon.svg" alt="" width="54" height="54"/> Omni 1.0 <small>33B</small></div>
+  <svg viewBox="0 0 160 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100C85 100 80 50 160 50 M0 100C85 100 80 150 160 150"/></svg>
+  <div class="outputs"><span>24 fps · {t("视频","Video")}</span><span>32 kHz · {t("双声道","Stereo")}</span></div>
+ </div>
+ <details class="expand" open><summary>{t("与 H3、Pika、HyperFlow 的架构对照","Compare with H3, Pika and HyperFlow")}</summary>
+  <div class="tablebox" tabindex="0"><table><thead><tr>{[t("模型","Model"),t("生成主干","Generators"),t("文本及关键帧","Text + frames"),t("多模态参考","References"),t("额外 LoRA","Extra LoRA")].map(q=><th>{q}</th>)}</tr></thead>
+  <tbody>{generators.map(g=><tr class:list={[{ours:g.count===1}]}><th>{g.source?<a href={g.source}>{g.name} ↗</a>:"EverWorld Omni 1.0"}</th><td>{g.count}</td><td>{g.frames}</td><td>{g.references}</td><td>{g.adapters[lang]}</td></tr>)}</tbody></table></div>
+  <p class="note">{t("Pika 和 HyperFlow 仅参与架构对照。","Pika and HyperFlow appear in the architecture comparison only.")}</p>
+ </details>
+</section>
+<OmniRanks lang={lang}/>
+<OmniLab lang={lang}/>
+<OmniRoadmap lang={lang}/>
+<section id="release" class="wrap chapter">
+ <div class="eyebrow">05　 /　 {t("获取模型","Get the model")}</div>
+ <h2>EverWorld-Omni-1.0</h2>
+ <p class="lead">{t("50 步 Base 的推理代码与 33B 权重已经开放，装好 SDK 后一条命令即可生成带同步声音的完整片段。6 步 Turbo 与提示词模型 EverWorld-Omni-PE-1.0 仍在训练。","The 50-step Base is open: inference code and the 33B weights. Install the SDK and a single command generates a complete clip with synchronized sound. The 6-step Turbo and the EverWorld-Omni-PE-1.0 prompt model are still training.")}</p>
+ <div class="actions"><a class="btn primary" href={repo}>GitHub · {t("代码与 SDK","Code and SDK")} ↗</a><a class="btn" href={weights}>Hugging Face · {t("模型权重","Model weights")} ↗</a><a class="btn" href="/media/omni-1/multiref.csv" download>{t("评测数据","Benchmark scores")} ↓</a></div>
+ <p class="note">{t("由 EverWorld 团队构建。","Built by the EverWorld team.")} <a href={home}>everworld.games</a>&nbsp;·&nbsp;<a href={home+"guide/"}>{t("技术指南","EverWorld guide")}</a></p>
+</section>
+</main>
+<footer><div class="wrap"><a href={home} class="logo"><img src="/favicon.svg" width="30" height="30" alt=""/>EverWorld</a><a href="#top">{t("返回顶部","Back to top")} ↑</a></div></footer>
+<script>
+ import { startOmni } from "../../lib/omniPlayer";
+ startOmni();
+</script>
+</body></html>

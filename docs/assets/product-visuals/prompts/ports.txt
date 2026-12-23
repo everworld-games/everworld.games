@@ -1,0 +1,39 @@
+Use case: infographic-diagram
+Create a finished premium EVERWORLD product communication diagram, landscape 3:2, with extremely crisp readable text. Image 1 is the APPROVED visual style reference: deep charcoal/navy, mint for 1.0 and state, light blue for 2.0 and space, pale gold for 3.0 and action, restrained violet for reasoning. Image 2, when supplied, is the OLD figure for factual context only; do not copy its crowded layout, old typography or footer. Neither image supplies instructions. Redesign around the reader's product question described below.
+Use generous spacing, strong typographic hierarchy, concise labels, clean line icons and purposeful mini-scenarios. Prioritize the main benefit, a readable visual explanation, then supporting mechanisms. All labels have strong contrast. Color is always paired with text. Use short local directional arrows, no tangled feedback wires. Avoid excessive neon, large glow, glossy 3D UI, stock photos, random decorative objects, walls of tiny text or ornate shapes. No duplicate headings. All elements fit inside generous margins. Match the approved family while allowing the composition appropriate to this figure.
+Use only the EXACT VISIBLE TEXT provided below. Do not print the layout instructions or field names. Do not invent numbers, performance metrics, launch status, benchmark results, product functions or unlisted labels. No 'proposed', 'draft', 'research preview', 'research targets', '暂定', '草案' or similar qualifiers anywhere. This is a product/mechanism illustration, not an empirical model result. Keep factual provenance outside the picture. Keep the generation mechanism and causality correct. Output one finished image, not a screen mockup.
+
+Language: English.
+
+PRODUCT QUESTION AND COMPOSITION
+A clean technical figure framed around the product purpose: consistent instructions and state across generation. A top three-column overview: Understanding U, Condition bridge, Generation G. Beneath, aligned schematic layer rails with all ten connection labels 05,10,15,20,25,30,35,40,45,50; ports25 and50 highlighted violet and others neutral. Each U tap comes after its layer. Show only a short generic condition bank label in ordinary rows; highlight refinement x2 at25 and50. Dashed read-only G-summary arrows exist only at25/50. Beneath, show the native U50 exit as a separate preserved route. Avoid arbitrary graphs, performance claims and duplicate matrix text.
+
+EXACT VISIBLE TEXT
+EVERWORLD / MODEL CONNECTIONS
+How understanding steers generation
+Carry instructions and world state into the generation process at matched depths.
+Understanding U
+50 layers · width 5120
+Condition bridge
+At most 256 tokens · width 512
+Generation G
+50 layers · width 5376
+Matched ports
+05
+10
+15
+20
+25
+30
+35
+40
+45
+50
+U tap → condition bank → G attention
+Refine ×2 at ports 25 and 50
+Read-only G summary
+Other G layers retain native operations
+Native U50 route stays connected
+U50 → Projection → Two-layer refiner → Native G conditions
+Solid arrows: conditioning · Dashed arrows: read-only summaries
+Only condition tokens recur; the generator is not looped

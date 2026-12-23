@@ -1,0 +1,1886 @@
+{
+  "schemaVersion": 1,
+  "revision": "localized-cover-zh-r18",
+  "designRevision": "features-and-technical-optimizations-r11",
+  "repository": "https://github.com/jn-sidao/EverWorld",
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "brand": {
+    "name": "EverWorld",
+    "tagline": {
+      "en": "Real-time interactive spatial video models",
+      "zh": "实时互动空间视频模型"
+    },
+    "descriptor": {
+      "en": "Spatial video for interactive entertainment",
+      "zh": "面向互动娱乐的空间视频"
+    },
+    "heroDemo": "experience-reel",
+    "assets": [
+      "brand/everworld-mark.svg",
+      "brand/everworld-logo-dark.svg",
+      "brand/everworld-logo-light.svg",
+      "brand/world-engine-en.svg",
+      "brand/world-engine-zh.svg",
+      "brand/everworld-social.svg",
+      "brand/world-engine-en.webp",
+      "brand/world-engine-zh.webp",
+      "brand/everworld-social-zh.svg"
+    ],
+    "cover": {
+      "en": "media/og.webp",
+      "zh": "media/og-zh.webp"
+    }
+  },
+  "ui": {
+    "pageTitle": {
+      "en": "EverWorld — Real-time interactive spatial video models",
+      "zh": "EverWorld — 实时互动空间视频模型"
+    },
+    "pageDescription": {
+      "en": "Real-time interactive spatial video: interactive scene generation, large-scale spatial orchestration and agent-driven scene evolution.",
+      "zh": "实时互动空间视频模型：交互式场景生成、大规模空间编排、智能体驱动的场景演化。"
+    },
+    "navVision": {
+      "en": "Vision",
+      "zh": "愿景"
+    },
+    "navVersions": {
+      "en": "Versions",
+      "zh": "版本路线"
+    },
+    "navArchitecture": {
+      "en": "Architecture",
+      "zh": "架构"
+    },
+    "navRoadmap": {
+      "en": "Roadmap",
+      "zh": "路线图"
+    },
+    "navResearch": {
+      "en": "Join us",
+      "zh": "加入我们"
+    },
+    "repository": {
+      "en": "Repository",
+      "zh": "代码仓库"
+    },
+    "repoAccess": {
+      "en": "Source code on GitHub",
+      "zh": "GitHub 源码"
+    },
+    "researchPreview": {
+      "en": "Project overview",
+      "zh": "项目概览"
+    },
+    "concept": {
+      "en": "Experience video",
+      "zh": "体验视频"
+    },
+    "mechanismLabel": {
+      "en": "Mechanism schematic",
+      "zh": "机制图解"
+    },
+    "heroKicker": {
+      "en": "EVERWORLD / INTERACTIVE VIDEO",
+      "zh": "EVERWORLD / 实时互动空间视频"
+    },
+    "heroLine1": {
+      "en": "The next scene,",
+      "zh": "下一幕"
+    },
+    "heroLine2": {
+      "en": "shaped by you",
+      "zh": "因你而变"
+    },
+    "heroDescription": {
+      "en": "Explore a scene, act on its objects and talk to its characters. Your input shapes what happens next.",
+      "zh": "探索场景、操作物品、与角色交流。你的输入决定接下来发生的事。"
+    },
+    "watchVision": {
+      "en": "Watch the film",
+      "zh": "观看影片"
+    },
+    "explore": {
+      "en": "Explore the roadmap",
+      "zh": "探索技术路线"
+    },
+    "heroFootnote": {
+      "en": "Explore the experience, then the architecture.",
+      "zh": "从使用体验，了解模型架构。"
+    },
+    "studioLabel": {
+      "en": "PLAY · EXPLORE · INTERACT",
+      "zh": "游玩 · 探索 · 互动"
+    },
+    "studioDescription": {
+      "en": "Open a path through a game world, then explore a spatial garden.",
+      "zh": "开启游戏世界中的通路，再探索一座空间花园。"
+    },
+    "overviewTitle": {
+      "en": "Play. Expand. Bring characters to life.",
+      "zh": "从局部互动，到空间扩展，再到角色演进"
+    },
+    "overviewDescription": {
+      "en": "Three versions, one continuous path.",
+      "zh": "三个版本，一条递进路线。"
+    },
+    "watchFor": {
+      "en": "What to notice",
+      "zh": "观看重点"
+    },
+    "mechanism": {
+      "en": "How it works",
+      "zh": "对应机制"
+    },
+    "watchFilm": {
+      "en": "Watch film",
+      "zh": "观看影片"
+    },
+    "stageFilm": {
+      "en": "Version walkthrough",
+      "zh": "版本介绍"
+    },
+    "capabilities": {
+      "en": "Related videos",
+      "zh": "相关视频"
+    },
+    "seconds": {
+      "en": "sec",
+      "zh": "秒"
+    },
+    "comparisonTitle": {
+      "en": "Coarse structure. Generated detail.",
+      "zh": "粗模承载结构，模型生成细节。"
+    },
+    "comparisonDescription": {
+      "en": "Compare the scene’s coarse structure with its generated appearance. Geometry, object identity and executed state guide the final view.",
+      "zh": "对比场景的粗模结构与生成外观。几何、对象身份和执行状态共同约束最终画面。"
+    },
+    "previewWorld": {
+      "en": "Executable preview",
+      "zh": "可执行白模"
+    },
+    "neuralAppearance": {
+      "en": "Neural appearance",
+      "zh": "神经视觉"
+    },
+    "compareSlider": {
+      "en": "Reveal neural appearance",
+      "zh": "调整神经视觉显示比例"
+    },
+    "architectureTitle": {
+      "en": "Product capabilities and shared foundation",
+      "zh": "产品能力演进与共享底座"
+    },
+    "architectureDescription": {
+      "en": "A shared generation core, extended by executable scenes and multimodal agents.",
+      "zh": "共享生成底座，逐步扩展可执行场景与多模态智能体。"
+    },
+    "svgLink": {
+      "en": "Open full diagram",
+      "zh": "查看完整配图"
+    },
+    "architectureMobile": {
+      "en": "Follow the data flow",
+      "zh": "按数据流理解架构"
+    },
+    "roadmapTitle": {
+      "en": "Development roadmap",
+      "zh": "开发路线"
+    },
+    "roadmapDescription": {
+      "en": "Develop persistent interaction, executable scenes and autonomous characters in sequence. Track audiovisual quality, throughput and response latency.",
+      "zh": "依次推进持久交互、可执行场景与自主角色，跟踪视听质量、生成吞吐和响应延迟。"
+    },
+    "currentStatus": {
+      "en": "Where the project stands",
+      "zh": "项目当前状态"
+    },
+    "currentStatusText": {
+      "en": "Explore the model, runtime, examples and evaluation tools in the repository. The status page tracks implementation and model releases.",
+      "zh": "仓库包含模型、运行时、示例和评测工具。实现进展与模型发布信息见项目状态页。"
+    },
+    "researchTitle": {
+      "en": "Build the next chapter with us",
+      "zh": "一起实现下一代互动视频"
+    },
+    "researchDescription": {
+      "en": "Contribute to the models, runtime, evaluation or interactive experiences.",
+      "zh": "欢迎参与模型、运行时、评测和交互体验的开发。"
+    },
+    "guideTitle": {
+      "en": "Vision & architecture guide",
+      "zh": "愿景与架构指南"
+    },
+    "guideText": {
+      "en": "Read the technical guide",
+      "zh": "阅读技术文档"
+    },
+    "quickstartTitle": {
+      "en": "Start with state persistence",
+      "zh": "从状态保持示例开始"
+    },
+    "quickstartText": {
+      "en": "A CPU example demonstrates ledger, branch, and restore behavior without model weights.",
+      "zh": "CPU 示例展示账本、分支与恢复，无需模型权重。"
+    },
+    "evaluationTitle": {
+      "en": "Evaluation & release status",
+      "zh": "评测与发布状态"
+    },
+    "evaluationText": {
+      "en": "Evaluation protocols, reproducible runs and model release progress.",
+      "zh": "评测协议、复现实验与模型发布进展。"
+    },
+    "sourceNote": {
+      "en": "EverWorld · Real-time interactive spatial video models",
+      "zh": "EverWorld · 实时互动空间视频模型"
+    },
+    "footerTag": {
+      "en": "Real-time interactive spatial video models",
+      "zh": "实时互动空间视频模型"
+    },
+    "close": {
+      "en": "Close video",
+      "zh": "关闭视频"
+    },
+    "sound": {
+      "en": "Sound is muted by default. Use the player to enable it.",
+      "zh": "声音默认关闭，可通过播放器开启。"
+    },
+    "dialogSource": {
+      "en": "Produced with GPT Image 2 and Seedance, with interface animation and bilingual subtitles.",
+      "zh": "使用 GPT Image 2 与 Seedance 制作，配合界面动画和中英文字幕。"
+    },
+    "skip": {
+      "en": "Skip to content",
+      "zh": "跳转到正文"
+    },
+    "back": {
+      "en": "Back to the project",
+      "zh": "返回项目首页"
+    },
+    "guideKicker": {
+      "en": "THE RESEARCH GUIDE",
+      "zh": "研究指南"
+    },
+    "principlesTitle": {
+      "en": "What makes video interactive",
+      "zh": "互动视频背后的技术基础"
+    },
+    "navApplications": {
+      "en": "Applications",
+      "zh": "应用场景"
+    },
+    "applicationsKicker": {
+      "en": "INTERACTIVE ENTERTAINMENT",
+      "zh": "互动直播与互动影游"
+    },
+    "applicationsTitle": {
+      "en": "The freedom to explore is yours",
+      "zh": "把探索的自由，交给玩家"
+    },
+    "applicationsDescription": {
+      "en": "Explore a space, operate a mechanism or talk to a character. Games, VR and interactive stories share one ambition: let player input shape the experience.",
+      "zh": "探索空间、操作机关、与角色对话。面向互动游戏、VR 与互动叙事，让玩家的输入持续影响体验。"
+    },
+    "applicationTarget": {
+      "en": "Application vision",
+      "zh": "应用愿景"
+    },
+    "architectureConnection": {
+      "en": "Inside the architecture",
+      "zh": "对应架构"
+    },
+    "studyFilm": {
+      "en": "Watch the feature reel",
+      "zh": "观看功能短片"
+    },
+    "engineCaption": {
+      "en": "Three versions share the same state, spatial and audiovisual foundation.",
+      "zh": "三个版本共享状态、空间与音视频生成底座。"
+    },
+    "technicalTitle": {
+      "en": "Core problems. Technical approach.",
+      "zh": "核心问题与技术重点"
+    },
+    "learningLabel": {
+      "en": "Learning focus",
+      "zh": "训练与学习重点"
+    },
+    "acceptanceLabel": {
+      "en": "Acceptance scenario",
+      "zh": "代表性验收场景"
+    },
+    "gateLabel": {
+      "en": "Acceptance gate",
+      "zh": "完成关口"
+    },
+    "scopeLabel": {
+      "en": "What this film illustrates",
+      "zh": "本段影片说明什么"
+    },
+    "targetLabel": {
+      "en": "Capability targets",
+      "zh": "目标能力"
+    },
+    "progressionLabel": {
+      "en": "Builds on the same foundation",
+      "zh": "沿用同一套空间与状态基础"
+    },
+    "sharedFoundation": {
+      "en": "Shared identity · coordinates · actions · state · events · audiovisual time",
+      "zh": "共用对象身份 · 空间坐标 · 动作 · 状态 · 事件 · 音视频时间线"
+    },
+    "heroProgression": {
+      "en": "Play → Compose → Evolve",
+      "zh": "从可玩，到可编排，再到可演化"
+    },
+    "heroRoadmapLabel": {
+      "en": "Research roadmap · 1.0 → 3.0",
+      "zh": "研发路线 · 1.0 → 3.0"
+    },
+    "heroApplications": {
+      "en": "Explore the applications",
+      "zh": "探索应用场景"
+    },
+    "heroConceptLabel": {
+      "en": "Experience video",
+      "zh": "体验视频"
+    },
+    "narrativeLabel": {
+      "en": "Interaction sequence",
+      "zh": "交互时序"
+    },
+    "narrativePlayer": {
+      "en": "Player",
+      "zh": "玩家"
+    },
+    "narrativeCharacter": {
+      "en": "AI character",
+      "zh": "AI 角色"
+    },
+    "narrativeInput": {
+      "en": "Wait—take the shield instead.",
+      "zh": "等等，换盾牌。"
+    },
+    "narrativeReply": {
+      "en": "Got it. I’ll change the plan.",
+      "zh": "好，我调整计划。"
+    },
+    "narrativeFlow": {
+      "en": "Voice / text → character decision → action",
+      "zh": "语音／文本 → 角色决策 → 行动"
+    },
+    "overviewNote": {
+      "en": "Room-scale interaction → larger connected spaces → autonomous characters.",
+      "zh": "房间级互动 → 大规模连通空间 → 自主角色与剧情演进"
+    },
+    "joinEmail": {
+      "en": "wenxiang@zju.edu.cn",
+      "zh": "wenxiang@zju.edu.cn"
+    },
+    "filmStudy": {
+      "en": "Product experience",
+      "zh": "产品使用体验"
+    },
+    "productionLabel": {
+      "en": "Production notes",
+      "zh": "制作说明"
+    },
+    "productionNote": {
+      "en": "Scenes and sound: GPT Image 2 and Seedance. Interface animation, dialogue and subtitles are composed for the product walkthrough.",
+      "zh": "场景与声音使用 GPT Image 2 和 Seedance 制作，配合界面动画、角色对白和字幕展示产品使用过程。"
+    }
+  },
+  "stages": [
+    {
+      "id": "v1",
+      "version": "1.0",
+      "accent": "mint",
+      "status": {
+        "en": "In development",
+        "zh": "开发中"
+      },
+      "title": {
+        "en": "Interactive scene generation",
+        "zh": "交互式场景生成"
+      },
+      "subtitle": {
+        "en": "Interactive scene generation",
+        "zh": "交互式场景生成"
+      },
+      "description": {
+        "en": "Make a room or small connected scene continuously playable: input drives coherent scene dynamics, audiovisual generation continues, and identities and consequences persist across views.",
+        "zh": "让房间或小型连通场景成为可持续游玩的体验：输入驱动连贯场景动态，音视频持续生成，身份与互动后果跨视角延续。"
+      },
+      "promise": {
+        "en": "User input changes the scene. The next view continues from that change.",
+        "zh": "输入改变场景，下一幕接着变化继续。"
+      },
+      "primary": "v1-persistence",
+      "capabilities": [
+        "v1-perception",
+        "v1-reconciliation"
+      ],
+      "principles": [
+        {
+          "en": "Context-sensitive dynamic interaction",
+          "zh": "情境驱动的动态交互"
+        },
+        {
+          "en": "Continuous audiovisual generation",
+          "zh": "持续音视频生成"
+        },
+        {
+          "en": "Spatiotemporal consistency and persistent consequences",
+          "zh": "时空一致与后果保持"
+        }
+      ],
+      "roadmap": {
+        "en": "Interaction response → scene continuity → long-stream / real-time qualification",
+        "zh": "交互响应 → 场景连续性 → 长流与实时验收"
+      },
+      "boundary": {
+        "en": "Room-scale qualification; open-ended time does not imply unlimited spatial extent. Looped refinement is confined to the condition bank, never G.",
+        "zh": "先验收房间或小型连通场景；时间无限流不等于无限空间。Looped 仅细化条件 bank，G 内部不加循环。"
+      },
+      "architecture": [
+        {
+          "en": "Persistent state and memory",
+          "zh": "持久状态与长期记忆"
+        },
+        {
+          "en": "3D perception and reconciliation",
+          "zh": "3D 感知与几何一致化"
+        },
+        {
+          "en": "H3 understanding U",
+          "zh": "H3 理解流 U"
+        },
+        {
+          "en": "State encoding and Looped MoT",
+          "zh": "状态编码与 Looped MoT"
+        },
+        {
+          "en": "Joint audiovisual generator G",
+          "zh": "联合音视频生成 G"
+        },
+        {
+          "en": "Block-causal generation and commit",
+          "zh": "块因果生成与提交"
+        }
+      ],
+      "navLabel": {
+        "en": "Playable video",
+        "zh": "持续可玩"
+      },
+      "technical": [
+        {
+          "title": {
+            "en": "Persistent state and memory",
+            "zh": "持久状态与长期记忆"
+          },
+          "description": {
+            "en": "Store states, relations, events and appearance evidence with stable entity IDs, time, provenance and versions. Retrieve valid evidence while preserving real changes.",
+            "zh": "以稳定实体 ID、时间、来源和版本保存状态、关系、事件与外观证据；按有效性检索，保留真实变化。"
+          }
+        },
+        {
+          "title": {
+            "en": "3D perception and reconciliation",
+            "zh": "3D 感知与几何一致化"
+          },
+          "description": {
+            "en": "Align multi-view evidence in scene or entity-local coordinates. Separate static backgrounds from dynamic foregrounds; use depth, masks, tracks and available pose evidence to constrain view changes.",
+            "zh": "将多视角证据对齐到空间／实体局部坐标；分开处理静态背景与动态前景，用深度、掩码、轨迹及可用姿态约束视角变化。"
+          }
+        },
+        {
+          "title": {
+            "en": "H3 understanding U",
+            "zh": "H3 理解流 U"
+          },
+          "description": {
+            "en": "Encode text, image and video references into semantic features; retain the matched native U→G conditioning outlet.",
+            "zh": "编码文本、图像和视频参考，提供语义条件；保留已匹配的原生 U→G 出口。"
+          }
+        },
+        {
+          "title": {
+            "en": "State encoding and Looped MoT",
+            "zh": "状态编码与 Looped MoT"
+          },
+          "description": {
+            "en": "Build a condition bank from state tokens and U features. Refine only the bank using a read-only G summary, then fuse through the existing ports.",
+            "zh": "状态 token 与 U 特征共同构建条件 bank；只读 G 摘要用于 bank 循环细化，再通过已有融合端口进入 G。"
+          }
+        },
+        {
+          "title": {
+            "en": "Joint audiovisual generator G",
+            "zh": "联合音视频生成 G"
+          },
+          "description": {
+            "en": "Feed history, references and reprojected media through native media paths, aligned geometry through spatial adapters, and camera/actions through fast control. No Looped blocks inside G.",
+            "zh": "历史、参考和重投影媒体沿原生媒体路径输入；空间 Adapter 提供对齐条件，相机／动作走快速控制。G 内部不加 Looped。"
+          }
+        },
+        {
+          "title": {
+            "en": "Block-causal generation and commit",
+            "zh": "块因果生成与提交"
+          },
+          "description": {
+            "en": "Validate outputs, commit eligible history and state updates, then continue the next chunk. Bounded active context and long-term retrieval support continuous interaction.",
+            "zh": "检查输出、提交有效历史和状态增量，再生成下一块；有界活跃上下文与长期检索支撑持续交互。"
+          }
+        }
+      ],
+      "learning": {
+        "en": "Interaction timing, geometry consistency, state-aware retrieval and self-history continuation; qualify Quality, Stream and RT separately.",
+        "zh": "互动时序、几何一致性、状态感知检索与自身历史续写；Quality、Stream、RT 分别验收。"
+      },
+      "acceptance": {
+        "en": "In a cabin, call the dog closer; a knock draws its attention and the companion turns. Choose to welcome the visitor, change viewpoint and return. Check unchanged identities, plausible movement/contact, reactions to the new arrival and no repeated knock.",
+        "zh": "在小屋中招呼小狗靠近；敲门引起小狗注意、同伴转头。选择开门迎客，切换视角后返回，检查身份不变、运动与接触合理、对新来客的反应延续、敲门声不重复。"
+      },
+      "mediaScope": {
+        "en": "Shop interaction and a return shot show input responses and the retained map state.",
+        "zh": "通过店内互动与回看镜头，展示操作回应和地图状态的延续。"
+      },
+      "figureHeight": 900,
+      "focus": {
+        "en": "Playable interaction · open-ended AV · cross-view consistency · persistent consequences",
+        "zh": "可游戏化互动 · 无限流生成 · 跨视角一致 · 后果保持"
+      },
+      "gate": {
+        "en": "User input produces coherent scene dynamics and audiovisual feedback; identities, motion, spatial structure and consequences persist across viewpoints and generated chunks.",
+        "zh": "用户输入引起连贯的场景动态与视听反馈，身份、动作、空间结构与互动后果跨视角、跨生成块延续。"
+      },
+      "heroLabel": {
+        "en": "Play",
+        "zh": "可玩"
+      },
+      "heroSummary": {
+        "en": "Make a room or small connected scene continuously playable: input drives coherent scene dynamics, audiovisual generation continues, and identities and consequences persist across views.",
+        "zh": "让房间或小型连通场景成为可持续游玩的体验：输入驱动连贯场景动态，音视频持续生成，身份与互动后果跨视角延续。"
+      },
+      "headline": {
+        "en": "Interactive scene generation",
+        "zh": "交互式场景生成"
+      },
+      "keywords": [
+        {
+          "en": "Dynamic interaction",
+          "zh": "动态交互"
+        },
+        {
+          "en": "Continuous generation",
+          "zh": "持续生成"
+        },
+        {
+          "en": "Spatiotemporal consistency",
+          "zh": "时空一致"
+        },
+        {
+          "en": "Persistent consequences",
+          "zh": "后果保持"
+        }
+      ],
+      "story": "live-room",
+      "useCaseDescription": {
+        "en": "Explore a room-scale scene with your audience: ring the bell, unfold the map and get a response. Audiovisual generation continues, and your changes persist when you look away and return.",
+        "zh": "和观众一起探索房间级场景：拨铃、展开地图，场景随操作回应。音视频持续生成，切换视角再回来，刚才的变化依然延续。"
+      },
+      "userRole": {
+        "en": "Participant",
+        "zh": "参与者"
+      },
+      "experiencePromise": {
+        "en": "Every action becomes part of the scene.",
+        "zh": "你的每次操作，都成为场景的一部分。"
+      }
+    },
+    {
+      "id": "v2",
+      "version": "2.0",
+      "accent": "blue",
+      "status": {
+        "en": "Planned",
+        "zh": "规划中"
+      },
+      "title": {
+        "en": "Large-scale spatial orchestration",
+        "zh": "大规模空间编排"
+      },
+      "subtitle": {
+        "en": "Large-scale spatial orchestration",
+        "zh": "大规模空间编排"
+      },
+      "description": {
+        "en": "Make connected spaces and scene dynamics plannable, executable and controllable. Expand beyond room-scale interaction through hierarchical organization while retaining the shared AV generation core.",
+        "zh": "让连通空间与场景动态可规划、可执行、可控制。通过分层组织扩大空间规模，沿用共同的音视频生成底座。"
+      },
+      "promise": {
+        "en": "Instant 3D Object + Scene Simulation",
+        "zh": "即时生成式对象 + 场景模拟"
+      },
+      "primary": "v2-executable",
+      "capabilities": [
+        "v2-physics",
+        "v2-neural-render"
+      ],
+      "principles": [
+        {
+          "en": "MLLM planning + code-defined scenes and rules",
+          "zh": "MLLM 分层规划 + 代码表征场景与规则"
+        },
+        {
+          "en": "Coarse proxy + executable properties + generation conditions + state",
+          "zh": "粗几何代理 + 可执行属性 + 生成条件 + 运行状态"
+        },
+        {
+          "en": "Physics advances the proxy; 1.0-derived AV presents it",
+          "zh": "物理推进代理，1.0 衍生模型生成视听"
+        }
+      ],
+      "roadmap": {
+        "en": "Verified programs → state-conditioned AV → cross-region interaction",
+        "zh": "程序验证 → 状态约束 AV → 跨区域持续交互"
+      },
+      "boundary": {
+        "en": "A coding agent authors verified programs; the executor owns modeled state. High-quality AV still uses generation and must be trained to follow execution.",
+        "zh": "Coding Agent 构建经验证的程序，执行器维护已建模状态；高质量 AV 仍依赖生成，需要训练其遵从执行条件。"
+      },
+      "architecture": [
+        {
+          "en": "Multimodal coding agent",
+          "zh": "多模态 Coding Agent"
+        },
+        {
+          "en": "Executable representation p = (C, E, A)",
+          "zh": "可执行表征 p＝(C, E, A)"
+        },
+        {
+          "en": "Executor and persistent state S",
+          "zh": "执行器与持久状态 S"
+        },
+        {
+          "en": "Hierarchical state encoder → MoT",
+          "zh": "层级状态编码器 → MoT"
+        },
+        {
+          "en": "Spatial adapter → G",
+          "zh": "空间 Adapter → G"
+        },
+        {
+          "en": "Appearance memory M → G",
+          "zh": "外观记忆 M → G"
+        }
+      ],
+      "navLabel": {
+        "en": "Controllable scenes",
+        "zh": "场景编排"
+      },
+      "technical": [
+        {
+          "title": {
+            "en": "Multimodal coding agent",
+            "zh": "多模态 Coding Agent"
+          },
+          "description": {
+            "en": "Plan regions and entities during creation/editing. Emit code, a DSL or an executable structured specification; preview, check constraints, diagnose and revise locally before committing.",
+            "zh": "创建／编辑时规划区域和实体，输出代码、DSL 或可执行结构化描述；经过预览、约束检查、诊断和局部修订后提交。"
+          }
+        },
+        {
+          "title": {
+            "en": "Executable representation p = (C, E, A)",
+            "zh": "可执行表征 p＝(C, E, A)"
+          },
+          "description": {
+            "en": "C defines region connectivity, entities, coarse geometry and physical composition. E defines input-conditioned dynamics, skills, controllers and events. A defines appearance, materials, style, references and sound.",
+            "zh": "C 定义区域连接、实体、粗几何与物理组成；E 定义输入驱动的动态规则、技能、控制器与事件；A 定义外观、材质、风格、参考和声音。"
+          }
+        },
+        {
+          "title": {
+            "en": "Executor and persistent state S",
+            "zh": "执行器与持久状态 S"
+          },
+          "description": {
+            "en": "Physics, skills and behavior controllers advance state under player actions. Distinguish kinematic control from physics solving. Region streaming, local computation and distant event updates extend spatial scale.",
+            "zh": "物理引擎、技能和行为控制器根据玩家动作推进状态；运动学控制与物理求解分别记录。分区加载、局部计算和远处事件推进支撑空间扩展。"
+          }
+        },
+        {
+          "title": {
+            "en": "Hierarchical state encoder → MoT",
+            "zh": "层级状态编码器 → MoT"
+          },
+          "description": {
+            "en": "Encode active regions, entities, relations and events into bounded tokens fused with U features. The coding agent does not run at every physics step.",
+            "zh": "将活跃区域、实体、关系和事件编码为有界 token，与 U 的语义条件融合；每个物理步无需重新调用 coding agent。"
+          }
+        },
+        {
+          "title": {
+            "en": "Spatial adapter → G",
+            "zh": "空间 Adapter → G"
+          },
+          "description": {
+            "en": "Align coarse RGB, depth, instance masks, visibility and motion with the video latent grid. Read known execution state directly.",
+            "zh": "将当前相机下的白模 RGB、深度、实例掩码、可见性与运动对齐到视频 latent；已知执行状态直接读取。"
+          }
+        },
+        {
+          "title": {
+            "en": "Appearance memory M → G",
+            "zh": "外观记忆 M → G"
+          },
+          "description": {
+            "en": "Bind references by entity ID, local coordinates and state version; retain detail through media latents and view reprojection instead of compressing all controls into semantic tokens.",
+            "zh": "按实体 ID、局部坐标与状态版本绑定参考，采用媒体 latent 和视角重投影保留细节；避免把所有控制压成语义 token。"
+          }
+        }
+      ],
+      "learning": {
+        "en": "Bind executable state, geometry and interventions to continuous AV; adapt state/spatial encoders and MoT before selective G tuning.",
+        "zh": "训练执行状态、几何和干预结果与持续 AV 的绑定；先适配状态／空间编码与 MoT，再选择性调整 G。"
+      },
+      "acceptance": {
+        "en": "Leave a dungeon, traverse palace corridors and streets, operate a bridge, then revisit. Check fixed landmarks, route topology and persistent mechanism state.",
+        "zh": "离开地牢，穿过宫廊与街巷，操作吊桥后回访；检查固定地标、路线连接与机关状态保留。"
+      },
+      "mediaScope": {
+        "en": "Scene layout, route editing and a mooring rule illustrate spatial composition and control.",
+        "zh": "通过场景布局、路线编辑和系缆规则，展示空间编排与控制。"
+      },
+      "figureHeight": 1030,
+      "focus": {
+        "en": "Connected spaces · language-based editing · generative objects · execution-constrained AV",
+        "zh": "连通空间 · 自然语言编辑 · 即时生成式对象 · 执行约束生成"
+      },
+      "gate": {
+        "en": "Navigate connected regions and revisit changed objects; geometry, topology and rule effects persist across boundaries.",
+        "zh": "跨区域探索与回访，保持几何、连接和物品状态一致，规则后果能跨区传播。"
+      },
+      "heroLabel": {
+        "en": "Compose",
+        "zh": "可编排"
+      },
+      "heroSummary": {
+        "en": "Make connected spaces and scene dynamics plannable, executable and controllable. Expand beyond room-scale interaction through hierarchical organization while retaining the shared AV generation core.",
+        "zh": "让连通空间与场景动态可规划、可执行、可控制。通过分层组织扩大空间规模，沿用共同的音视频生成底座。"
+      },
+      "headline": {
+        "en": "Large-scale spatial orchestration",
+        "zh": "大规模空间编排"
+      },
+      "keywords": [
+        {
+          "en": "Coding agent + C/E/A",
+          "zh": "Coding Agent + C/E/A"
+        },
+        {
+          "en": "Coarse execution",
+          "zh": "粗模与分区执行"
+        },
+        {
+          "en": "Execution-conditioned AV",
+          "zh": "执行状态约束 AV"
+        }
+      ],
+      "story": "create-explore",
+      "useCaseDescription": {
+        "en": "Describe a larger scene, then shape connected streets, docks and a lighthouse. Create interactive objects, edit the layout and rules, and step inside to try the space you designed.",
+        "zh": "用自然语言构建更大的连通场景，从补给店扩展到街区、码头和灯塔。即时创建可交互对象，修改布局与规则，再进入试玩。"
+      },
+      "userRole": {
+        "en": "Creator",
+        "zh": "创造者"
+      },
+      "experiencePromise": {
+        "en": "From joining a scene to shaping the adventure.",
+        "zh": "从参与一个场景，到编排整场冒险。"
+      }
+    },
+    {
+      "id": "v3",
+      "version": "3.0",
+      "accent": "amber",
+      "status": {
+        "en": "Research",
+        "zh": "研究中"
+      },
+      "title": {
+        "en": "Agent-driven scene evolution",
+        "zh": "智能体驱动的场景演化"
+      },
+      "subtitle": {
+        "en": "Agent-driven scene evolution",
+        "zh": "智能体驱动的场景演化"
+      },
+      "description": {
+        "en": "Let agents converse, reason and act autonomously in 2.0’s executable spaces. Players can interrupt or revise intentions while agents with independent memories and goals keep the scene evolving.",
+        "zh": "让智能体在 2.0 的可执行空间中交流、推演和自主行动。玩家可以插话与改口，角色依据独立记忆和目标持续推动场景演化。"
+      },
+      "promise": {
+        "en": "Interrupt the conversation. Redirect the task. The scene keeps going.",
+        "zh": "随时插话，调整任务；场景与其他智能体继续运行。"
+      },
+      "primary": "v3-world-engine",
+      "capabilities": [
+        "v3-counterfactual",
+        "v3-assets"
+      ],
+      "principles": [
+        {
+          "en": "Continuous input-state perception and full-duplex interaction",
+          "zh": "持续输入状态感知与全双工交互"
+        },
+        {
+          "en": "Memory, goals, counterfactual planning and grounded actions",
+          "zh": "记忆、目标、反事实推演与场景内行动"
+        },
+        {
+          "en": "Autonomous multi-agent interaction and persistent evolution",
+          "zh": "自主多智能体互动与持续演化"
+        }
+      ],
+      "roadmap": {
+        "en": "Live duplex + one agent → multi-agent reasoning → persistent autonomous scene",
+        "zh": "在线全双工与单智能体 → 多智能体推演 → 长期自主演化"
+      },
+      "boundary": {
+        "en": "Live facts, role beliefs and hypothetical branches stay separate. Add dedicated audio understanding and streaming speech; 3D/4DGS reuse is optional.",
+        "zh": "正式事实、角色认知与假设分支分离；新增音频理解与流式语音，3D／4DGS 复用作为可选优化。"
+      },
+      "architecture": [
+        {
+          "en": "Streaming multimodal encoding",
+          "zh": "流式多模态编码"
+        },
+        {
+          "en": "Shared MLLM + independent role context",
+          "zh": "共享 MLLM＋独立角色上下文"
+        },
+        {
+          "en": "Skills and behavior execution",
+          "zh": "技能与行为执行"
+        },
+        {
+          "en": "Isolated rollout and evaluation",
+          "zh": "独立分支推演与评价"
+        },
+        {
+          "en": "Full-duplex dialogue and streaming speech",
+          "zh": "全双工对话与流式语音"
+        },
+        {
+          "en": "Persistent evolution and scheduling",
+          "zh": "长期演化与分层调度"
+        }
+      ],
+      "navLabel": {
+        "en": "Live characters",
+        "zh": "角色互动"
+      },
+      "technical": [
+        {
+          "title": {
+            "en": "Streaming multimodal encoding",
+            "zh": "流式多模态编码"
+          },
+          "description": {
+            "en": "Incrementally receive speech, vision, text, actions and scene events; track input state and keep listening during speech and action.",
+            "zh": "增量接收语音、视觉、文本、操作与场景事件；感知输入状态，角色说话和行动时仍继续监听。"
+          }
+        },
+        {
+          "title": {
+            "en": "Shared MLLM + independent role context",
+            "zh": "共享 MLLM＋独立角色上下文"
+          },
+          "description": {
+            "en": "Share model parameters while maintaining each role's knowledge, episodic memory, goals and relationships. Produce dialogue, skill/action parameters and cognition updates; beliefs do not rewrite scene facts.",
+            "zh": "角色共享模型参数，分别维护可知状态、经历记忆、目标和关系；输出对话、动作／技能参数与认知更新。角色观点不改写场景事实。"
+          }
+        },
+        {
+          "title": {
+            "en": "Skills and behavior execution",
+            "zh": "技能与行为执行"
+          },
+          "description": {
+            "en": "The MLLM selects and composes skills; controllers/executors handle navigation, gait, contact and high-frequency physics. Agents share the scene and scheduling but retain local cognition.",
+            "zh": "MLLM 选择和组合技能；导航、步态、接触和高频物理由控制器／执行器落实。多个角色共享场景与调度，各自拥有局部认知。"
+          }
+        },
+        {
+          "title": {
+            "en": "Isolated rollout and evaluation",
+            "zh": "独立分支推演与评价"
+          },
+          "description": {
+            "en": "Construct candidate branches from the role's available knowledge. Reuse the 2.0 executor plus uncertain predictions of other agents; compare outcomes and commit only selected actions to the live scene.",
+            "zh": "根据角色可知信息构建候选分支，复用 2.0 执行器，并对其他角色的行为进行不确定性预测；比较结果，只把选定动作提交到正式场景。"
+          }
+        },
+        {
+          "title": {
+            "en": "Full-duplex dialogue and streaming speech",
+            "zh": "全双工对话与流式语音"
+          },
+          "description": {
+            "en": "Add audio understanding, incremental dialogue control and speech decoding. Align dialogue, lips, expressions, actions and ambience through shared time and events.",
+            "zh": "新增音频理解、增量对话控制和流式语音解码；支持边听边说与打断。对白、口型、表情、动作和环境声通过统一时间／事件对齐。"
+          }
+        },
+        {
+          "title": {
+            "en": "Persistent evolution and scheduling",
+            "zh": "长期演化与分层调度"
+          },
+          "description": {
+            "en": "Actions change resources, tasks and relationships; experiences affect later decisions. Update nearby activity promptly and distant activity at lower frequency or on events.",
+            "zh": "行动改变资源、任务与关系，经历再影响决策；近处及时更新，远处低频或事件驱动推进，持续保存有效状态。"
+          }
+        }
+      ],
+      "learning": {
+        "en": "Multimodal action trajectories, interruption handling, long-term goals, rollout evaluation and multi-agent feedback.",
+        "zh": "训练多模态行动轨迹、打断响应、长期目标、推演评价和多智能体反馈。"
+      },
+      "acceptance": {
+        "en": "Interrupt “bring the sword” with “bring the shield.” Speech and action adapt while other agents continue. A damaged town bridge changes routes, deliveries and repair through agent interaction.",
+        "zh": "把“拿剑”改口为“拿盾牌”，语音与行动同步调整，其他角色继续运行；小镇桥梁损坏后，角色自主改道、调整补货、协商和维修。"
+      },
+      "mediaScope": {
+        "en": "A conversation, an interruption and a revised plan connect the guide’s tasks with the boat preparation.",
+        "zh": "通过对话、插话和计划调整，串起向导任务与备船协作。"
+      },
+      "figureHeight": 1140,
+      "focus": {
+        "en": "Full-duplex interaction · autonomous roles · action rollouts · persistent evolution",
+        "zh": "全双工互动 · 自主角色 · 行动推演 · 持续演化"
+      },
+      "gate": {
+        "en": "Players can interrupt and redirect agents while other agents and the scene keep evolving coherently.",
+        "zh": "玩家能插话并调整任务，其他智能体与场景仍然一致地持续演化。"
+      },
+      "heroLabel": {
+        "en": "Evolve",
+        "zh": "可演化"
+      },
+      "heroSummary": {
+        "en": "Let agents converse, reason and act autonomously in 2.0’s executable spaces. Players can interrupt or revise intentions while agents with independent memories and goals keep the scene evolving.",
+        "zh": "让智能体在 2.0 的可执行空间中交流、推演和自主行动。玩家可以插话与改口，角色依据独立记忆和目标持续推动场景演化。"
+      },
+      "headline": {
+        "en": "Agent-driven scene evolution",
+        "zh": "智能体驱动的场景演化"
+      },
+      "keywords": [
+        {
+          "en": "Shared action model",
+          "zh": "共享多模态行动模型"
+        },
+        {
+          "en": "Isolated rollouts",
+          "zh": "独立分支推演"
+        },
+        {
+          "en": "Full-duplex interaction",
+          "zh": "全双工实时交互"
+        }
+      ],
+      "story": "live-companions",
+      "useCaseDescription": {
+        "en": "Talk to your guide while exploring and change the route mid-conversation. Characters remember their experience, weigh possible actions and pursue their goals together as the scene evolves.",
+        "zh": "边探索边与向导交流，随时插话、调整路线。角色记得经历、比较行动后果，并围绕各自目标协作，持续推动场景演化。"
+      },
+      "userRole": {
+        "en": "Collaborator",
+        "zh": "协作者"
+      },
+      "experiencePromise": {
+        "en": "Set the goal. Find a way together.",
+        "zh": "你提出目标，角色与你一起想办法。"
+      }
+    }
+  ],
+  "demos": [
+    {
+      "id": "overview",
+      "stage": "all",
+      "role": "overview",
+      "title": {
+        "en": "From continuous video to live interaction",
+        "zh": "从持续生成，到实时交流"
+      },
+      "description": {
+        "en": "Three versions. One continuous idea: the scene should remember what changes.",
+        "zh": "三个版本，共同追求一件事：让场景记住已经发生的变化。"
+      },
+      "watch": {
+        "en": "Follow the same room from memory to execution and asset reuse.",
+        "zh": "观察同一个房间如何从记忆，走向执行与资产复用。"
+      },
+      "mechanism": {
+        "en": "A visual introduction to the three-version roadmap.",
+        "zh": "三个版本技术路线的影像介绍。"
+      },
+      "duration": 24,
+      "kind": "concept",
+      "poster": "media/posters/overview.webp",
+      "video": "media/video/overview.mp4",
+      "captions": {
+        "en": "media/captions/overview.en.vtt",
+        "zh": "media/captions/overview.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "v1-persistence",
+      "stage": "v1",
+      "role": "primary",
+      "title": {
+        "en": "Leave. Return. The change remains.",
+        "zh": "离开，回访，变化仍在。"
+      },
+      "description": {
+        "en": "A red mug breaks. The camera leaves and returns to the same fragments while the blue mug stays intact.",
+        "zh": "红杯破碎，镜头离开后返回，仍然看到同一组碎片，蓝杯保持完整。"
+      },
+      "watch": {
+        "en": "The red mug does not reappear. The blue mug and room retain their identity.",
+        "zh": "红杯不会重新出现，蓝杯和房间保持身份。"
+      },
+      "mechanism": {
+        "en": "Versioned object state, valid memory reads, and audiovisual event persistence.",
+        "zh": "版本化对象状态、有效记忆读取与音视频事件后果保持。"
+      },
+      "duration": 16,
+      "kind": "concept",
+      "poster": "media/posters/v1-persistence.webp",
+      "video": "media/video/v1-persistence.mp4",
+      "captions": {
+        "en": "media/captions/v1-persistence.en.vtt",
+        "zh": "media/captions/v1-persistence.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "v1-perception",
+      "stage": "v1",
+      "role": "capability",
+      "title": {
+        "en": "See objects. Understand space.",
+        "zh": "识别对象，理解空间。"
+      },
+      "description": {
+        "en": "A familiar view becomes a structured scene of objects, spatial relations, and visible geometry.",
+        "zh": "熟悉的画面被组织为对象、空间关系与可见几何。"
+      },
+      "watch": {
+        "en": "The scene layout stays fixed as geometric cues are revealed.",
+        "zh": "几何线索显现时，原有场景布局保持稳定。"
+      },
+      "mechanism": {
+        "en": "Instance perception and geometry providers inform a shared 3D evidence interface.",
+        "zh": "实例感知与几何后端向共享 3D 证据接口提供信息。"
+      },
+      "duration": 6,
+      "kind": "concept",
+      "poster": "media/posters/v1-perception.webp",
+      "video": "media/video/v1-perception.mp4",
+      "captions": {
+        "en": "media/captions/v1-perception.en.vtt",
+        "zh": "media/captions/v1-perception.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "v1-reconciliation",
+      "stage": "v1",
+      "role": "capability",
+      "title": {
+        "en": "Correct drift. Preserve change.",
+        "zh": "纠正漂移，保留变化。"
+      },
+      "description": {
+        "en": "Misaligned background surfaces reconcile while the broken mug remains broken.",
+        "zh": "错位的背景表面逐步对齐，已经破碎的杯子继续保持碎片状态。"
+      },
+      "watch": {
+        "en": "Geometry becomes coherent without restoring the old intact object.",
+        "zh": "空间变得一致，但旧的完整杯体不会被恢复。"
+      },
+      "mechanism": {
+        "en": "State-compatible canonical geometry separates generative drift from real events.",
+        "zh": "状态兼容的规范几何，将生成漂移与真实事件分开处理。"
+      },
+      "duration": 6,
+      "kind": "concept",
+      "poster": "media/posters/v1-reconciliation.webp",
+      "video": "media/video/v1-reconciliation.mp4",
+      "captions": {
+        "en": "media/captions/v1-reconciliation.en.vtt",
+        "zh": "media/captions/v1-reconciliation.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "v2-executable",
+      "stage": "v2",
+      "role": "primary",
+      "title": {
+        "en": "An executable scene beneath the image",
+        "zh": "画面之下，是可执行的场景"
+      },
+      "description": {
+        "en": "A coarse studio responds to a change, then gains a richer visual appearance.",
+        "zh": "粗糙工作室响应变化，再获得更丰富的视觉外观。"
+      },
+      "watch": {
+        "en": "Structure and object identity connect the preview and the intended final image.",
+        "zh": "白模与最终视觉由相同的结构和对象身份连接。"
+      },
+      "mechanism": {
+        "en": "Layout, code, assets, and physics share a scene state that conditions AV generation.",
+        "zh": "布局、代码、资产与物理共享场景状态，并约束 AV 生成。"
+      },
+      "duration": 16,
+      "kind": "concept",
+      "poster": "media/posters/v2-executable.webp",
+      "video": "media/video/v2-executable.mp4",
+      "captions": {
+        "en": "media/captions/v2-executable.en.vtt",
+        "zh": "media/captions/v2-executable.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "v2-physics",
+      "stage": "v2",
+      "role": "capability",
+      "title": {
+        "en": "Actions become state transitions.",
+        "zh": "动作成为状态变化。"
+      },
+      "description": {
+        "en": "A door opens in the coarse scene while the mugs and table keep their positions.",
+        "zh": "粗场景中的门被打开，桌子与杯子保持原位。"
+      },
+      "watch": {
+        "en": "A controller changes the door state; unrelated objects remain stable.",
+        "zh": "控制器改变门的状态，无关对象保持稳定。"
+      },
+      "mechanism": {
+        "en": "Compiled scene programs invoke controllers and physics; the model need not rewrite code every frame.",
+        "zh": "场景程序调用控制器与物理，模型无需逐帧重写代码。"
+      },
+      "duration": 6,
+      "kind": "concept",
+      "poster": "media/posters/v2-physics.webp",
+      "video": "media/video/v2-physics.mp4",
+      "captions": {
+        "en": "media/captions/v2-physics.en.vtt",
+        "zh": "media/captions/v2-physics.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "v2-neural-render",
+      "stage": "v2",
+      "role": "capability",
+      "title": {
+        "en": "The same structure. Richer visuals.",
+        "zh": "结构一致，视觉更丰富。"
+      },
+      "description": {
+        "en": "A coarse view transforms into the intended photographic appearance of the same studio.",
+        "zh": "粗场景视图转变为同一工作室预期的写实外观。"
+      },
+      "watch": {
+        "en": "The appearance changes while the scene remains recognizable.",
+        "zh": "外观更加丰富，场景结构仍然可辨认。"
+      },
+      "mechanism": {
+        "en": "Depth, object identity, camera, and events guide a conditioned audiovisual model.",
+        "zh": "深度、对象身份、相机与事件共同引导条件音视频模型。"
+      },
+      "duration": 6,
+      "kind": "concept",
+      "poster": "media/posters/v2-neural-render.webp",
+      "video": "media/video/v2-neural-render.mp4",
+      "captions": {
+        "en": "media/captions/v2-neural-render.en.vtt",
+        "zh": "media/captions/v2-neural-render.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "v3-world-engine",
+      "stage": "v3",
+      "role": "primary",
+      "title": {
+        "en": "Choose a future. Keep the scene.",
+        "zh": "选择未来，让场景持续运行。"
+      },
+      "description": {
+        "en": "Compare two action branches, select the safe outcome, and continue exploring that scene.",
+        "zh": "比较两个行动分支，选择安全的结果，再继续观察这个场景。"
+      },
+      "watch": {
+        "en": "The chosen outcome remains part of the scene as the viewpoint changes.",
+        "zh": "视角变化时，已选择并发生的结果仍留在场景里。"
+      },
+      "mechanism": {
+        "en": "Reasoning and execution connect to persistent, state-driven visual assets.",
+        "zh": "推理与执行连接到持久、由状态驱动的视觉资产。"
+      },
+      "duration": 16,
+      "kind": "concept",
+      "poster": "media/posters/v3-world-engine.webp",
+      "video": "media/video/v3-world-engine.mp4",
+      "captions": {
+        "en": "media/captions/v3-world-engine.en.vtt",
+        "zh": "media/captions/v3-world-engine.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "v3-counterfactual",
+      "stage": "v3",
+      "role": "capability",
+      "title": {
+        "en": "Compare before you act.",
+        "zh": "先比较，再行动。"
+      },
+      "description": {
+        "en": "Two possible outcomes start from the same scene: an unsafe action and a safer alternative.",
+        "zh": "同一场景出发，比较两种可能结果：危险的动作与更合适的选择。"
+      },
+      "watch": {
+        "en": "A shared starting point makes the difference between choices visible.",
+        "zh": "共同初态让不同选择的后果一目了然。"
+      },
+      "mechanism": {
+        "en": "Isolated branch rollouts support planning without changing the actual scene.",
+        "zh": "隔离分支中的推演支持规划，不直接修改实际场景。"
+      },
+      "duration": 6,
+      "kind": "concept",
+      "poster": "media/posters/v3-counterfactual.webp",
+      "video": "media/video/v3-counterfactual.mp4",
+      "captions": {
+        "en": "media/captions/v3-counterfactual.en.vtt",
+        "zh": "media/captions/v3-counterfactual.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "v3-assets",
+      "stage": "v3",
+      "role": "capability",
+      "title": {
+        "en": "Build once. Update what changes.",
+        "zh": "建立资产，按变化更新。"
+      },
+      "description": {
+        "en": "A Gaussian-inspired scene is held fixed while a local object region follows an action.",
+        "zh": "以 Gaussian 风格表示的场景保持稳定，局部物体区域随动作更新。"
+      },
+      "watch": {
+        "en": "Only the highlighted object region updates. The surrounding representation is reused.",
+        "zh": "只有高亮物体区域更新，周围场景表示持续复用。"
+      },
+      "mechanism": {
+        "en": "The goal is state-driven dynamic assets and local updates, rather than rebuilding every view.",
+        "zh": "目标是状态驱动的动态资产与局部更新，减少反复重建每个视角。"
+      },
+      "duration": 6,
+      "kind": "concept",
+      "poster": "media/posters/v3-assets.webp",
+      "video": "media/video/v3-assets.mp4",
+      "captions": {
+        "en": "media/captions/v3-assets.en.vtt",
+        "zh": "media/captions/v3-assets.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "applications-reel",
+      "stage": "all",
+      "role": "showreel",
+      "title": {
+        "en": "The next scene, shaped by you",
+        "zh": "下一幕，因你而变"
+      },
+      "description": {
+        "en": "Two concept films: operate a mechanism, then explore a spatial garden. Interactive games and VR share action-conditioned spatial video as a research direction.",
+        "zh": "操作机关，再穿行于空间花园。两段概念短片展示互动游戏与 VR 探索的体验方向。"
+      },
+      "watch": {
+        "en": "The lever opens a path. Camera motion reveals depth and parallax in the garden.",
+        "zh": "拉杆开启通路；镜头移动呈现花园的深度与视差。"
+      },
+      "mechanism": {
+        "en": "Two 12-second sequences cover game interaction and spatial exploration.",
+        "zh": "两段各 12 秒的短片展示游戏互动与空间探索。"
+      },
+      "duration": 24,
+      "kind": "concept",
+      "poster": "media/posters/entertainment-reel.webp",
+      "video": "media/video/entertainment-reel.mp4",
+      "captions": {
+        "en": "media/captions/entertainment-reel.en.vtt",
+        "zh": "media/captions/entertainment-reel.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "app-games",
+      "stage": "all",
+      "role": "application",
+      "title": {
+        "en": "An action opens a new path.",
+        "zh": "一个动作，开启新的路径。"
+      },
+      "description": {
+        "en": "A mechanical first-person hand pulls a lever in a monumental observatory, opening a stone doorway.",
+        "zh": "第一视角机械手在宏伟观测站中操作拉杆，开启石门。"
+      },
+      "watch": {
+        "en": "Look for a visible action before the doorway changes, followed by a continuous view of the opened route.",
+        "zh": "先看到操作动作，再看到门的变化，随后保持已经打开的通路。"
+      },
+      "mechanism": {
+        "en": "A lever-operated door illustrates scene rules, event-driven state changes and audiovisual feedback.",
+        "zh": "用拉杆开门展示场景规则、事件驱动的状态变化与视听反馈。"
+      },
+      "duration": 12,
+      "kind": "concept",
+      "poster": "media/posters/app-games.webp",
+      "video": "media/video/app-games.mp4",
+      "captions": {
+        "en": "media/captions/app-games.en.vtt",
+        "zh": "media/captions/app-games.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "app-vr",
+      "stage": "all",
+      "role": "application",
+      "title": {
+        "en": "A space to explore.",
+        "zh": "走入场景，自由探索。"
+      },
+      "description": {
+        "en": "An eye-height viewpoint moves through an orbital garden, revealing layered geometry and changing parallax.",
+        "zh": "平视视点穿行轨道花园，展现空间层次与变化的视差。"
+      },
+      "watch": {
+        "en": "Near leaves, the walkway and distant architecture move differently as the viewpoint advances.",
+        "zh": "视点前进时，近处叶片、步道与远处建筑呈现不同的视差。"
+      },
+      "mechanism": {
+        "en": "A monocular camera journey through a spatial garden illustrates viewpoint changes and depth.",
+        "zh": "以单目镜头穿行空间花园，展示视角变化与空间纵深。"
+      },
+      "duration": 12,
+      "kind": "concept",
+      "poster": "media/posters/app-vr.webp",
+      "video": "media/video/app-vr.mp4",
+      "captions": {
+        "en": "media/captions/app-vr.en.vtt",
+        "zh": "media/captions/app-vr.zh.vtt"
+      },
+      "archived": true
+    },
+    {
+      "id": "live-room",
+      "stage": "v1",
+      "role": "experience",
+      "title": {
+        "en": "Every interaction leaves a trace",
+        "zh": "每次互动，都留下变化"
+      },
+      "description": {
+        "en": "Let viewers explore the supply shop with you. Ring the bell, ask for directions and open the lighthouse map. The shopkeeper responds; look away and back, and your changes remain.",
+        "zh": "和观众一起探索补给店：拨铃问路、展开灯塔地图，店主随操作回应。转开视线再回来，刚才的变化依然保留。"
+      },
+      "watch": {
+        "en": "Every action becomes part of the scene.",
+        "zh": "你的每次操作，都成为场景的一部分。"
+      },
+      "mechanism": {
+        "en": "Ring the bell, request a map and return to the shop: interaction leaves a visible consequence.",
+        "zh": "摇铃、索取地图、回看店内，让互动留下可见的结果。"
+      },
+      "duration": 24,
+      "kind": "concept",
+      "archived": false,
+      "poster": "media/posters/lighthouse-v1-r14.webp",
+      "video": "media/video/lighthouse-v1-r14.mp4",
+      "captions": {
+        "en": "media/captions/lighthouse-v1-r14.en.vtt",
+        "zh": "media/captions/lighthouse-v1-r14.zh.vtt"
+      }
+    },
+    {
+      "id": "create-explore",
+      "stage": "v2",
+      "role": "experience",
+      "title": {
+        "en": "Design your route to the lighthouse",
+        "zh": "去灯塔的路，由你编排"
+      },
+      "description": {
+        "en": "Extend the same shop into connected streets, docks and a lighthouse. Add a water route and set the boat's departure rule, then step inside to test the route you designed.",
+        "zh": "从这间店扩展到街区、码头与灯塔，添加水路、设置船只出航规则。进入试玩，探索自己编排的连通空间。"
+      },
+      "watch": {
+        "en": "From joining a scene to shaping the adventure.",
+        "zh": "从参与一个场景，到编排整场冒险。"
+      },
+      "mechanism": {
+        "en": "Edit the harbor layout, define a mooring rule and explore the route to the lighthouse.",
+        "zh": "编辑海港布局、设置系缆规则，再探索通往灯塔的路线。"
+      },
+      "duration": 28,
+      "kind": "concept",
+      "archived": false,
+      "poster": "media/posters/lighthouse-v2-r14.webp",
+      "video": "media/video/lighthouse-v2-r14.mp4",
+      "captions": {
+        "en": "media/captions/lighthouse-v2-r14.en.vtt",
+        "zh": "media/captions/lighthouse-v2-r14.zh.vtt"
+      }
+    },
+    {
+      "id": "live-companions",
+      "stage": "v3",
+      "role": "experience",
+      "title": {
+        "en": "Find a way there, together",
+        "zh": "想去的地方，一起抵达"
+      },
+      "description": {
+        "en": "Tell your guide you want to reach the lighthouse, then change the route mid-conversation. It accounts for missing supplies, returns with you for rope and sends a teammate to prepare the boat.",
+        "zh": "想去灯塔，也能中途改走水路。向导理解路线与补给约束，陪你回店买绳索，队友同时备船，一起推进新的计划。"
+      },
+      "watch": {
+        "en": "Set the goal. Find a way together.",
+        "zh": "你提出目标，角色与你一起想办法。"
+      },
+      "mechanism": {
+        "en": "Change the plan mid-conversation and coordinate with the guide and a teammate to prepare the boat.",
+        "zh": "在对话中改换计划，与向导和同伴分工准备出航。"
+      },
+      "duration": 30,
+      "kind": "concept",
+      "archived": false,
+      "poster": "media/posters/lighthouse-v3-r14.webp",
+      "video": "media/video/lighthouse-v3-r14.mp4",
+      "captions": {
+        "en": "media/captions/lighthouse-v3-r14.en.vtt",
+        "zh": "media/captions/lighthouse-v3-r14.zh.vtt"
+      }
+    },
+    {
+      "id": "experience-reel",
+      "stage": "all",
+      "role": "trailer",
+      "title": {
+        "zh": "下一幕，因你而变",
+        "en": "Shape what happens next"
+      },
+      "description": {
+        "zh": "操作、回应、结果，再看懂核心能力。从场景交互到空间编排，再到智能协作，沿一趟灯塔之旅体验三个版本。",
+        "en": "Act, see the response, and pause to understand the result. One lighthouse journey connects scene interaction, spatial orchestration and intelligent collaboration."
+      },
+      "watch": {
+        "zh": "1.0：互动与变化延续；2.0：空间与规则编排；3.0：实时交流、调整计划与自主协作。",
+        "en": "1.0: interaction with lasting changes. 2.0: spaces and rules you can orchestrate. 3.0: live conversation, revised plans and agent collaboration."
+      },
+      "mechanism": {
+        "en": "A harbor-to-lighthouse walkthrough connects player input, scene response, route design and character collaboration.",
+        "zh": "从海港到灯塔，串起玩家输入、场景回应、路线设计与角色协作。"
+      },
+      "duration": 102,
+      "kind": "concept",
+      "archived": false,
+      "poster": "media/posters/everworld-mission-r17.webp",
+      "video": "media/video/everworld-mission-r17.mp4",
+      "captions": {
+        "en": "media/captions/everworld-mission-r17.en.vtt",
+        "zh": "media/captions/everworld-mission-r17.zh.vtt"
+      }
+    }
+  ],
+  "coreIdeas": [
+    {
+      "title": {
+        "en": "Coherent scene dynamics, lasting consequences.",
+        "zh": "连贯的场景动态，持续的互动后果。"
+      },
+      "description": {
+        "en": "Entity behavior, interaction relations and environmental changes remain connected through shared state and event memory, preserving continuity across views and generated chunks.",
+        "zh": "以共享状态与事件记忆关联主体行为、互动关系和环境变化，保持跨视角、跨生成块的动态连续性。"
+      },
+      "id": "principle-1",
+      "version": "1.0"
+    },
+    {
+      "title": {
+        "en": "Code represents executable scenes.",
+        "zh": "Code 表征可执行场景。"
+      },
+      "description": {
+        "en": "A coding MLLM proposes and validates C/E/A programs. Physical composition, input-conditioned dynamics and appearance definitions stay distinct from runtime state and appearance memory.",
+        "zh": "Coding MLLM 生成并验证 C/E/A 程序，将空间组成、输入驱动的动态规则和外观定义，与运行状态、外观记忆分开维护。"
+      },
+      "id": "principle-2",
+      "version": "2.0"
+    },
+    {
+      "title": {
+        "en": "Simulation drives state; models produce the experience.",
+        "zh": "模拟推进状态，模型生成体验。"
+      },
+      "description": {
+        "en": "Controllers and physics move lightweight proxies. State-conditioned audiovisual generation supplies appearance, sound and detail from the same object definition.",
+        "zh": "控制器与物理驱动轻量代理；音视频生成依据同一对象定义和状态，赋予外观、声音与细节。"
+      },
+      "id": "principle-3",
+      "version": "1.0 → 2.0"
+    },
+    {
+      "title": {
+        "en": "Agents turn conversation into action.",
+        "zh": "智能体让交流成为行动。"
+      },
+      "description": {
+        "en": "A shared multimodal model uses independent role knowledge, memory and goals, evaluates isolated rollouts, and coordinates full-duplex dialogue with executed actions.",
+        "zh": "共享多模态模型结合角色独立认知、记忆与目标，在隔离分支中评价行动，并将全双工交流与正式执行对齐。"
+      },
+      "id": "principle-4",
+      "version": "3.0"
+    }
+  ],
+  "applications": [
+    {
+      "id": "games",
+      "domain": "entertainment",
+      "category": {
+        "en": "01 / INTERACTIVE GAMES",
+        "zh": "01 / 互动游戏"
+      },
+      "title": {
+        "en": "Your actions change what happens next.",
+        "zh": "你的行动，改变下一幕"
+      },
+      "description": {
+        "en": "Build spaces in which a player can open a route, move an object, or alter a scene—and keep those consequences as the story continues.",
+        "zh": "让玩家开启通路、移动物体、改变场景；剧情继续推进时，已经发生的后果仍然存在。"
+      },
+      "uses": [
+        {
+          "en": "Action-driven stories",
+          "zh": "行动驱动叙事"
+        },
+        {
+          "en": "Persistent scene changes",
+          "zh": "场景变化持续保留"
+        },
+        {
+          "en": "Generative environments",
+          "zh": "生成式环境"
+        }
+      ],
+      "connection": {
+        "en": "1.0 responds with continuous video. 2.0 defines object interactions in code. 3.0 adds characters that understand and act on player intent.",
+        "zh": "1.0 持续响应操作并生成视频；2.0 用代码定义物品交互；3.0 加入理解意图并自主行动的角色。"
+      },
+      "architecture": "v2",
+      "demo": "app-games",
+      "label": {
+        "en": "Interactive games",
+        "zh": "互动游戏"
+      }
+    },
+    {
+      "id": "vr",
+      "domain": "entertainment",
+      "category": {
+        "en": "02 / VR EXPLORATION",
+        "zh": "02 / VR 空间探索"
+      },
+      "title": {
+        "en": "Step into the scene. Explore freely.",
+        "zh": "走入场景，自由探索"
+      },
+      "description": {
+        "en": "Move through a place with stable scale, depth and object identity. The long-term target is an interactive spatial experience that responds to your viewpoint and actions.",
+        "zh": "在尺度、深度与对象身份稳定的空间中移动。长期目标是让空间体验持续响应人的视角与行动。"
+      },
+      "uses": [
+        {
+          "en": "Spatial exploration",
+          "zh": "空间探索"
+        },
+        {
+          "en": "Viewpoint continuity",
+          "zh": "视角连续性"
+        },
+        {
+          "en": "Immersive experiences",
+          "zh": "沉浸式体验"
+        }
+      ],
+      "connection": {
+        "en": "Persistent geometry anchors viewpoints. Generative objects support interaction; live multimodal agents add social presence. Stereo consistency and head-pose latency need separate validation.",
+        "zh": "持久几何约束视角，生成式对象支持操作，在线多模态智能体提供互动陪伴；双目一致性与头动延迟需独立验收。"
+      },
+      "architecture": "v1",
+      "demo": "app-vr",
+      "label": {
+        "en": "Spatial exploration / VR",
+        "zh": "空间探索 / VR"
+      }
+    },
+    {
+      "id": "stories",
+      "domain": "entertainment",
+      "category": {
+        "en": "03 / STORIES & CHARACTERS",
+        "zh": "03 / 互动叙事与角色互动"
+      },
+      "label": {
+        "en": "Interactive stories & characters",
+        "zh": "互动叙事与角色互动"
+      },
+      "title": {
+        "en": "Speak. Interrupt. Change the story.",
+        "zh": "开口，插话，改变剧情"
+      },
+      "description": {
+        "en": "Speak or type to an AI character, interrupt a reply and revise your intent. Characters remember, plan and act as the story continues.",
+        "zh": "用语音或文字与 AI 角色交流，随时插话、调整意图。角色结合记忆与目标自主行动，推动剧情继续展开。"
+      },
+      "uses": [
+        {
+          "en": "Full-duplex conversation",
+          "zh": "全双工交流"
+        },
+        {
+          "en": "Autonomous characters",
+          "zh": "自主角色"
+        },
+        {
+          "en": "Evolving stories",
+          "zh": "剧情演进"
+        }
+      ],
+      "connection": {
+        "en": "Live input, character decisions and scene execution share one timeline.",
+        "zh": "实时输入、角色决策与场景执行共享同一时间线。"
+      },
+      "architecture": "v3",
+      "schematic": "conversation"
+    }
+  ],
+  "projectSite": "https://everworld.games/",
+  "objectRecipe": {
+    "title": {
+      "en": "From a coarse shape to an interactive object",
+      "zh": "从粗模到可交互对象"
+    },
+    "description": {
+      "en": "Code stores a lightweight recipe for how an object is generated and how it acts. Rich appearance is synthesized around a persistent physical proxy.",
+      "zh": "Code 保存对象的生成与作用配方。物理代理持续存在，生成模型依据同一配方呈现丰富外观。"
+    },
+    "parts": [
+      {
+        "title": {
+          "en": "Coarse geometry",
+          "zh": "粗几何代理"
+        },
+        "description": {
+          "en": "Cuboid · coordinates · grip region",
+          "zh": "长方体 · 局部坐标 · 握持区域"
+        }
+      },
+      {
+        "title": {
+          "en": "Executable properties",
+          "zh": "可执行属性"
+        },
+        "description": {
+          "en": "Rigid body · contact · heat rules",
+          "zh": "刚体 · 接触 · 热作用规则"
+        }
+      },
+      {
+        "title": {
+          "en": "Generation conditions",
+          "zh": "生成条件"
+        },
+        "description": {
+          "en": "Steel · runes · persistent identity",
+          "zh": "钢铁 · 符文 · 持久外观编码"
+        }
+      },
+      {
+        "title": {
+          "en": "Runtime state",
+          "zh": "运行状态"
+        },
+        "description": {
+          "en": "Pose · velocity · temperature",
+          "zh": "位姿 · 速度 · 温度"
+        }
+      }
+    ],
+    "creation": {
+      "en": "Coding agent → C/E/A program → execute, verify and revise",
+      "zh": "Coding Agent → C/E/A 程序 → 执行、验证与修订"
+    },
+    "runtime": {
+      "en": "Input → executor state S → state/spatial encoders + memory M → AV generation",
+      "zh": "输入 → 执行状态 S → 状态／空间编码 + 外观记忆 M → AV 生成"
+    },
+    "note": {
+      "en": "Program p, live state S and appearance memory M share identity and coordinates. Functional effects must execute; image errors cannot rewrite state.",
+      "zh": "程序 p、执行状态 S、外观记忆 M 通过身份和坐标绑定。功能效果必须执行，画面偏差不能改写状态。"
+    }
+  },
+  "liveInteraction": {
+    "title": {
+      "en": "Conversation changes what happens next.",
+      "zh": "让交流推动下一步行动"
+    },
+    "description": {
+      "en": "Three coordinated loops share time, identity, intent versions and events. Slow planning does not block listening.",
+      "zh": "三个协同循环共享时间线、身份、意图版本和事件；较慢规划不会阻塞持续倾听。"
+    },
+    "loops": [
+      {
+        "title": {
+          "en": "Live interaction",
+          "zh": "在线交互循环"
+        },
+        "description": {
+          "en": "Continuous perception, incremental understanding, speech and interruption.",
+          "zh": "持续感知、增量理解、语音反馈与打断处理。"
+        }
+      },
+      {
+        "title": {
+          "en": "Agent decisions",
+          "zh": "智能体决策循环"
+        },
+        "description": {
+          "en": "Memory and goals, simulated alternatives, planning and revision.",
+          "zh": "记忆与目标、分支推演、规划与修订。"
+        }
+      },
+      {
+        "title": {
+          "en": "Scene execution",
+          "zh": "场景执行循环"
+        },
+        "description": {
+          "en": "Skills, physical state, shared events and spatial audiovisual feedback.",
+          "zh": "技能、物理状态、共同事件与空间视听反馈。"
+        }
+      }
+    ],
+    "exampleLabel": {
+      "en": "Interaction sequence",
+      "zh": "交互时序"
+    },
+    "example": [
+      {
+        "speaker": "player",
+        "label": {
+          "en": "Player",
+          "zh": "玩家"
+        },
+        "text": {
+          "en": "Bring me the sword.",
+          "zh": "把剑拿过来。"
+        }
+      },
+      {
+        "speaker": "agent",
+        "label": {
+          "en": "Agent · speaking + listening",
+          "zh": "智能体 · 说话中仍在倾听"
+        },
+        "text": {
+          "en": "On my way to get it…",
+          "zh": "我现在去拿……"
+        }
+      },
+      {
+        "speaker": "player",
+        "label": {
+          "en": "Player · interrupts",
+          "zh": "玩家 · 插话"
+        },
+        "text": {
+          "en": "Wait—bring the shield instead.",
+          "zh": "等等，换盾牌。"
+        }
+      },
+      {
+        "speaker": "agent",
+        "label": {
+          "en": "Agent · revises the task",
+          "zh": "智能体 · 调整任务"
+        },
+        "text": {
+          "en": "The plan changes. Other agents keep acting.",
+          "zh": "改取盾牌，其他智能体继续行动。"
+        }
+      }
+    ],
+    "note": {
+      "en": "Stop speech, cancel a task and stop an action are distinct. Consequences already committed remain.",
+      "zh": "停止说话、取消任务和停止动作分别处理；已经发生的后果继续保留。"
+    }
+  },
+  "landingApplications": [
+    {
+      "id": "live",
+      "title": {
+        "en": "Interactive livestreams",
+        "zh": "互动直播"
+      },
+      "description": {
+        "en": "Audiences choose together, turning the story in a new direction.",
+        "zh": "观众共同选择，让剧情转向。"
+      }
+    },
+    {
+      "id": "play",
+      "title": {
+        "en": "Playable stories",
+        "zh": "互动影游"
+      },
+      "description": {
+        "en": "Enter a role. Actions and dialogue change the next scene.",
+        "zh": "进入角色，用行动与对话改变下一幕。"
+      }
+    }
+  ]
+}

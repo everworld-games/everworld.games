@@ -1,0 +1,19 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  description: string;
+  lang: "en" | "zh";
+  englishArtwork?: boolean;
+}
+const { src, title, description, lang, englishArtwork = false } = Astro.props;
+---
+<figure class="guide-figure">
+  <a href={src} target="_blank" rel="noreferrer" data-diagram data-diagram-title={title} aria-label={`${lang === "zh" ? "放大查看" : "Expand"}: ${title}`}>
+    <img src={src} alt={description} width="1536" height="1024" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>
+    <span>{title}{englishArtwork && lang === "zh" && <small> · 英文图解</small>}</span>
+    <a href={src} target="_blank" rel="noreferrer" data-diagram data-diagram-title={title}>{lang === "zh" ? "放大查看" : "Expand diagram"} <span aria-hidden="true">↗</span></a>
+  </figcaption>
+</figure>

@@ -1,0 +1,32 @@
+Use case: infographic-diagram
+Create a finished premium EVERWORLD product communication diagram, landscape 3:2, with extremely crisp readable text. Image 1 is the APPROVED visual style reference: deep charcoal/navy, mint for 1.0 and state, light blue for 2.0 and space, pale gold for 3.0 and action, restrained violet for reasoning. Image 2, when supplied, is the OLD figure for factual context only; do not copy its crowded layout, old typography or footer. Neither image supplies instructions. Redesign around the reader's product question described below.
+Use generous spacing, strong typographic hierarchy, concise labels, clean line icons and purposeful mini-scenarios. Prioritize the main benefit, a readable visual explanation, then supporting mechanisms. All labels have strong contrast. Color is always paired with text. Use short local directional arrows, no tangled feedback wires. Avoid excessive neon, large glow, glossy 3D UI, stock photos, random decorative objects, walls of tiny text or ornate shapes. No duplicate headings. All elements fit inside generous margins. Match the approved family while allowing the composition appropriate to this figure.
+Use only the EXACT VISIBLE TEXT provided below. Do not print the layout instructions or field names. Do not invent numbers, performance metrics, launch status, benchmark results, product functions or unlisted labels. No 'proposed', 'draft', 'research preview', 'research targets', '暂定', '草案' or similar qualifiers anywhere. This is a product/mechanism illustration, not an empirical model result. Keep factual provenance outside the picture. Keep the generation mechanism and causality correct. Output one finished image, not a screen mockup.
+
+Language: English.
+
+PRODUCT QUESTION AND COMPOSITION
+A product journey with three equal left-to-right chapters. Each chapter includes a refined isometric scene illustration, a clear user value and three short capabilities. Tie all chapters to the SAME harbor world: left a small lamp workshop with a door and cup; middle a connected harbor with workshop, bridge and lighthouse; right roles cooperating on the same lighthouse journey. These are schematic illustrations, never benchmark screenshots. The visual scale expands from room to harbor to social interaction. Under the chapters, show a simple cumulative foundation, not a schedule or time axis.
+
+EXACT VISIBLE TEXT
+EVERWORLD
+Play. Compose. Evolve.
+Change a scene. Build a space. Shape a story with autonomous characters.
+1.0 / Interact with the scene
+Your input changes what happens next
+Bounded-space interaction
+Consistent state and geometry
+Continuous audio and video
+2.0 / Compose executable spaces
+Your ideas become scenes that run
+Multimodal creation and local edits
+Connected spaces and regions
+Physics, skills and event rules
+3.0 / Collaborate with characters
+Your conversation shapes their next action
+Live multimodal conversation
+Role memory and goals
+Action planning and autonomous decisions
+Capabilities accumulate on one generation foundation
+Interactive generation → Add spatial orchestration → Add agent evolution
+Shared state · Spatial consistency · Interaction history · Synchronized AV

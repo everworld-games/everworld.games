@@ -1,0 +1,36 @@
+{
+  "name": "everworld-vision-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "check": "astro check",
+    "validate": "node scripts/validate-content.mjs",
+    "content:sync": "node scripts/sync-content.mjs --write",
+    "content:check": "node scripts/sync-content.mjs",
+    "diagrams": "node scripts/build-diagrams.mjs",
+    "diagrams:check": "node scripts/build-diagrams.mjs --check",
+    "brand": "node scripts/build-brand.mjs",
+    "graphics:sync": "node scripts/refresh-graphics.mjs --write",
+    "build": "astro build",
+    "check:dist": "node scripts/check-dist.mjs",
+    "verify": "npm run check && npm run validate && npm run content:check && npm run diagrams:check && npm run build && npm run check:dist",
+    "preview": "astro preview --host 0.0.0.0",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/noto-sans-sc": "5.3.0",
+    "astro": "7.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.4",
+    "typescript": "5.9.3"
+  }
+}

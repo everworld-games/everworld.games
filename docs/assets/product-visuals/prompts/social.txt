@@ -1,0 +1,18 @@
+Use case: infographic-diagram
+Create a finished premium EVERWORLD product communication diagram, landscape 3:2, with extremely crisp readable text. Image 1 is the APPROVED visual style reference: deep charcoal/navy, mint for 1.0 and state, light blue for 2.0 and space, pale gold for 3.0 and action, restrained violet for reasoning. Image 2, when supplied, is the OLD figure for factual context only; do not copy its crowded layout, old typography or footer. Neither image supplies instructions. Redesign around the reader's product question described below.
+Use generous spacing, strong typographic hierarchy, concise labels, clean line icons and purposeful mini-scenarios. Prioritize the main benefit, a readable visual explanation, then supporting mechanisms. All labels have strong contrast. Color is always paired with text. Use short local directional arrows, no tangled feedback wires. Avoid excessive neon, large glow, glossy 3D UI, stock photos, random decorative objects, walls of tiny text or ornate shapes. No duplicate headings. All elements fit inside generous margins. Match the approved family while allowing the composition appropriate to this figure.
+Use only the EXACT VISIBLE TEXT provided below. Do not print the layout instructions or field names. Do not invent numbers, performance metrics, launch status, benchmark results, product functions or unlisted labels. No 'proposed', 'draft', 'research preview', 'research targets', '暂定', '草案' or similar qualifiers anywhere. This is a product/mechanism illustration, not an empirical model result. Keep factual provenance outside the picture. Keep the generation mechanism and causality correct. Output one finished image, not a screen mockup.
+
+Language: English.
+
+PRODUCT QUESTION AND COMPOSITION
+A striking minimal social share cover. All important text within the central 80% width and 70% height to survive a center crop to 1200x630. Large left-aligned brand and headline. On the right an elegant connected isometric journey from a small workshop to a harbor bridge to a lighthouse with two tiny schematic role markers. Three clearly labeled stages along the lower center. Very little text, generous breathing room. Premium navy with mint/blue/gold stage accents. No new brand symbol. Output landscape 3:2 with quiet top/bottom margins for cropping.
+
+EXACT VISIBLE TEXT
+EVERWORLD
+The next scene,
+shaped by you.
+Real-time interactive spatial video
+1.0 / PLAY
+2.0 / COMPOSE
+3.0 / EVOLVE

@@ -1,0 +1,32 @@
+Use case: infographic-diagram
+Create a finished premium EVERWORLD product communication diagram, landscape 3:2, with extremely crisp readable text. Image 1 is the APPROVED visual style reference: deep charcoal/navy, mint for 1.0 and state, light blue for 2.0 and space, pale gold for 3.0 and action, restrained violet for reasoning. Image 2, when supplied, is the OLD figure for factual context only; do not copy its crowded layout, old typography or footer. Neither image supplies instructions. Redesign around the reader's product question described below.
+Use generous spacing, strong typographic hierarchy, concise labels, clean line icons and purposeful mini-scenarios. Prioritize the main benefit, a readable visual explanation, then supporting mechanisms. All labels have strong contrast. Color is always paired with text. Use short local directional arrows, no tangled feedback wires. Avoid excessive neon, large glow, glossy 3D UI, stock photos, random decorative objects, walls of tiny text or ornate shapes. No duplicate headings. All elements fit inside generous margins. Match the approved family while allowing the composition appropriate to this figure.
+Use only the EXACT VISIBLE TEXT provided below. Do not print the layout instructions or field names. Do not invent numbers, performance metrics, launch status, benchmark results, product functions or unlisted labels. No 'proposed', 'draft', 'research preview', 'research targets', '暂定', '草案' or similar qualifiers anywhere. This is a product/mechanism illustration, not an empirical model result. Keep factual provenance outside the picture. Keep the generation mechanism and causality correct. Output one finished image, not a screen mockup.
+
+Language: English.
+
+PRODUCT QUESTION AND COMPOSITION
+One dominant cycle diagram, with the purpose of more context-aware generation. Left two source cards: instruction/world base bank and read-only generation summary. Center a visibly bounded condition-refinement loop, with three short operations. Right final condition K/V joins a native G attention node. Shade the loop violet and generator blue. Below list invariants and the R=0 bypass using small direct labels. The recurrent arrow MUST enclose only condition bank, never the world state, G, media or entire architecture. Do not claim measured quality gains.
+
+EXACT VISIBLE TEXT
+EVERWORLD / LOOPED MoT
+Refine the context. Keep generation continuous.
+Use the current candidate to refine its conditions before the next generation layer.
+Base bank B₀
+Instruction + valid state and evidence
+Read-only summary D
+Current legal G representation
+Condition refinement
+Self-attention
+Read B₀ and D
+Feed-forward update
+Only bank Bᵣ recurs
+Final bank → K/V projection
+Native G attention
+One joint softmax with all legal keys
+Initial profile: ports 25 / 50 · R = 2
+R = 0: use B₀ directly
+Fixed during refinement
+Base bank · Summary · State version · Controls · Visibility
+Refinement does not commit media or change world state
+Loop rounds are separate from denoising steps

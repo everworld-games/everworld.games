@@ -1,0 +1,35 @@
+---
+import { content, localize, type Lang } from "../lib/content";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const live = content.liveInteraction;
+---
+
+<section class="live-interaction" aria-labelledby="live-interaction-title">
+  <div class="mechanism-intro">
+    <p class="eyebrow">{lang === "en" ? "ONLINE · FULL DUPLEX · EVOLVING" : "在线感知 · 全双工 · 持续演化"}</p>
+    <h3 id="live-interaction-title">{localize(live.title, lang)}</h3>
+    <p>{localize(live.description, lang)}</p>
+  </div>
+  <div class="live-loop-grid">
+    {live.loops.map((loop, index) => (
+      <article>
+        <span class="mechanism-index">0{index + 1}</span>
+        <h4>{localize(loop.title, lang)}</h4>
+        <p>{localize(loop.description, lang)}</p>
+      </article>
+    ))}
+  </div>
+  <figure class="interaction-example" aria-labelledby="interaction-example-caption">
+    <figcaption id="interaction-example-caption">{localize(live.exampleLabel, lang)}</figcaption>
+    <ol>
+      {live.example.map((turn) => (
+        <li class={`interaction-turn speaker-${turn.speaker}`}>
+          <span>{localize(turn.label, lang)}</span>
+          <p>{localize(turn.text, lang)}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mechanism-note">{localize(live.note, lang)}</p>
+  </figure>
+</section>

@@ -1,0 +1,82 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import SceneArchitecture from "../../components/SceneArchitecture.astro";
+import MilestoneTimeline from "../../components/MilestoneTimeline.astro";
+import "../../styles/landing.css";
+import { stages, content, getDemo, localize, asset, graphic, page, ui, type Lang } from "../../lib/content";
+export function getStaticPaths() {
+  return ["en", "zh"].map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = (key: Parameters<typeof ui>[0]) => ui(key, lang);
+const trailer = getDemo(content.brand.heroDemo);
+const cover = graphic(localize(content.brand.cover, lang));
+---
+<SiteLayout lang={lang}>
+  <section id="vision" class="opening shell" aria-labelledby="vision-title">
+    <div class="opening-title">
+      <p class="eyebrow">EVERWORLD</p>
+      <h1 id="vision-title"><span>{t("heroLine1")}</span><span>{t("heroLine2")}</span></h1>
+    </div>
+    <div class="opening-copy">
+      <p class="positioning">{localize(content.brand.tagline, lang)}</p>
+      <p>{t("heroDescription")}</p>
+      <button class="button button-primary" type="button" data-demo={trailer.id}><span class="small-play" aria-hidden="true">▶</span>{t("watchVision")}</button>
+    </div>
+    <MilestoneTimeline lang={lang} />
+    <figure class="opening-cover">
+      <a href={cover} target="_blank" rel="noreferrer" data-diagram data-diagram-title={lang === "zh" ? "下一幕，因你而变" : "The next scene, shaped by you"} aria-label={lang === "zh" ? "放大查看 EverWorld 产品封面" : "Expand the EverWorld product cover"}>
+        <img src={cover} width="1200" height="630" fetchpriority="high" alt={lang === "zh" ? "从工坊互动，到海港空间编排，再到自主角色协作：1.0 可玩、2.0 可编排、3.0 可演化。" : "From a workshop to connected harbor spaces and autonomous characters: 1.0 Play, 2.0 Compose, 3.0 Evolve."} />
+      </a>
+    </figure>
+  </section>
+
+  <section id="applications" class="landing-applications shell" aria-labelledby="applications-title">
+    <div class="landing-heading">
+      <p class="eyebrow">{t("applicationsKicker")}</p>
+      <h2 id="applications-title">{t("applicationsTitle")}</h2>
+    </div>
+    <button class="trailer-film film-trigger" type="button" data-demo={trailer.id} aria-label={t("watchVision")}>
+      <img src={asset(trailer.poster)} width="1536" height="864" alt={localize(trailer.description,lang)} loading="lazy" />
+      <span class="film-shade" aria-hidden="true"></span>
+      <span class="play-orb" aria-hidden="true">▶</span>
+      <span class="landing-film-duration">{trailer.duration}s ↗</span>
+    </button>
+    <div class="application-lines">
+      {content.landingApplications.map((application) => <div id={`application-${application.id}`}><h3>{localize(application.title,lang)}</h3><p>{localize(application.description,lang)}</p></div>)}
+    </div>
+  </section>
+
+  <section id="versions" class="landing-versions shell" aria-labelledby="versions-title">
+    <div class="landing-heading"><p class="eyebrow">{t("navVersions")}</p><h2 id="versions-title">{lang === "zh" ? "可玩 · 可编排 · 可演化" : "Play · Compose · Evolve"}</h2></div>
+    <div class="chapter-grid">
+      {stages.map((stage) => {
+        const film = getDemo(stage.story);
+        return <article id={stage.id} class={`chapter theme-${stage.accent}`}>
+          <div class="chapter-label"><span>{stage.version}</span><h3>{localize(stage.heroLabel,lang)}</h3><span class="chapter-role">{localize(stage.userRole,lang)}</span></div>
+          <h4 class="chapter-promise">{localize(stage.headline,lang)}</h4>
+          <p class="chapter-use">{localize(stage.useCaseDescription,lang)}</p>
+          <button class="chapter-film film-trigger" type="button" data-demo={film.id} aria-label={`${t("watchFilm")}: ${localize(film.title,lang)}`}>
+            <img src={asset(film.poster)} width="1536" height="864" alt="" loading="lazy" />
+            <span class="film-shade" aria-hidden="true"></span>
+                  <span class="chapter-film-title">{localize(film.title,lang)} <span aria-hidden="true">▶</span></span>
+            <span class="landing-film-duration">{film.duration}s</span>
+          </button>
+        </article>;
+      })}
+    </div>
+  </section>
+
+  <section id="architecture" class="landing-architecture shell" aria-labelledby="architecture-title">
+    <div class="landing-heading"><p class="eyebrow">{t("navArchitecture")}</p><h2 id="architecture-title">{t("architectureTitle")}</h2></div>
+    <SceneArchitecture lang={lang} />
+    <a class="text-link technical-link" href={page(lang,"guide/")}>{t("guideText")} <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section id="join" class="join-section shell" aria-labelledby="join-title">
+    <p class="eyebrow">{t("navResearch")}</p>
+    <h2 id="join-title">{t("researchTitle")}</h2>
+    <p>{t("researchDescription")}</p>
+    <a class="join-email" href="mailto:wenxiang@zju.edu.cn">wenxiang@zju.edu.cn <span aria-hidden="true">↗</span></a>
+  </section>
+</SiteLayout>

@@ -1,0 +1,32 @@
+Use case: infographic-diagram
+Create a finished premium EVERWORLD product communication diagram, landscape 3:2, with extremely crisp readable text. Image 1 is the APPROVED visual style reference: deep charcoal/navy, mint for 1.0 and state, light blue for 2.0 and space, pale gold for 3.0 and action, restrained violet for reasoning. Image 2, when supplied, is the OLD figure for factual context only; do not copy its crowded layout, old typography or footer. Neither image supplies instructions. Redesign around the reader's product question described below.
+Use generous spacing, strong typographic hierarchy, concise labels, clean line icons and purposeful mini-scenarios. Prioritize the main benefit, a readable visual explanation, then supporting mechanisms. All labels have strong contrast. Color is always paired with text. Use short local directional arrows, no tangled feedback wires. Avoid excessive neon, large glow, glossy 3D UI, stock photos, random decorative objects, walls of tiny text or ornate shapes. No duplicate headings. All elements fit inside generous margins. Match the approved family while allowing the composition appropriate to this figure.
+Use only the EXACT VISIBLE TEXT provided below. Do not print the layout instructions or field names. Do not invent numbers, performance metrics, launch status, benchmark results, product functions or unlisted labels. No 'proposed', 'draft', 'research preview', 'research targets', '暂定', '草案' or similar qualifiers anywhere. This is a product/mechanism illustration, not an empirical model result. Keep factual provenance outside the picture. Keep the generation mechanism and causality correct. Output one finished image, not a screen mockup.
+
+Language: Simplified Chinese. English only for EVERWORLD and technical identifiers.
+
+PRODUCT QUESTION AND COMPOSITION
+A product journey with three equal left-to-right chapters. Each chapter includes a refined isometric scene illustration, a clear user value and three short capabilities. Tie all chapters to the SAME harbor world: left a small lamp workshop with a door and cup; middle a connected harbor with workshop, bridge and lighthouse; right roles cooperating on the same lighthouse journey. These are schematic illustrations, never benchmark screenshots. The visual scale expands from room to harbor to social interaction. Under the chapters, show a simple cumulative foundation, not a schedule or time axis.
+
+EXACT VISIBLE TEXT
+EVERWORLD
+可玩 · 可编排 · 可演化
+从改变眼前的场景，到创造空间，再到与角色共同推进故事
+1.0 / 与场景互动
+你的操作，改变正在发生的画面
+有限空间交互
+状态与几何一致
+持续音视频生成
+2.0 / 编排可执行空间
+你的创意，变成可以运行的场景
+多模态创建与局部编辑
+连接空间与区域
+物理、技能与事件规则
+3.0 / 与自主角色协作
+你的交流，影响角色的下一步行动
+实时多模态交流
+角色记忆与目标
+行动推演与自主决策
+能力持续叠加，共用一个生成底座
+交互生成 → 增加空间编排 → 增加智能体演化
+共享状态 · 空间一致性 · 交互历史 · 同步音视频

@@ -1,0 +1,594 @@
+{
+  "overview": [
+    [
+      0.0,
+      4.0,
+      "1.0 / Actions leave consequences.",
+      "1.0 / 行动留下后果。"
+    ],
+    [
+      4.0,
+      8.0,
+      "Leave and return. The red mug stays broken.",
+      "离开再返回，红杯依然是碎片。"
+    ],
+    [
+      8.0,
+      12.0,
+      "2.0 / A separate branch gives the world executable rules.",
+      "2.0 / 独立分支：为世界加入可执行规则。"
+    ],
+    [
+      12.0,
+      16.0,
+      "Code and physics drive state; the AV model supplies appearance.",
+      "代码与物理推进状态，AV 模型提供视觉呈现。"
+    ],
+    [
+      16.0,
+      20.0,
+      "3.0 / Compare possible futures before acting.",
+      "3.0 / 行动前比较可能的未来。"
+    ],
+    [
+      20.0,
+      24.0,
+      "Reuse established assets. Update what changes.",
+      "复用已有资产，按需更新变化部分。"
+    ]
+  ],
+  "v1-persistence": [
+    [
+      0.0,
+      2.0,
+      "One studio. Red mug, blue mug, shared world state.",
+      "同一工作室：红杯、蓝杯，共享世界状态。"
+    ],
+    [
+      2.0,
+      4.4,
+      "An action pushes the red mug toward the edge.",
+      "动作将红杯推向桌边。"
+    ],
+    [
+      4.4,
+      8.0,
+      "The mug breaks. Its state becomes fragments.",
+      "红杯落地破碎，状态变为碎片。"
+    ],
+    [
+      8.0,
+      12.0,
+      "Look away toward the courtyard. The world continues.",
+      "视角转向庭院，世界继续存在。"
+    ],
+    [
+      12.0,
+      16.0,
+      "Return: fragments remain, blue mug intact. No second crash.",
+      "返回：碎片仍在，蓝杯完整，破碎声不重播。"
+    ]
+  ],
+  "v1-perception": [
+    [
+      0.0,
+      2.5,
+      "A view contains persistent objects and spatial relationships.",
+      "一个视图包含持续存在的对象与空间关系。"
+    ],
+    [
+      2.5,
+      6.0,
+      "Object identity and geometry become conditioning evidence.",
+      "对象身份与几何成为生成的约束证据。"
+    ]
+  ],
+  "v1-reconciliation": [
+    [
+      0.0,
+      3.0,
+      "Inconsistent background views need geometric reconciliation.",
+      "不一致的背景视图需要几何整合。"
+    ],
+    [
+      3.0,
+      6.0,
+      "Correct the drift. Keep the broken mug broken.",
+      "纠正几何漂移，保留杯子已破碎的真实变化。"
+    ]
+  ],
+  "v2-executable": [
+    [
+      0.0,
+      3.0,
+      "Separate branch: layout, code and coarse assets define a preview world.",
+      "独立演示分支：布局、代码与粗资产构成白模世界。"
+    ],
+    [
+      3.0,
+      8.0,
+      "A controller opens the door. Execution updates world state.",
+      "控制器打开门，执行过程更新世界状态。"
+    ],
+    [
+      8.0,
+      12.0,
+      "The same geometry conditions a richer audiovisual appearance.",
+      "同一套几何约束更丰富的音视频呈现。"
+    ],
+    [
+      12.0,
+      16.0,
+      "In 2.0, high-quality appearance still relies on generation.",
+      "2.0 的高质量视觉仍然依赖生成模型。"
+    ]
+  ],
+  "v2-physics": [
+    [
+      0.0,
+      3.0,
+      "An illustrated controller acts on the door hinge.",
+      "示意控制器作用于门的铰链。"
+    ],
+    [
+      3.0,
+      6.0,
+      "Local execution changes the door; other objects stay in place.",
+      "局部执行改变门的状态，其他对象保持原位。"
+    ]
+  ],
+  "v2-neural-render": [
+    [
+      0.0,
+      3.0,
+      "Camera, depth and object identity constrain the preview.",
+      "相机、深度与对象身份约束白模场景。"
+    ],
+    [
+      3.0,
+      6.0,
+      "Appearance gains detail while the structure stays coherent.",
+      "外观获得细节，结构保持一致。"
+    ]
+  ],
+  "v3-world-engine": [
+    [
+      0.0,
+      3.0,
+      "Separate branch: compare two possible actions from the same state.",
+      "独立演示分支：从共同初态比较两个可能的动作。"
+    ],
+    [
+      3.0,
+      6.0,
+      "An outward push breaks the mug; an inward push preserves it.",
+      "向外推动会摔碎杯子，向内推动可保留完整杯子。"
+    ],
+    [
+      6.0,
+      8.0,
+      "Choose the inward action. Only this outcome is committed.",
+      "选择向内的动作，只提交这一分支的结果。"
+    ],
+    [
+      8.0,
+      12.0,
+      "Continue observing the selected world and its lasting state.",
+      "继续观察被选中的世界及其持续状态。"
+    ],
+    [
+      12.0,
+      16.0,
+      "Reasoning and reusable assets develop together in 3.0.",
+      "3.0 共同推进推理智能与动态资产复用。"
+    ]
+  ],
+  "v3-counterfactual": [
+    [
+      0.0,
+      3.0,
+      "Two isolated futures begin with the same scene.",
+      "两个隔离的未来分支，从同一个场景出发。"
+    ],
+    [
+      3.0,
+      6.0,
+      "Compare consequences before choosing an action.",
+      "先比较行动后果，再选择动作。"
+    ]
+  ],
+  "v3-assets": [
+    [
+      0.0,
+      3.0,
+      "Gaussian-inspired concept: reuse established scene content.",
+      "Gaussian 风格概念：复用已经建立的场景内容。"
+    ],
+    [
+      3.0,
+      6.0,
+      "Update the active object region as its state changes.",
+      "物体状态变化时，更新活动物体区域。"
+    ]
+  ],
+  "applications-reel": [
+    [
+      0.0,
+      4.0,
+      "Interactive games: the player operates a mechanism.",
+      "互动游戏：玩家操作场景中的机关。"
+    ],
+    [
+      4.0,
+      8.0,
+      "An action changes the scene and opens a path.",
+      "动作改变场景，开启新的通路。"
+    ],
+    [
+      8.0,
+      12.0,
+      "The goal: keep the consequences as play continues.",
+      "目标：游戏继续时，行动后果持续保留。"
+    ],
+    [
+      12.0,
+      16.0,
+      "Spatial exploration: move through a continuous scene.",
+      "空间探索：穿行于连续的场景。"
+    ],
+    [
+      16.0,
+      20.0,
+      "Nearby geometry reveals depth as the viewpoint moves.",
+      "视点移动时，近处几何展现空间纵深。"
+    ],
+    [
+      20.0,
+      24.0,
+      "A concept for VR; monocular film, no headset tracking.",
+      "面向 VR 的概念；单目影片，不含头显追踪。"
+    ]
+  ],
+  "app-games": [
+    [
+      0.0,
+      4.0,
+      "Interactive games: the player operates a mechanism.",
+      "互动游戏：玩家操作场景中的机关。"
+    ],
+    [
+      4.0,
+      8.0,
+      "An action changes the scene and opens a path.",
+      "动作改变场景，开启新的通路。"
+    ],
+    [
+      8.0,
+      12.0,
+      "The goal: keep the consequences as play continues.",
+      "目标：游戏继续时，行动后果持续保留。"
+    ]
+  ],
+  "app-vr": [
+    [
+      0.0,
+      4.0,
+      "Spatial exploration: move through a continuous scene.",
+      "空间探索：穿行于连续的场景。"
+    ],
+    [
+      4.0,
+      8.0,
+      "Nearby geometry reveals depth as the viewpoint moves.",
+      "视点移动时，近处几何展现空间纵深。"
+    ],
+    [
+      8.0,
+      12.0,
+      "A concept for VR; monocular film, no headset tracking.",
+      "面向 VR 的概念；单目影片，不含头显追踪。"
+    ]
+  ],
+  "live-room": [
+    [
+      0.1,
+      1.42,
+      "Explore the harbor supply shop together.",
+      "和观众一起探索补给店。"
+    ],
+    [
+      1.65,
+      3.4,
+      "Ring the bell. The shopkeeper looks up.",
+      "拨一下铃，店主抬头回应。"
+    ],
+    [
+      3.75,
+      4.85,
+      "Player: “How do we get there?”",
+      "玩家：“那边怎么去？”"
+    ],
+    [
+      4.9,
+      6.12,
+      "Shopkeeper: “There's a boat out back.”",
+      "店主：“后面有船。”"
+    ],
+    [
+      8,
+      9.55,
+      "Player: “Open the map to the lighthouse, please.”",
+      "玩家：“帮我打开去灯塔的地图。”"
+    ],
+    [
+      10,
+      12.8,
+      "The shopkeeper unfolds the chart and keeps it in place.",
+      "店主展开航海图，将它留在柜台上。"
+    ],
+    [
+      13.35,
+      15.85,
+      "Shopkeeper: “The lighthouse is here. I'll leave the map for you.”",
+      "店主：“灯塔在这，地图给你留着。”"
+    ],
+    [
+      16.25,
+      19.5,
+      "Look up and explore the room.",
+      "抬头看看周围，继续探索。"
+    ],
+    [
+      21.7,
+      24,
+      "Look back: the map and compass keep their changed state.",
+      "再看柜台：地图和指南针仍保留刚才的状态。"
+    ]
+  ],
+  "create-explore": [
+    [
+      0.1,
+      2,
+      "Begin with the same supply shop.",
+      "以同一间补给店为起点。"
+    ],
+    [
+      2.25,
+      5.08,
+      "Connect the streets, dock and lighthouse.",
+      "连接街区、码头与对岸灯塔。"
+    ],
+    [
+      5.45,
+      8.15,
+      "Add a water route of your own.",
+      "添加一条自己的水路。"
+    ],
+    [
+      8.55,
+      11.4,
+      "Enter play mode and follow the route to the dock.",
+      "进入试玩，沿路线走向码头。"
+    ],
+    [
+      11.65,
+      14.3,
+      "Board the boat in the space you planned.",
+      "在自己规划的空间里登船。"
+    ],
+    [
+      14.7,
+      17.8,
+      "Departure rule: release the mooring before sailing.",
+      "出航规则：先解除系缆，船只才能离开。"
+    ],
+    [
+      18.1,
+      20.6,
+      "Release the line to open the route.",
+      "解除系缆，准备出发。"
+    ],
+    [
+      20.9,
+      24.1,
+      "The condition is met. The boat leaves the dock.",
+      "条件满足，船只驶离码头。"
+    ],
+    [
+      24.3,
+      28,
+      "Explore the connected harbor toward the lighthouse.",
+      "沿连通的海港，向灯塔继续探索。"
+    ]
+  ],
+  "live-companions": [
+    [
+      0,
+      1.2,
+      "Player: “Let's go to the lighthouse.”",
+      "玩家：“我们去灯塔。”"
+    ],
+    [
+      2.15,
+      3.6,
+      "Guide: “All right, along the coast...”",
+      "向导：“好，沿海边……”"
+    ],
+    [
+      3.62,
+      6.1,
+      "Player: “Wait. By water. We haven't bought rope.”",
+      "玩家：“等等，走水路，绳索还没买。”"
+    ],
+    [
+      7.08,
+      8.55,
+      "Guide: “Let's buy rope first.”",
+      "向导：“先买绳索。”"
+    ],
+    [
+      9.48,
+      11.1,
+      "“I'll send our teammate to prepare the boat.”",
+      "“我让队友准备船。”"
+    ],
+    [
+      12.2,
+      15.6,
+      "The guide returns with you while the teammate prepares.",
+      "向导陪你回店，队友同时准备船。"
+    ],
+    [
+      16.05,
+      17.48,
+      "Guide: “Let's get the rope first.”",
+      "向导：“先把绳索买好。”"
+    ],
+    [
+      18.3,
+      20.6,
+      "Back in the same shop, the opened map remains.",
+      "回到同一家店，展开的地图仍在。"
+    ],
+    [
+      21,
+      23.65,
+      "Guide: “We've bought the rope. Meet at the dock.”",
+      "向导：“绳索买好了，去码头会合。”"
+    ],
+    [
+      24.35,
+      28.35,
+      "Meanwhile, your teammate continues preparing the boat.",
+      "与此同时，队友继续在码头备船。"
+    ],
+    [
+      28.65,
+      30,
+      "Teammate: “The boat is ready.”",
+      "队友：“船准备好了。”"
+    ]
+  ],
+  "experience-reel": [
+    [
+      0.35,
+      4.180000000000001,
+      "The places you see in a video are now yours to explore.",
+      "视频里的远方，现在，由你亲自抵达。"
+    ],
+    [
+      8.65,
+      9.9,
+      "Player: “How do I reach that place?”",
+      "玩家：“那边怎么去？”"
+    ],
+    [
+      9.91,
+      10.98,
+      "Shopkeeper: “There’s a boat out back.”",
+      "店主：“后面有船。”"
+    ],
+    [
+      12.5,
+      14.0,
+      "Player: “Open the chart to the lighthouse.”",
+      "玩家：“帮我打开去灯塔的地图。”"
+    ],
+    [
+      17.85,
+      20.3,
+      "Shopkeeper: “Here’s the lighthouse. I’ll leave the chart open.”",
+      "店主：“灯塔在这，地图给你留着。”"
+    ],
+    [
+      27.11,
+      30.639999999999997,
+      "Version 1.0. The interaction ends; its effects remain.",
+      "1.0，互动结束，变化不会重置。"
+    ],
+    [
+      36.31,
+      40.199999999999996,
+      "Version 2.0. Grow one scene into connected spaces.",
+      "2.0，从一个场景，扩展到连通空间。"
+    ],
+    [
+      41.71,
+      46.08,
+      "Code defines spaces and rules. The model generates visual and audio detail.",
+      "代码定义空间与规则，模型生成视听细节。"
+    ],
+    [
+      53.08,
+      56.97,
+      "Rules constrain actions—and you can change those rules.",
+      "规则会限制行动，也能被你改变。"
+    ],
+    [
+      57.0,
+      58.2,
+      "Player: “Let’s go to the lighthouse.”",
+      "玩家：“我们去灯塔。”"
+    ],
+    [
+      59.15,
+      60.6,
+      "Guide: “Sure, along the coast—”",
+      "向导：“好，沿海边……”"
+    ],
+    [
+      60.62,
+      63.1,
+      "Player: “Wait—by water. We still need rope.”",
+      "玩家：“等等，走水路，绳索还没买。”"
+    ],
+    [
+      64.08,
+      65.55,
+      "Guide: “First, buy the rope.”",
+      "向导：“先买绳索。”"
+    ],
+    [
+      66.48,
+      68.1,
+      "“I’ll ask our teammate to prepare the boat.”",
+      "“我让队友准备船。”"
+    ],
+    [
+      69.1,
+      72.83000000000001,
+      "Version 3.0. Understand the goal. Adapt the plan.",
+      "3.0，理解目标，调整计划。"
+    ],
+    [
+      77.1,
+      78.4,
+      "Guide: “Let’s get the rope first.”",
+      "向导：“先把绳索买好。”"
+    ],
+    [
+      81.9,
+      84.6,
+      "Guide: “We have the rope. Let’s meet at the dock.”",
+      "向导：“绳索买好了，去码头会合。”"
+    ],
+    [
+      89.5,
+      90.85,
+      "Teammate: “The boat is ready.”",
+      "队友：“船准备好了。”"
+    ],
+    [
+      91.0,
+      94.19000000000001,
+      "Characters coordinate their actions. The scene keeps moving.",
+      "角色分工行动，场景持续推进。"
+    ],
+    [
+      94.31,
+      98.96000000000001,
+      "EverWorld. The freedom to explore and shape what happens is yours.",
+      "EverWorld，把探索与改变的自由，交给玩家。"
+    ]
+  ]
+}

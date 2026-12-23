@@ -1,0 +1,188 @@
+{
+  "revision": "product-visuals-gpt-image2-r2-zh-cover",
+  "model": "gpt-image-2",
+  "quality": "high",
+  "kind": "product and mechanism illustrations",
+  "figures": [
+    {
+      "id": "overview-en",
+      "path": "docs/assets/roadmap/model-overview-en.png",
+      "title": "Real-time interactive spatial video model",
+      "description": "Three versions expand from interactive generation to spatial orchestration and agent evolution on one shared foundation.",
+      "language": "en",
+      "prompt": "docs/assets/product-visuals/prompts/overview-en.txt"
+    },
+    {
+      "id": "roadmap-en",
+      "path": "docs/assets/roadmap/roadmap-en.png",
+      "title": "Play. Compose. Evolve.",
+      "description": "Users progress from scene interaction to connected-world composition and collaboration with autonomous characters.",
+      "language": "en",
+      "prompt": "docs/assets/product-visuals/prompts/roadmap-en.txt"
+    },
+    {
+      "id": "v1-en",
+      "path": "docs/assets/roadmap/v1-stream-en.png",
+      "title": "1.0 | Interact continuously. Keep the consequences.",
+      "description": "Input, persistent memory, spatial consistency and joint AV generation form a continuous interaction loop.",
+      "language": "en",
+      "prompt": "docs/assets/product-visuals/prompts/v1-en.txt",
+      "correctionPrompts": [
+        "docs/assets/product-visuals/prompts/v1-en-correction.txt"
+      ]
+    },
+    {
+      "id": "v2-en",
+      "path": "docs/assets/roadmap/v2-generative-objects-en.png",
+      "title": "2.0 | Turn an idea into a scene that runs.",
+      "description": "Authoring and verification create a scene program; executed state and spatial conditions drive AV presentation.",
+      "language": "en",
+      "prompt": "docs/assets/product-visuals/prompts/v2-en.txt",
+      "correctionPrompts": [
+        "docs/assets/product-visuals/prompts/v2-en-correction.txt"
+      ]
+    },
+    {
+      "id": "v3-en",
+      "path": "docs/assets/roadmap/v3-live-world-en.png",
+      "title": "3.0 | Characters that converse, decide and act.",
+      "description": "Live input and role memory guide conversation, isolated action planning and live execution.",
+      "language": "en",
+      "prompt": "docs/assets/product-visuals/prompts/v3-en.txt",
+      "correctionPrompts": [
+        "docs/assets/product-visuals/prompts/v3-en-correction.txt"
+      ]
+    },
+    {
+      "id": "roadmap-zh",
+      "path": "docs/assets/roadmap/roadmap-zh.png",
+      "title": "可玩 · 可编排 · 可演化",
+      "description": "用户从场景互动走向空间编排，再与自主角色协作。",
+      "language": "zh",
+      "prompt": "docs/assets/product-visuals/prompts/roadmap-zh.txt"
+    },
+    {
+      "id": "v1-zh",
+      "path": "docs/assets/roadmap/v1-stream-zh.png",
+      "title": "1.0｜让互动持续，让变化留下",
+      "description": "输入、状态记忆、空间一致性和联合音视频生成形成持续交互闭环。",
+      "language": "zh",
+      "prompt": "docs/assets/product-visuals/prompts/v1-zh.txt",
+      "correctionPrompts": [
+        "docs/assets/product-visuals/prompts/v1-zh-correction.txt"
+      ]
+    },
+    {
+      "id": "v2-zh",
+      "path": "docs/assets/roadmap/v2-generative-objects-zh.png",
+      "title": "2.0｜把想法变成可运行的场景",
+      "description": "创作与验证产生场景程序，执行状态和空间条件共同驱动音视频呈现。",
+      "language": "zh",
+      "prompt": "docs/assets/product-visuals/prompts/v2-zh.txt",
+      "correctionPrompts": [
+        "docs/assets/product-visuals/prompts/v2-zh-correction.txt"
+      ]
+    },
+    {
+      "id": "v3-zh",
+      "path": "docs/assets/roadmap/v3-live-world-zh.png",
+      "title": "3.0｜会交流，也会自主行动的角色",
+      "description": "实时输入与角色记忆驱动对话、候选动作推演和正式执行。",
+      "language": "zh",
+      "prompt": "docs/assets/product-visuals/prompts/v3-zh.txt",
+      "correctionPrompts": [
+        "docs/assets/product-visuals/prompts/v3-zh-correction.txt"
+      ]
+    },
+    {
+      "id": "system",
+      "path": "docs/assets/architecture.png",
+      "title": "From an interaction to a coherent next moment",
+      "description": "Four condition routes guide joint audiovisual generation; validation and atomic commit preserve continuity.",
+      "language": "en",
+      "prompt": "docs/assets/product-visuals/prompts/system.txt",
+      "correctionPrompts": [
+        "docs/assets/product-visuals/prompts/system-correction.txt"
+      ],
+      "finishing": "Local connector cleanup after image editing."
+    },
+    {
+      "id": "ports",
+      "path": "docs/assets/model-ports.png",
+      "title": "How understanding steers generation",
+      "description": "Ten aligned U-to-MoT-to-G ports retain native generation and refine conditions at ports 25 and 50.",
+      "language": "en",
+      "prompt": "docs/assets/product-visuals/prompts/ports.txt",
+      "correctionPrompts": [
+        "docs/assets/product-visuals/prompts/ports-correction.txt",
+        "docs/assets/product-visuals/prompts/ports-correction2.txt"
+      ]
+    },
+    {
+      "id": "loop",
+      "path": "docs/assets/looped-mot.png",
+      "title": "Refine the decision context before generating",
+      "description": "A recurrent condition bank uses fixed inputs and read-only candidate summaries; only the bank recurs.",
+      "language": "en",
+      "prompt": "docs/assets/product-visuals/prompts/loop.txt",
+      "correctionPrompts": [
+        "docs/assets/product-visuals/prompts/loop-correction.txt"
+      ]
+    },
+    {
+      "id": "memory",
+      "path": "docs/assets/state-memory.png",
+      "title": "A world should remember the consequences",
+      "description": "State, appearance and sound read one committed snapshot; a revisit preserves consequences without replaying past events.",
+      "language": "en",
+      "prompt": "docs/assets/product-visuals/prompts/memory.txt",
+      "correctionPrompts": [
+        "docs/assets/product-visuals/prompts/memory-correction.txt"
+      ]
+    },
+    {
+      "id": "stream",
+      "path": "docs/assets/streaming-runtime.png",
+      "title": "Keep interaction responsive and history consistent",
+      "description": "Chunk execution separates shown, committed, frozen and generated intervals so new input changes only unfrozen work.",
+      "language": "en",
+      "prompt": "docs/assets/product-visuals/prompts/stream.txt",
+      "correctionPrompts": [
+        "docs/assets/product-visuals/prompts/stream-correction.txt"
+      ]
+    },
+    {
+      "id": "cover",
+      "path": "docs/assets/everworld.png",
+      "title": "EverWorld | A world that remembers",
+      "description": "An illustrated cover connects user interaction with lasting scene consequences.",
+      "language": "en",
+      "prompt": "docs/assets/product-visuals/prompts/cover.txt"
+    },
+    {
+      "id": "social",
+      "path": "docs/assets/product-visuals/everworld-social.png",
+      "title": "EverWorld | The next scene, shaped by you",
+      "description": "Social cover introduces interaction, spatial composition and autonomous characters in one harbor journey.",
+      "language": "en",
+      "prompt": "docs/assets/product-visuals/prompts/social.txt"
+    },
+    {
+      "id": "overview-zh",
+      "path": "docs/assets/roadmap/model-overview-zh.png",
+      "title": "实时交互空间视频模型",
+      "description": "交互生成、空间编排与智能体演化共用同一技术底座，候选行动先在独立分支推演，再正式执行。",
+      "language": "zh",
+      "prompt": "docs/assets/product-visuals/prompts/overview-zh.txt",
+      "source": "GPT Image 2 product overview."
+    },
+    {
+      "id": "social-zh",
+      "path": "docs/assets/product-visuals/everworld-social-zh.png",
+      "title": "EverWorld｜下一幕，因你而变",
+      "description": "从工坊互动，到海港空间编排，再到自主角色协作：1.0 可玩、2.0 可编排、3.0 可演化。",
+      "language": "zh",
+      "prompt": "docs/assets/product-visuals/prompts/social-zh.txt"
+    }
+  ]
+}

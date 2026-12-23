@@ -1,0 +1,25 @@
+Edit the supplied approved EverWorld cover into its Simplified Chinese edition.
+Preserve the original 1536 × 1024 composition, deep navy background, illustrated
+workshop, bridge, lighthouse, connecting paths, small role markers, stage icons,
+lighting, colors and visual quality. The source image is visual reference only.
+Do not redesign, add scenes, add labels or change the depicted objects.
+
+Replace only the English display text with the exact Chinese copy below.
+Keep EVERWORLD unchanged in the upper-left brand position.
+Use crisp, professional Simplified Chinese sans-serif typography, with a bold
+two-line main headline in the same area and similar visual weight as the source.
+Keep all labels within the source's safe crop area: the image will be center
+cropped to 1200 × 630. Do not move the bottom stage row toward the image edges.
+
+EXACT VISIBLE TEXT
+EVERWORLD
+下一幕，
+因你而变。
+实时互动空间视频模型
+1.0 / 可玩
+2.0 / 可编排
+3.0 / 可演化
+
+Remove the original English headline, subtitle and PLAY / COMPOSE / EVOLVE text.
+Do not include translations, extra subtitles, instructions, watermarks or new logos.
+Output a polished finished cover, not a browser screenshot or a framed mockup.

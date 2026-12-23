@@ -1,0 +1,55 @@
+---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { sourceDir } from "../../scripts/omni-assets.mjs";
+interface Props {lang:"en"|"zh"}
+const { lang } = Astro.props;
+const t=(cn:string,en:string)=>lang==="zh"?cn:en;
+type Result={model:string;cases:string;rank13:number|null;shared_rank:number|null;place:number|null;shared_place:number|null;access:string;scores:Record<string,number|null>};
+const data=JSON.parse(readFileSync(join(sourceDir,"multiref.json"),"utf8"));
+const rows:Result[]=data.rows;
+const overall=rows.filter(r=>r.place).sort((a,b)=>a.place!-b.place!);
+const open=rows.filter(r=>r.shared_place).sort((a,b)=>a.shared_place!-b.shared_place!);
+const ours=open[0];
+const names=(r:Result)=>r===ours?"EverWorld Omni 1.0":r.model.replace("H3 Ref","H3 Ref2VA");
+const keys = Object.keys(data.metrics);
+const zhMetrics=["视频技术质量","音频技术质量","实体保真度","口型同步","解剖与物理","角色绑定","细节保留","事件与声音匹配","声源正确性","视觉指令遵循","音频指令遵循","语音内容准确性","时序正确性"];
+const metric=(key:string)=>t(zhMetrics[keys.indexOf(key)],data.metrics[key]);
+const vs=data.paired["MiniMax-H3 Ref"];
+if (ours!==overall[2]||open.length!==4||overall.length!==8||keys.length!==13||vs.VTQ.wins!==203) throw Error("Recheck Omni summary against the new leaderboard");
+const highlights=[["BC",t("指定的角色是否做出了指定动作？","Does the intended character perform the action?")],["SC",t("声音是否来自正确的角色或物体？","Does each sound come from the right source?")],["SCA",t("说出的话是否与指定台词一致？","Do the spoken words match the script?")]];
+---
+<section class="wrap chapter" id="benchmark">
+ <div class="eyebrow">02　 /　 MultiRef-Compass</div>
+ <h2>{t("开放模型第一，综合第三。","First among open models. Third overall.")}</h2>
+ <p class="lead">{t("在本项目的多参考生成对照中，Omni 的综合平均名次为 3.69，排在 Seedance 2.0 和 Gemini-Omni 之后。","In our multi-reference comparison, Omni ranks behind Seedance 2.0 and Gemini-Omni, with a mean rank of 3.69.")}</p>
+ <div class="tabs" role="group" aria-label={t("榜单","Leaderboard")}>
+  <button data-rank="0" aria-pressed="true">{t("开闭源综合","All models")} <span>08</span></button>
+  <button data-rank="1" aria-pressed="false">{t("开放模型","Open models")} <span>04</span></button>
+ </div>
+ {[overall,open].map((list,i)=><div class="plot" hidden={i!==0}>
+  <div class="head"><span>{i?t("7 项共有指标","7 shared metrics"):t("13 项指标","13 metrics")}</span><span>{t("平均名次，越低越好","Mean rank, lower is better")} ↓</span></div>
+  <ol>{list.map((r,j)=>{
+    const num=i?r.shared_rank!:r.rank13!;
+    return <li class:list={{ours:r===ours}}>
+      <span>0{j+1}</span><strong>{names(r)}</strong>
+      <div class="track" aria-hidden="true"><i style={"width:"+(num/list.length*100)+"%"}></i></div>
+      <b>{num.toFixed(2)}</b>
+    </li>
+  })}</ol>
+ </div>)}
+ <p class="note methodology">{t("B1–B3 多参考生成。采用","B1–B3 multi-reference generation. We combined ")}<a href={data.paper}>{t("论文表 2、表 3","Tables 2 and 3 of the paper")}</a>{t("的公开结果与本地复测的 Omni 和 H3 成绩，分别在每个榜单内部重算各指标名次后等权平均。开放榜包含拟开放的 Omni 预览版。样本数与评审流程存在差异，名次差距不代表统计显著性。"," with local evaluations of Omni and H3. We ranked each metric within its comparison group, then averaged those ranks equally. The open group includes this pre-release Omni model. Sample counts and judging protocols vary. Rank differences do not establish statistical significance.")}</p>
+ <details class="expand"><summary>{t("查看并排序全部 13 项指标","Explore all 13 metrics")}</summary>
+  <div class="sortbox"><label>{t("按指标排序","Sort by score")} <select id="sort">{keys.map(k=><option value={k}>{k} · {metric(k)}</option>)}</select></label><a href="/media/omni-1/multiref.csv" download>CSV ↓</a></div>
+  <div class="tablebox" tabindex="0"><table id="raw"><thead><tr><th>{t("模型","Model")}</th><th>{t("完成数","Cases")}</th>{keys.map(k=><th data-key={k} title={metric(k)}>{k}</th>)}</tr></thead>
+  <tbody>{rows.map(r=><tr class:list={{ours:r===ours}}><th>{names(r)}</th><td>{r.cases}</td>{keys.map(k=><td data-key={k}>{r.scores[k]?.toFixed(4)??"—"}</td>)}</tr>)}</tbody></table></div>
+  <p class="note">{t("各项原始分数越高越好。破折号代表没有可比成绩。","Higher scores are better. Dashes indicate missing results.")}</p>
+ </details>
+ <div class="beyond"><h3>{t("对照原版 MiniMax-H3","Beyond MiniMax-H3")}</h3>
+  <p>{t("Omni 在 13 项指标中的 9 项取得更高均分。在 300 组同题对照中，有 203 组的视频技术质量分更高。视频技术质量与声源正确性的配对差值 95% 置信区间均高于零。","Omni scores higher on 9 of 13 metrics. It leads on technical video quality in 203 of 300 matched pairs. The paired 95% confidence intervals for video technical quality and sound source correctness both lie above zero.")}</p>
+ </div>
+ <h3 class="firsts">{t("三项指标位列综合榜第一","Three first-place scores overall")}</h3>
+ <div class="leaders">{highlights.map(([key,q])=><article>
+  <span>{metric(key)}</span><strong>{ours.scores[key]?.toFixed(4)}</strong><p>{q}</p>
+ </article>)}</div>
+</section>

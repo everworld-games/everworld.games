@@ -1,0 +1,3 @@
+Use case: precise-object-edit. Image 1 is the exact diagram. Preserve all unaffected elements.
+Change ONLY these two small inconsistencies: 1. Under the first scene replace the exact text Water running offscreen. with Water continues running. because the faucet is visible. 2. In the lower middle Spatial readout panel remove the two arrow symbols between the invalid red cup, valid red fragments and valid blue cup. Keep the invalid X and valid checkmarks. These are three validity examples, not a transformation from red fragments into a blue cup. Preserve all other text, illustration and layout.
+Output the complete corrected image at 1536x1024. No watermark or status qualifiers.

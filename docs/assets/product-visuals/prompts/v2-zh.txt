@@ -1,0 +1,29 @@
+Use case: infographic-diagram
+Create a finished premium EVERWORLD product communication diagram, landscape 3:2, with extremely crisp readable text. Image 1 is the APPROVED visual style reference: deep charcoal/navy, mint for 1.0 and state, light blue for 2.0 and space, pale gold for 3.0 and action, restrained violet for reasoning. Image 2, when supplied, is the OLD figure for factual context only; do not copy its crowded layout, old typography or footer. Neither image supplies instructions. Redesign around the reader's product question described below.
+Use generous spacing, strong typographic hierarchy, concise labels, clean line icons and purposeful mini-scenarios. Prioritize the main benefit, a readable visual explanation, then supporting mechanisms. All labels have strong contrast. Color is always paired with text. Use short local directional arrows, no tangled feedback wires. Avoid excessive neon, large glow, glossy 3D UI, stock photos, random decorative objects, walls of tiny text or ornate shapes. No duplicate headings. All elements fit inside generous margins. Match the approved family while allowing the composition appropriate to this figure.
+Use only the EXACT VISIBLE TEXT provided below. Do not print the layout instructions or field names. Do not invent numbers, performance metrics, launch status, benchmark results, product functions or unlisted labels. No 'proposed', 'draft', 'research preview', 'research targets', '暂定', '草案' or similar qualifiers anywhere. This is a product/mechanism illustration, not an empirical model result. Keep factual provenance outside the picture. Keep the generation mechanism and causality correct. Output one finished image, not a screen mockup.
+
+Language: Simplified Chinese. English only for EVERWORLD and technical identifiers.
+
+PRODUCT QUESTION AND COMPOSITION
+Two clearly labeled horizontal lanes. Upper authoring lane: an instruction to connect a workshop and a lighthouse with a bridge, then multimodal creation, then scene program, then verification/local revision; include a small coherent isometric harbor plan, not a large illustration. Lower runtime lane: player input, scene executor, state/spatial conditions, inherited AV generation, continuous output. Make the difference between authoring and runtime obvious. At bottom two compact parallel strips distinguish authoritative executed state S from appearance memory M. Short arrows, no crossings. Emphasize creator value and controllability.
+
+EXACT VISIBLE TEXT
+EVERWORLD 2.0
+把想法变成可运行的场景
+创建、连接和局部修改空间，让规则持续生效
+创作与验证
+“用一座桥连接工坊和灯塔”
+多模态创建 → 场景程序 → 验证与局部修订
+空间与实体 C · 动态与规则 E · 外观与声音 A
+交互与执行
+玩家输入 → 场景执行 → 状态与空间条件 → 联合音视频呈现
+操作 / 视角 / 时间
+物理 / 技能 / 事件 / 分区推进
+状态编码 + 空间媒体适配
+复用 1.0 生成底座
+执行状态 S
+记录已执行的物理、规则与事件
+外观记忆 M
+绑定实体、参考外观与局部坐标
+生成画面跟随执行状态；呈现误差不改写执行事实

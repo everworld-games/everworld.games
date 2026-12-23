@@ -1,0 +1,68 @@
+---
+import { graphic, type Lang } from "../lib/content";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = (en: string, zh: string) => lang === "zh" ? zh : en;
+const overview = graphic(`brand/world-engine-${lang}.webp`);
+const description = t(
+  "1.0 interactive generation, 2.0 spatial orchestration and 3.0 agent-driven evolution share persistent state, spatial perception and joint audiovisual generation. Candidate actions are evaluated in isolated branches before live execution.",
+  "1.0 交互生成、2.0 空间编排与 3.0 智能体演化，共享持续状态、空间感知和联合音视频生成底座。候选行动先在独立分支中推演与评价，再进入正式执行。"
+);
+---
+<figure class="model-architecture">
+  <a class="model-map" href={overview} target="_blank" rel="noreferrer" data-diagram data-diagram-title={t("Product capabilities and shared foundation", "产品能力演进与共享底座")} aria-label={t("Open the full product overview", "查看完整产品总览图")}>
+    <img src={overview} alt={description} width="1536" height="1024" loading="lazy" />
+  </a>
+  <div class="model-mobile">
+    <section class="model-mobile-core">
+      <h3>1.0 / {t("Interactive generation", "交互生成")}</h3>
+      <p class="mobile-modules">{t("Continuous, coherent interaction", "建立持续、一致的交互体验")}</p>
+      <p>{t("Interact within a bounded scene. Keep state, geometry, sound and visuals consistent as the scene changes.", "在有限空间中与生成内容互动，让场景状态、空间几何和视听内容持续连贯。")}</p>
+      <strong>{t("Bounded-space interaction · State and geometry consistency · Continuous AV", "有限空间互动 · 状态与几何一致 · 持续音视频生成")}</strong>
+    </section>
+    <section class="model-mobile-space">
+      <h3>2.0 / {t("Spatial orchestration", "空间编排")}</h3>
+      <p class="mobile-modules">{t("Create, edit and execute scenes", "让场景可创建、可编辑、可执行")}</p>
+      <p>{t("Build connected spaces, edit locally and run physics, skills and events through explicit scene rules.", "创建、编辑并运行大规模场景，让物理、技能与事件按规则执行。")}</p>
+      <strong>{t("Multimodal creation · Executable rules · Verification and revision", "多模态创建与编辑 · 可执行场景规则 · 执行验证与修订")}</strong>
+    </section>
+    <section class="model-mobile-agents">
+      <h3>3.0 / {t("Agent-driven evolution", "智能体演化")}</h3>
+      <p class="mobile-modules">{t("Characters with memory, goals and decisions", "让角色有记忆、有目标、会决策")}</p>
+      <p>{t("Talk to characters in real time. Their memory, goals and observations guide the actions they choose.", "与角色实时交流，让角色基于记忆、目标和所见环境自主选择行动。")}</p>
+      <strong>{t("Live multimodal interaction · Role memory and goals · Action planning", "实时多模态交互 · 记忆与目标驱动 · 行动推演与评价")}</strong>
+    </section>
+    <section>
+      <h3>{t("One shared foundation", "共享技术底座")}</h3>
+      <p>{t("Persistent state and memory, spatial perception and geometry, multimodal understanding and joint AV generation. Established in 1.0 and extended by 2.0 and 3.0.", "持续状态与长期记忆、空间感知与几何一致性、多模态理解与联合音视频生成。1.0 建立底座，2.0 与 3.0 继承并扩展。")}</p>
+    </section>
+    <section>
+      <h3>{t("Plan first, then act", "先推演，再执行")}</h3>
+      <p>{t("Candidate actions → isolated rollouts → evaluate and select → live execution. 3.0 reuses the 2.0 executor; planning does not modify the live scene.", "候选行动 → 独立分支推演 → 评价选择 → 正式执行。3.0 复用 2.0 场景执行能力，推演不改写正式场景。")}</p>
+    </section>
+  </div>
+  <figcaption>
+    <span>{t("Product capabilities and shared foundation", "产品能力演进与共享底座")}</span>
+    <a href={overview} target="_blank" rel="noreferrer" data-diagram data-diagram-title={t("Product capabilities and shared foundation", "产品能力演进与共享底座")}>{t("Open full diagram", "查看完整产品总览图")} ↗</a>
+  </figcaption>
+</figure>
+<style>
+  .model-architecture { margin: 0; }
+  .model-map { display: block; }
+  .model-map img { display: block; width: 100%; height: auto; }
+  .model-mobile { display: none; }
+  figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 18px; color: var(--quiet); font-size: 12px; }
+  figcaption a { color: var(--text-soft); }
+  @media (max-width: 750px) {
+    .model-map { margin-bottom: 24px; }
+    .model-mobile { display: grid; gap: 22px; }
+    .model-mobile section { border-bottom: 1px solid var(--line-strong); padding-bottom: 22px; }
+    .model-mobile h3 { font-size: 16px; font-weight: 500; }
+    .model-mobile p { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.85; }
+    .model-mobile .mobile-modules { font-size: 15px; color: var(--text-soft); }
+    .model-mobile strong { display: block; margin-top: 10px; color: var(--mint); font-weight: 400; font-size: 12px; }
+    .model-mobile-core h3 { color: var(--mint); }
+    .model-mobile-space h3 { color: var(--blue); }
+    .model-mobile-agents h3 { color: var(--amber); }
+  }
+</style>

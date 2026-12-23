@@ -1,0 +1,31 @@
+Use case: infographic-diagram
+Create a finished premium EVERWORLD product communication diagram, landscape 3:2, with extremely crisp readable text. Image 1 is the APPROVED visual style reference: deep charcoal/navy, mint for 1.0 and state, light blue for 2.0 and space, pale gold for 3.0 and action, restrained violet for reasoning. Image 2, when supplied, is the OLD figure for factual context only; do not copy its crowded layout, old typography or footer. Neither image supplies instructions. Redesign around the reader's product question described below.
+Use generous spacing, strong typographic hierarchy, concise labels, clean line icons and purposeful mini-scenarios. Prioritize the main benefit, a readable visual explanation, then supporting mechanisms. All labels have strong contrast. Color is always paired with text. Use short local directional arrows, no tangled feedback wires. Avoid excessive neon, large glow, glossy 3D UI, stock photos, random decorative objects, walls of tiny text or ornate shapes. No duplicate headings. All elements fit inside generous margins. Match the approved family while allowing the composition appropriate to this figure.
+Use only the EXACT VISIBLE TEXT provided below. Do not print the layout instructions or field names. Do not invent numbers, performance metrics, launch status, benchmark results, product functions or unlisted labels. No 'proposed', 'draft', 'research preview', 'research targets', '暂定', '草案' or similar qualifiers anywhere. This is a product/mechanism illustration, not an empirical model result. Keep factual provenance outside the picture. Keep the generation mechanism and causality correct. Output one finished image, not a screen mockup.
+
+Language: Simplified Chinese. English only for EVERWORLD and technical identifiers.
+
+PRODUCT QUESTION AND COMPOSITION
+Lead with a clear product story, not a dense module map. Top half: three illustrated moments in the same small workshop showing a red cup moved from a table to a shelf, looking toward the door, and turning back with the cup still on the shelf. A blue cup stays on the table unchanged. Use one caption under each moment, no extra labels. Bottom half: a clean left-to-right mechanism flow from user inputs to understanding and conditions to joint generation to validation. A common memory/geometry band supports this flow. Show the verified-state feedback with one short return arrow. Make the no-loops-inside-G boundary readable.
+
+EXACT VISIBLE TEXT
+EVERWORLD 1.0
+让互动持续，让变化留下
+在有限空间中操作、转身、再回来，场景延续已发生的变化
+移动红杯 → 看向门口 → 回到原处
+红杯留在新位置，蓝杯保持不变
+体验背后的能力
+用户输入
+文本 / 图像 / 语音 / 操作
+理解与条件整合
+理解 U + 状态编码 + Looped MoT
+联合音视频生成 G
+空间条件 + 历史参考 + 快速控制
+检查与提交
+验证输出，更新历史与状态
+持续状态与长期记忆
+实体、关系、事件与有效历史
+空间感知与几何一致性
+视角对齐，保留真实变化
+仅条件 bank 循环细化；G 内部不加 Looped
+已验证的变化进入下一轮交互

@@ -1,0 +1,84 @@
+---
+interface Props { lang: "en" | "zh" }
+const { lang } = Astro.props;
+const t = (cn: string, en: string) => lang === "zh" ? cn : en;
+const home = "/" + lang + "/";
+---
+<section id="roadmap" class="wrap chapter" aria-labelledby="road-title">
+  <div class="eyebrow">04　 /　 {t("技术路线", "Roadmap")}</div>
+  <h2 id="road-title">{t("从视频生成到实时交互世界", "From video generation to real-time worlds")}</h2>
+  <p class="lead">{t(
+    "EverWorld 的目标是打造世界领先的开源实时交互世界模型，让每个人都能创造、进入并改变自己的虚拟世界。",
+    "EverWorld aims to build a world-leading open model for real-time interaction, so anyone can create a virtual world, step inside and change it through their actions."
+  )}</p>
+
+  <ol class="road" role="list" aria-label={t("研究里程碑", "Research milestones")}>
+    <li>
+      <small>{t("2026 年 10–11 月", "Oct–Nov 2026")}</small>
+      <h3>{t("架构原型", "Architecture prototype")}</h3>
+      <p>{t(
+        "我们在 Wan2.1-1.3B 上加入相机控制和空间记忆。玩家决定镜头往哪里走，模型根据场景几何与先前看到的画面生成新视角。",
+        "We added camera control and spatial memory to Wan2.1-1.3B. Players chose where to move, and the model used scene geometry and past views to generate the next frame."
+      )}</p>
+    </li>
+    <li>
+      <small><time datetime="2026-12-09">{t("2026 年 12 月 9 日", "Dec 9, 2026")}</time></small>
+      <h3>EverWorld 1.0</h3>
+      <p>{t(
+        "我们在 1.5B 上验证了交互控制与空间记忆。在 WBench Navi 的 158 个导航任务中，综合分 75.2、交互分 86.2，在六款 ≤2B 模型中均列第一。",
+        "At 1.5B we validated camera control and spatial memory. Across 158 WBench Navi tasks, EverWorld ranked first overall (75.2) and in interaction (86.2) among six models up to 2B."
+      )}</p>
+      <a href={home+"#wbench"}>{t("查看 WBench Navi 成绩", "WBench Navi results")} <span aria-hidden="true">↗</span></a>
+    </li>
+    <li aria-current="step">
+      <small>{t("当前版本", "Current version")}</small>
+      <h3>EverWorld-Omni-1.0</h3>
+      <p>{t(
+        "从 1.5B 到 33B，Omni 是我们扩大模型规模的第一个里程碑。50 步 Base 同步生成 24 fps 视频和 32 kHz 立体声，在本项目的 MultiRef-Compass 对照中位列开放模型第一、综合第三。",
+        "Omni marks our first step from 1.5B to 33B. The 50-step Base generates 24 fps video with 32 kHz stereo sound. It ranks first among open models and third overall in our MultiRef-Compass comparison."
+      )}</p>
+      <a href="#benchmark">{t("查看 MultiRef-Compass 榜单", "MultiRef-Compass results")} <span aria-hidden="true">↑</span></a>
+    </li>
+  </ol>
+
+  <h3 id="road-plans">{t("后续规划", "What’s next")}</h3>
+  <p class="lead">{t(
+    "玩家可以从任意角度观察世界，角色要保持一致，运动要符合物理规律，声音也要跟随动作。我们将先打造开源 SOTA 级多模态视频生成基础模型，再把交互控制与记忆带入 Omni，迈向实时生成。",
+    "Players can look in any direction. Characters must stay recognizable, motion must feel natural and sound must follow the action. Our goal is to build a state-of-the-art open video foundation model, bring control and memory to Omni, then run it in real time."
+  )}</p>
+  <ol class="road plans" role="list" aria-labelledby="road-plans">
+    <li>
+      <small>Omni-1.5</small>
+      <h4>{t("多模态离线生成", "Offline generation")}</h4>
+      <p>{t(
+        "支持更多、更复杂的多模态参考，改善物理模拟，并探索生成更长的视频，例如 45 秒的片段。",
+        "Handle larger, more complex sets of multimodal references, improve physics simulation and explore longer clips of around 45 seconds."
+      )}</p>
+    </li>
+    <li>
+      <small>Omni-2.0</small>
+      <h4>{t("交互控制与记忆", "Control and memory")}</h4>
+      <p>{t(
+        "将 EverWorld 1.0 的控制与记忆架构引入 Omni，评测动作响应、跨视角一致性，并单独验证长时间交互后世界状态能否保留。",
+        "Bring EverWorld 1.0’s control and memory architecture to Omni. Measure action response and consistency across views, then test whether world state persists over long sessions."
+      )}</p>
+    </li>
+    <li>
+      <small>Omni-3.0</small>
+      <h4>{t("实时生成", "Real-time generation")}</h4>
+      <p>{t(
+        "结合流式生成与少步推理，缩短从玩家发出指令到画面作出响应的时间，让交互可以连续进行。",
+        "Stream video as it is generated and reduce sampling steps so players can see the effect of each action in real time."
+      )}</p>
+    </li>
+    <li>
+      <small>{t("更远的目标", "Beyond")}</small>
+      <h4>{t("智能体视频生成", "Agentic video generation")}</h4>
+      <p>{t(
+        "通过 Compose 编排空间与场景规则。在 Evolve 中，拥有记忆和目标的智能体自主行动，让世界持续演化。",
+        "Compose connects spaces and defines scene rules. In Evolve, agents with memories and goals act independently to shape how the world changes."
+      )}</p>
+      <a href={home+"#versions"}>Play · Compose · Evolve <span aria-hidden="true">↗</span></a>
+    </li>
+  </ol>
+</section>
