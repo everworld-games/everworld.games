@@ -2,6 +2,90 @@ const one = <T extends HTMLElement = HTMLElement>(root: ParentNode, selector: st
 const all = <T extends HTMLElement = HTMLElement>(root: ParentNode, selector: string) => [...root.querySelectorAll<T>(selector)];
 const pressed = (list: HTMLElement[], current: HTMLElement) => list.forEach(b => b.setAttribute("aria-pressed",String(b===current)));
 
+// Enhance the :target fallback. Only a play gesture puts the video and track in the document.
+function launchFilm(suspendDemos:()=>void, resumeDemos:()=>void){
+  const dialog=document.createElement("dialog");
+  if(!dialog.showModal)return {dialog,fromHash:()=>false};
+  const trigger=one(document,"#watch-film"), film=one(document,"#film");
+  const poster=one(film,".film-play"), error=one(film,".error");
+  const template=one<HTMLTemplateElement>(film,"template");
+  dialog.className="film-dialog";
+  dialog.setAttribute("aria-labelledby","film-title");
+  trigger.setAttribute("aria-haspopup","dialog");
+  // Browsers may focus the fragment target after the dialog has already opened.
+  film.tabIndex=-1;
+  film.onfocus=()=>{(film.querySelector("video")??poster).focus({preventScroll:true})};
+  film.replaceWith(dialog);
+  dialog.append(film);
+  let returnTo="";
+  function play(){
+    if(poster.hidden)return;
+    const video=document.importNode(one<HTMLVideoElement>(template.content,"video"),true);
+    video.onerror=()=>{error.hidden=false};
+    poster.hidden=true;
+    poster.after(video);
+    video.focus({preventScroll:true});
+    // Native controls remain available if the browser requires another gesture.
+    void video.play().catch(()=>{});
+  }
+  function release(){
+    const video=film.querySelector("video");
+    if(video){
+      video.onerror=null;
+      video.pause();
+      video.removeAttribute("src");
+      video.replaceChildren();
+      video.load();
+      video.remove();
+    }
+    error.hidden=true;
+    poster.hidden=false;
+  }
+  function open(start:boolean){
+    if(dialog.open)return;
+    returnTo=history.state?.omniFilmFrom??"";
+    suspendDemos();
+    dialog.showModal();
+    if(start)play();
+    else poster.focus({preventScroll:true});
+  }
+  function close(){
+    if(!dialog.open)return;
+    release();
+    dialog.close();
+    resumeDemos();
+    trigger.focus({preventScroll:true});
+  }
+  function dismiss(){
+    close();
+    if(returnTo)history.back();
+    else history.replaceState(null,"",location.pathname+location.search);
+  }
+  trigger.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    history.pushState({omniFilmFrom:location.href},"","#film");
+    open(true);
+  };
+  poster.onclick=e=>{e.preventDefault();play()};
+  one(film,".film-close").onclick=e=>{e.preventDefault();dismiss()};
+  // Stop immediately, even if loading the other language page takes a while.
+  one(film,".film-notes a[lang]").onclick=release;
+  dialog.oncancel=e=>{e.preventDefault();dismiss()};
+  dialog.onclick=e=>{if(e.target===dialog)dismiss()};
+  window.addEventListener("pagehide",release);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)film.querySelector("video")?.pause()});
+  function fromHash(){
+    if(location.hash==="#film"){open(false);return true}
+    // Back to the hero must not scroll to a previously selected gallery hash.
+    const returning=location.href===returnTo;
+    returnTo="";
+    close();
+    return returning;
+  }
+  return {dialog,fromHash};
+}
+
 // Recover a stalled open-ended media request using bounded ranges of the same MP4.
 async function recoverClip(url:string,signal:AbortSignal){
   const size=512*1024;
@@ -366,7 +450,15 @@ export function startOmni(){
   let chosen=0;
   let heroInView=false;
   const compact=matchMedia("(max-width: 760px)");
+  const film=launchFilm(()=>{
+    if(viewer.open)viewer.close();
+    players.forEach(p=>p.hide());
+  },()=>{
+    players[panels.findIndex(panel=>!panel.hidden)].visible();
+    if(heroInView)showArtwork();
+  });
   function showArtwork(){
+    if(film.dialog.open)return;
     const img=art[chosen];
     const url="/media/omni-1/"+img.dataset.art+(compact.matches?"-mobile.webp":"-wide.webp");
     if(img.getAttribute("src")!==url)img.src=url;
@@ -425,6 +517,7 @@ export function startOmni(){
     return tabs.findIndex(b=>b.dataset.scene===name||b.dataset.group===name);
   }
   function fromHash(){
+    if(film.fromHash())return;
     const i=hashIndex();
     if(i>=0){
       select(i);
@@ -459,7 +552,8 @@ export function startOmni(){
   };
   window.addEventListener("hashchange",fromHash);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)players.forEach(p=>p.pause())});
-  if(hashIndex()>=0)fromHash();else select(0);
+  if(hashIndex()<0)select(0);
+  fromHash();
   heroScope.observe(hero);
   const ranking=all(document,"[data-rank]");
   ranking.forEach((btn,i)=>btn.onclick=()=>{

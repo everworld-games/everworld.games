@@ -16,6 +16,10 @@ const t = (cn:string,en:string) => zh ? cn : en;
 const url = (s:string)=> new URL(s,Astro.site);
 const home = "/" + lang + "/";
 const canonical = url(home+"omni/");
+const filmRoot = "/media/omni-film-v3/";
+const film = filmRoot + "omni." + lang;
+const filmPoster = filmRoot + "poster." + lang + ".jpg";
+const watch = t("播放发布片 · 90 秒","Watch film · 90s");
 const category = t("All-in-One 多模态视频生成基础模型","All-in-One Multimodal Video Foundation Model");
 const description = t("EverWorld Omni 1.0 是 EverWorld 首个基于开源 MiniMax-H3 的 All-in-One 多模态视频生成基础模型。33B 生成主干完整支持文本、首帧、首尾帧与多模态参考输入，原生生成同步音视频。","EverWorld Omni 1.0 is EverWorld’s first all-in-one multimodal video foundation model built on open-weight MiniMax-H3. Its 33B backbone generates synchronized video and audio from text, keyframes or multimodal references.");
 const nav = [["model",t("模型架构","Architecture")],["benchmark",t("评测","Benchmarks")],["showcase",t("作品展示","Showcase")],["roadmap",t("技术路线","Roadmap")],["release",t("获取模型","Get the model")]];
@@ -51,7 +55,7 @@ const modes = [
   font-display:swap;
   unicode-range:U+3000-9FFF,U+FF00-FFEF;
  }`} />
-<script define:vars={{ showcaseIds }}>
+<script define:vars={{ showcaseIds, filmPoster }}>
   // Let the parser start just the first hero, or give a shared comparison priority.
   function preloadImage(url) {
     const preload = document.createElement("link");
@@ -64,6 +68,8 @@ const modes = [
   const scene = location.hash.slice(1);
   if (!scene || scene === "top") {
     preloadImage("/media/omni-1/velvet-" + (matchMedia("(max-width: 760px)").matches ? "mobile" : "wide") + ".webp");
+  } else if (scene === "film") {
+    preloadImage(filmPoster);
   } else if (showcaseIds.includes(scene)) {
     for (const model of ["omni", "h3"]) {
       preloadImage("/media/omni-1/" + scene + "-" + model + "-poster.webp");
@@ -83,6 +89,27 @@ const modes = [
  </div>
 </header>
 <main id="top">
+<section id="film" aria-labelledby="film-title">
+ <div class="film-heading">
+  <h2 id="film-title">{t("Omni 1.0 发布片 · 90 秒","Omni 1.0 launch film · 90s")}</h2>
+  <a class="film-close" href="#top" aria-label={t("关闭发布片","Close film")}>×</a>
+ </div>
+ <a class="screen film-play" href={film+".mp4"} style={`--film-poster:url(${filmPoster})`} aria-label={watch}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18L21 12Z"/></svg>
+ </a>
+ <template>
+  <video controls playsinline preload="none" width="1280" height="720" src={film+".mp4"} poster={filmPoster} aria-labelledby="film-title">
+   {/* The approved cut already has open captions; keep WebVTT opt-in. */}
+   <track kind="captions" srclang={lang} label={t("中文","English")} src={film+".vtt"} />
+  </video>
+ </template>
+ <p class="error" role="alert" hidden>{t("发布片加载失败。","Could not load the film.")} <a href={film+".mp4"}>{t("打开 MP4","Open MP4")}</a></p>
+ <div class="film-notes note">
+  <p>{t("含 AI 生成音视频与合成旁白","AI-generated media and synthetic narration")}</p>
+  <a href={filmRoot+"credits.txt"}>{t("制作与授权","Credits & licensing")}</a>
+  <a href={t("/en/omni/#film","/zh/omni/#film")} lang={t("en","zh-CN")}>{t("English version","中文版")}</a>
+ </div>
+</section>
 <section class="hero" aria-labelledby="model-title">
  <div class="art">
   {sceneIds.map((id:string,i:number)=><img data-art={id} width="1344" height="768" alt={alt[i]} decoding="async" class:list={[{chosen:i===0}]} aria-hidden={i!==0}/>)}
@@ -101,8 +128,9 @@ const modes = [
    <h2>{category}</h2>
    <p>{t("探索开源视频生成的能力上限，迈向实时交互世界。","Advancing open video generation. Building towards real-time interactive worlds.")}</p>
    <div class="actions">
-    <a href="#showcase" class="btn primary" id="explore"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7z" fill="currentColor" stroke="none"/></svg>{t("观看演示","Watch demos")}</a>
-    <a href="#benchmark" class="btn">{t("评测成绩","Benchmarks")} <span aria-hidden="true">↓</span></a>
+    <a href="#film" class="btn primary" id="watch-film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7z" fill="currentColor" stroke="none"/></svg>{watch}</a>
+    <a href="#showcase" class="btn" id="explore">{t("观看演示","Watch demos")}</a>
+    <a href="#benchmark" class="bench-link">{t("评测成绩","Benchmarks")} <span aria-hidden="true">↓</span></a>
    </div>
   </div>
   <div class="cover-picker" aria-label={t("生成画面","Generated frames")} role="group">
@@ -138,8 +166,14 @@ const modes = [
 <section id="release" class="wrap chapter">
  <div class="eyebrow">05　 /　 {t("获取模型","Get the model")}</div>
  <h2>EverWorld-Omni-1.0</h2>
- <p class="lead">{t("50 步 Base 的推理代码与 33B 权重已经开放，装好 SDK 后一条命令即可生成带同步声音的完整片段。6 步 Turbo 与提示词模型 EverWorld-Omni-PE-1.0 仍在训练。","The 50-step Base is open: inference code and the 33B weights. Install the SDK and a single command generates a complete clip with synchronized sound. The 6-step Turbo and the EverWorld-Omni-PE-1.0 prompt model are still training.")}</p>
- <div class="actions"><a class="btn primary" href={repo}>GitHub · {t("代码与 SDK","Code and SDK")} ↗</a><a class="btn" href={weights}>Hugging Face · {t("模型权重","Model weights")} ↗</a><a class="btn" href="/media/omni-1/multiref.csv" download>{t("评测数据","Benchmark scores")} ↓</a></div>
+ <p class="lead">{t("50 步 Base 和 6 步 Turbo 的完整 33B 权重均已发布。下载对应版本的权重，即可使用 SDK 或已公开的 ComfyUI 工作流生成同步音视频。","The 50-step Base and 6-step Turbo are available as separate 33B checkpoints. Choose either one and generate video with synchronized sound using the SDK or the published ComfyUI workflows.")}</p>
+ <div class="actions">
+  <a class="btn primary" href={repo}>GitHub · {t("代码与 SDK","Code and SDK")} ↗</a>
+  <a class="btn" href={weights}>{t("Base 权重","Base weights")} ↗</a>
+  <a class="btn" href={weights+"-Turbo"}>{t("Turbo 权重","Turbo weights")} ↗</a>
+  <a class="btn" href={repo+"/blob/main/docs/COMFYUI.md"}>{t("ComfyUI 指南","ComfyUI guide")} ↗</a>
+  <a class="btn" href="/media/omni-1/multiref.csv" download>{t("评测数据","Benchmark scores")} ↓</a>
+ </div>
  <p class="note">{t("由 EverWorld 团队构建。","Built by the EverWorld team.")} <a href={home}>everworld.games</a>&nbsp;·&nbsp;<a href={home+"guide/"}>{t("技术指南","EverWorld guide")}</a></p>
 </section>
 </main>

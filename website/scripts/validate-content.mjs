@@ -275,6 +275,17 @@ if (!allowMissing) {
     (manifest.supportingAssets ?? []).forEach(verifyAsset);
   }
 }
+// The Omni launch film ships separately from the home-page concept film manifest.
+for (const name of [
+  "credits.txt",
+  ...["en", "zh"].flatMap(lang => [`omni.${lang}.mp4`, `poster.${lang}.jpg`, `omni.${lang}.vtt`]),
+]) {
+  const relative = `media/omni-film-v3/${name}`;
+  const file = path.join(root, "public", relative);
+  expectedFiles.add(relative);
+  if (!allowMissing)
+    need(fs.existsSync(file) && fs.statSync(file).size > 0, `Missing media ${relative}`);
+}
 function walk(folder) {
   return fs.existsSync(folder)
     ? fs

@@ -1,5 +1,124 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+
+const filmRoot="/media/omni-film-v3/";
+function filmRequests(context:BrowserContext){
+  const files=new Set<string>();
+  context.on("request",request=>{
+    const path=new URL(request.url()).pathname;
+    if(path.startsWith(filmRoot))files.add(path.slice(filmRoot.length));
+  });
+  return files;
+}
+
+async function expectFilmPlaying(page:Page,lang:string){
+  const video=page.locator("#film video");
+  await expect(video).toHaveAttribute("src",filmRoot+`omni.${lang}.mp4`);
+  await expect(video.locator("track")).toHaveAttribute("src",filmRoot+`omni.${lang}.vtt`);
+  // The film already contains the narration text. Don't overlay a second copy by default.
+  await expect(video.locator("track")).not.toHaveAttribute("default","");
+  await video.evaluate((v:HTMLVideoElement)=>{
+    if (v.textTracks[0].mode!=="disabled") throw Error("Unexpected duplicate captions");
+    v.textTracks[0].mode="showing";
+  });
+  await expect.poll(()=>video.evaluate((v:HTMLVideoElement)=>({
+    playing:!v.paused&&v.currentTime>0, sound:!v.muted, inline:v.playsInline, controls:v.controls,
+    seconds:Math.round(v.duration), language:v.textTracks[0]?.language, captions:v.textTracks[0]?.mode,
+    hasCues:(v.textTracks[0]?.cues?.length??0)>0
+  }))).toEqual({playing:true,sound:true,inline:true,controls:true,seconds:90,language:lang,captions:"showing",hasCues:true});
+}
+
+for(const lang of ["en","zh"]){
+  const other=lang==="en"?"zh":"en";
+  const path=`/${lang}/omni/`;
+  test(`${lang} launch film: cold hero, one-click play, Escape and gallery handoff`,async({page,context,isMobile})=>{
+    const files=filmRequests(context);
+    await page.goto(path+"?entry=hero");
+    const trigger=page.locator("#watch-film");
+    await expect(trigger).toBeInViewport({ratio:1});
+    await expect(trigger).toHaveAccessibleName(/90/);
+    if(isMobile){
+      const initial=page.viewportSize()!;
+      for(const [width,height] of [[320,568],[568,320]]){
+        await page.setViewportSize({width,height});
+        await expect(trigger).toBeInViewport({ratio:1});
+        await expect(page.locator("#explore")).toBeInViewport({ratio:1});
+      }
+      await page.setViewportSize(initial);
+    }
+    await page.locator("[data-cover=reef]").click();
+    await expect(page.locator("#explore")).toHaveAttribute("href","#reef");
+    expect([...files]).toEqual([]);
+    await trigger.click();
+    await expect(page).toHaveURL(/#film$/);
+    await expectFilmPlaying(page,lang);
+    expect([...files].sort()).toEqual([`omni.${lang}.mp4`,`omni.${lang}.vtt`,`poster.${lang}.jpg`]);
+    const video=await page.locator("#film video").elementHandle();
+    await page.keyboard.press("Escape");
+    await expect(page).toHaveURL(path+"?entry=hero");
+    await expect(trigger).toBeFocused();
+    expect(await video!.evaluate(v=>v instanceof HTMLVideoElement&&{
+      paused:v.paused,src:v.getAttribute("src"),empty:v.networkState===v.NETWORK_EMPTY,tracks:v.textTracks.length
+    })).toEqual({paused:true,src:null,empty:true,tracks:0});
+    await page.goForward();
+    await expect(page.locator(".film-play")).toBeFocused();
+    await expect(page.locator("#film video")).toHaveCount(0);
+    await page.goBack();
+    await page.locator("#explore").click();
+    await expect(page).toHaveURL(/#reef$/);
+    const panel=page.locator('[data-case="reef"]');
+    await panel.locator(".play").click();
+    await expect(panel.locator("video[src]")).toHaveCount(2);
+    await page.evaluate(()=>{location.hash="film"});
+    await expect(page.locator(".film-play")).toBeVisible();
+    await expect(page.locator("video[src]")).toHaveCount(0);
+    await page.locator(".film-play").press("Enter");
+    await expectFilmPlaying(page,lang);
+    await page.evaluate(()=>{location.hash="heron"});
+    await expect(page.locator("#film")).toBeHidden();
+    await expect(page.locator("video[src]")).toHaveCount(0);
+    await expect(page.locator(".case:visible")).toHaveAttribute("data-case","heron");
+  });
+
+  test(`${lang} #film waits on the localized poster, including after switching languages`,async({page,context})=>{
+    const files=filmRequests(context);
+    await page.goto(path+"#film");
+    const poster=page.locator(".film-play");
+    await expect(poster).toBeFocused();
+    await expect(page.locator("#film")).toBeInViewport({ratio:1});
+    await expect(poster).toHaveCSS("background-image",new RegExp(`poster\\.${lang}\\.jpg`));
+    await expect(page.locator(".film-notes")).toContainText("AI");
+    await expect(page.locator(".film-notes a[href$='credits.txt']")).toHaveAttribute("href",filmRoot+"credits.txt");
+    await expect(page.locator("#film video, #film track")).toHaveCount(0);
+    expect([...files]).toEqual([`poster.${lang}.jpg`]);
+    await poster.click();
+    await expectFilmPlaying(page,lang);
+    await page.locator(".film-notes a[lang]").click();
+    await expect(page).toHaveURL(`/${other}/omni/#film`);
+    await expect(poster).toBeFocused();
+    await expect(page.locator("#film video")).toHaveCount(0);
+    expect([...files].filter(name=>name.includes(`.${other}.`))).toEqual([`poster.${other}.jpg`]);
+    await page.locator(".film-close").click();
+    await expect(page).toHaveURL(`/${other}/omni/`);
+    await expect(page.locator("#watch-film")).toBeFocused();
+  });
+}
+
+test.describe("Omni film without JavaScript",()=>{
+  test.use({javaScriptEnabled:false});
+  test("the hero and shared poster expose native media links without preloading",async({page,context})=>{
+    const files=filmRequests(context);
+    await page.goto("/en/omni/");
+    expect([...files]).toEqual([]);
+    await page.locator("#watch-film").click();
+    await expect(page.locator(".film-play")).toBeVisible();
+    await expect(page.locator(".film-play")).toHaveAttribute("href",filmRoot+"omni.en.mp4");
+    await page.locator(".film-notes a[lang]").click();
+    await expect(page.locator(".film-play")).toBeInViewport();
+    await expect(page.locator(".film-play")).toHaveAttribute("href",filmRoot+"omni.zh.mp4");
+    expect([...files].sort()).toEqual(["poster.en.jpg","poster.zh.jpg"]);
+  });
+});
 
 test.describe("Native MP4 fallback",()=>{
 test.use({serviceWorkers:"block"});
@@ -115,14 +234,17 @@ for (const lang of ["en","zh"]) {
     // The closing section hands readers the published code and weights, so both links must resolve.
     await expect(page.locator("#release a[href='https://github.com/everworld-games/EverWorld-Omni']")).toHaveCount(1);
     await expect(page.locator("#release a[href='https://huggingface.co/EverWorld/EverWorld-Omni-1.0']")).toHaveCount(1);
+    await expect(page.locator("#release a[href='https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo']")).toHaveCount(1);
+    await expect(page.locator("#release a[href='https://github.com/everworld-games/EverWorld-Omni/blob/main/docs/COMFYUI.md']")).toHaveCount(1);
+    await expect(page.locator("#release")).not.toContainText(/仍在训练|still training/);
     await expect(page.locator("#release a[href$='multiref.csv']")).toHaveCount(1);
     await page.locator('[data-cover="reef"]').click();
     await page.locator("#explore").click();
     await expect(page).toHaveURL(/#reef$/);
     const current=page.locator(".case:visible");
     await current.locator("[data-reference]").first().click();
-    await expect(page.locator("dialog")).toBeVisible();
-    await page.locator("dialog button").click();
+    await expect(page.locator("#ref-view")).toBeVisible();
+    await page.locator("#ref-view button").click();
     for(const id of ["reef","velvet","laces"]){
       await page.locator('[data-scene="'+id+'"]').click();
       await expect(current).toHaveAttribute("data-case",id);
