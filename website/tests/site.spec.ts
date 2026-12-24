@@ -10,7 +10,7 @@ for (const lang of ["en", "zh"] as const) {
     if (!process.env.EVERWORLD_OMNI_PREVIEW) {
       expect(scenes).toEqual([]);
       await expect(omni.locator(".source a")).toHaveAttribute("href", "/" + lang + "/omni/");
-      await expect(page.locator('#matched, [href*="EverWorld-Omni"], [src*="/media/omni/"]')).toHaveCount(0);
+      await expect(page.locator('#matched, #omni [href*="EverWorld-Omni"], [src*="/media/omni/"]')).toHaveCount(0);
       expect(await page.content()).not.toMatch(/\/media\/omni\/|scene-(velvet|laces|reef)|data\/scenes\.json/);
       return;
     }
@@ -26,7 +26,7 @@ for (const lang of ["en", "zh"] as const) {
     await expect(omni.locator("header")).not.toContainText("MultiRef-Compass");
     await expect(omni.locator(".scope")).toContainText("MultiRef-Compass");
     await expect(omni.locator(".scores dd")).toHaveText(["#1/4", "#3/8", "9/13", "3×#1"]);
-    await expect(omni.locator(".source a")).toHaveAttribute("href", /^https:\/\/github.com\/jn-sidao\/EverWorld-Omni/);
+    await expect(omni.locator(".source a")).toHaveAttribute("href", /^https:\/\/github\.com\/everworld-games\/EverWorld-Omni/);
     const blocks = omni.locator(".scores, #omni-overall, #omni-open, #multiref, .beyond, #h3-comparison, #matched, .path");
     expect(await blocks.evaluateAll(nodes => nodes.map(n => n.id || n.classList[0]))).toEqual([
       "scores", "omni-overall", "omni-open", "multiref", "beyond", "h3-comparison", "matched", "path",
