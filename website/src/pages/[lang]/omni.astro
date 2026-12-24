@@ -19,6 +19,7 @@ const canonical = url(home+"omni/");
 const filmRoot = "/media/omni-film-v3/";
 const film = filmRoot + "omni." + lang;
 const filmPoster = filmRoot + "poster." + lang + ".jpg";
+const filmMirror = `${weights}/resolve/main/assets/film-v3/omni.${lang}.mp4`;
 const watch = t("播放发布片 · 90 秒","Watch film · 90s");
 const category = t("All-in-One 多模态视频生成基础模型","All-in-One Multimodal Video Foundation Model");
 const description = t("EverWorld Omni 1.0 是 EverWorld 首个基于开源 MiniMax-H3 的 All-in-One 多模态视频生成基础模型。33B 生成主干完整支持文本、首帧、首尾帧与多模态参考输入，原生生成同步音视频。","EverWorld Omni 1.0 is EverWorld’s first all-in-one multimodal video foundation model built on open-weight MiniMax-H3. Its 33B backbone generates synchronized video and audio from text, keyframes or multimodal references.");
@@ -106,8 +107,12 @@ const modes = [
  <p class="error" role="alert" hidden>{t("发布片加载失败。","Could not load the film.")} <a href={film+".mp4"}>{t("打开 MP4","Open MP4")}</a></p>
  <div class="film-notes note">
   <p>{t("含 AI 生成音视频与合成旁白","AI-generated media and synthetic narration")}</p>
-  <a href={filmRoot+"credits.txt"}>{t("制作与授权","Credits & licensing")}</a>
-  <a href={t("/en/omni/#film","/zh/omni/#film")} lang={t("en","zh-CN")}>{t("English version","中文版")}</a>
+  <a data-film-mirror href={filmMirror} target="_blank" rel="noopener noreferrer"
+     title={t("播放慢？在 Hugging Face 打开同一部发布片","Slow playback? Watch the same film on Hugging Face")}>{t("HF 备用播放","HF mirror")}</a>
+  <a href={repo+"/blob/main/docs/COMFYUI.md"} target="_blank" rel="noopener noreferrer"
+     aria-label={t("ComfyUI 上手指南","ComfyUI quickstart")}>ComfyUI</a>
+  <a href={filmRoot+"credits.txt"}>{t("署名与许可","Credits")}</a>
+  <a href={t("/en/omni/#film","/zh/omni/#film")} lang={t("en","zh-CN")}>{t("English","中文版")}</a>
  </div>
 </section>
 <section class="hero" aria-labelledby="model-title">

@@ -155,13 +155,16 @@ main>#film:not(:target){display:none}
 .film-play{position:relative;inset:auto;background-position:center;background-size:cover}
 main>#film:target .film-play,.film-dialog[open] .film-play{background-image:var(--film-poster)}
 #film :is(video,a):focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
-.film-notes{padding-top:8px;flex-wrap:wrap}
+.film-notes{padding-top:8px;flex-wrap:wrap;column-gap:clamp(8px,2vw,18px)}
 .film-notes p{margin-right:auto}
 .film-notes a{display:inline-flex;align-items:center;min-height:44px}
 .film-notes a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:640px),(max-height:510px){
  .film-notes p{flex-basis:100%}
  .film-heading{min-height:46px}
+}
+@media(max-width:360px){
+ .film-notes{font-size:13px}
 }
 
 .plot .head,.plot li,.sortbox,.expand>summary{display:flex;align-items:center;justify-content:space-between;gap:14px}

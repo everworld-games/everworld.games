@@ -69,6 +69,13 @@ function launchFilm(suspendDemos:()=>void, resumeDemos:()=>void){
   };
   poster.onclick=e=>{e.preventDefault();play()};
   one(film,".film-close").onclick=e=>{e.preventDefault();dismiss()};
+  // A second origin is opt-in. Stop the first transfer and keep the time for native MP4 players.
+  const mirror=one<HTMLAnchorElement>(film,"[data-film-mirror]");
+  mirror.onclick=()=>{
+    const seconds=Math.floor(film.querySelector("video")?.currentTime??0);
+    mirror.hash=seconds>0&&seconds<90?`t=${seconds}`:"";
+    release();
+  };
   // Stop immediately, even if loading the other language page takes a while.
   one(film,".film-notes a[lang]").onclick=release;
   dialog.oncancel=e=>{e.preventDefault();dismiss()};

@@ -102,6 +102,30 @@ for(const lang of ["en","zh"]){
     await expect(page).toHaveURL(`/${other}/omni/`);
     await expect(page.locator("#watch-film")).toBeFocused();
   });
+
+  test(`${lang} mirror and guide are opt-in; switching releases the original stream`,async({page,context})=>{
+    const downloads:string[]=[];
+    context.on("request",r=>{
+      if(r.url().includes("huggingface.co/")&&r.url().includes("/film-v3/"))downloads.push(r.url());
+    });
+    await page.goto(path+"#film");
+    const mirror=page.locator("[data-film-mirror]");
+    const url=`https://huggingface.co/EverWorld/EverWorld-Omni-1.0/resolve/main/assets/film-v3/omni.${lang}.mp4`;
+    await expect(mirror).toHaveAttribute("href",url);
+    await expect(mirror).toBeInViewport({ratio:1});
+    await expect(page.locator(".film-notes a[href$='COMFYUI.md']")).toHaveAttribute("href",
+      "https://github.com/everworld-games/EverWorld-Omni/blob/main/docs/COMFYUI.md");
+    await page.locator(".film-play").click();
+    await expectFilmPlaying(page,lang);
+    await page.locator("#film video").evaluate((v:HTMLVideoElement)=>{v.pause();v.currentTime=23.5});
+    // Exercise the handoff without opening an external site in CI.
+    await mirror.evaluate(a=>a.addEventListener("click",e=>e.preventDefault(),{once:true}));
+    await mirror.click();
+    await expect(mirror).toHaveAttribute("href",url+"#t=23");
+    await expect(page.locator("#film video")).toHaveCount(0);
+    await expect(page.locator(".film-play")).toBeVisible();
+    expect(downloads).toEqual([]);
+  });
 }
 
 test.describe("Omni film without JavaScript",()=>{
