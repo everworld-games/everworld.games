@@ -3,6 +3,7 @@ import "@fontsource-variable/inter/index.css";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import omniStyle from "../../styles/omni.css?inline";
+import OmniCompose from "../../components/OmniCompose.astro";
 import OmniLab from "../../components/OmniLab.astro";
 import OmniTurbo from "../../components/OmniTurbo.astro";
 import { speedup } from "../../data/omniTurbo";
@@ -23,22 +24,23 @@ const film = filmRoot + "omni." + lang;
 const filmPoster = filmRoot + "poster." + lang + ".jpg";
 const filmMirror = `${weights}/resolve/main/assets/film-v3/omni.${lang}.mp4`;
 const watch = t("播放发布片 · 90 秒","Watch film · 90s");
-const category = t("All-in-One 多模态视频生成基础模型","All-in-One Multimodal Video Foundation Model");
-const description = t("EverWorld Omni 1.0 是 EverWorld 首个基于开源 MiniMax-H3 的 All-in-One 多模态视频生成基础模型。单一 33B 主干统一支持文本、首帧、首尾帧、多模态参考及零样本 Composed2VA（首尾帧 + 参考自由组合，含首帧 + 纯音频音色参考），原生生成同步音视频。","EverWorld Omni 1.0 is EverWorld’s first all-in-one multimodal video foundation model built on open-weight MiniMax-H3. Its unified 33B backbone generates synchronized video and audio from text, keyframes, multimodal references, or zero-shot Composed2VA combining keyframes and references in one request.");
+const portrait = "/media/omni-compose2va/portraits.webp";
+const coverIds = ["compose2va", ...sceneIds];
+const category = t("Compose2VA · 关键帧与多模态参考","Compose2VA · Keyframes + references");
+const description = t("EverWorld Omni 1.0 的 Compose2VA 支持把首帧或首尾帧与图片、视频、音频参考一起输入。一个 33B 模型同步生成画面和声音。","With Compose2VA, EverWorld Omni 1.0 combines keyframes and image, video or audio references in one 33B model to generate video and stereo sound together.");
 const nav = [["model",t("模型架构","Architecture")],["benchmark",t("评测","Benchmarks")],["showcase",t("作品展示","Showcase")],["roadmap",t("技术路线","Roadmap")],["release",t("获取模型","Get the model")]];
-const thumbs = sceneIds.map((id:string) =>
-  "data:image/webp;base64," + readFileSync(join(sourceDir, id + "-tiny.webp")).toString("base64")
-);
+const thumbs = coverIds.map(id => id === "compose2va" ? portrait :
+  "data:image/webp;base64," + readFileSync(join(sourceDir, id + "-tiny.webp")).toString("base64"));
 const cjk = zh ? "/media/omni-1/han.woff2" :
   "data:font/woff2;base64," + readFileSync(join(sourceDir, "labels.woff2")).toString("base64");
-const titles = [t("丝绒戏服","Velvet on stage"),t("海底快门","Underwater shutter"),t("排练室系鞋带","Lacing up for rehearsal")];
-const alt = [t("红幕前，戴黑色丝绒帽的小猫转向镜头","A kitten in a velvet hat turns to face the audience."),t("海底，一只戴着护耳帽的小动物举起相机","A small photographer in a fur hat raises a camera underwater."),t("舞者在排练室试穿蓝色运动鞋","A dancer tries on blue sneakers in a rehearsal studio.")];
+const titles = [t("两张人像","Two portraits"),t("丝绒戏服","Velvet on stage"),t("海底快门","Underwater shutter"),t("排练室系鞋带","Lacing up for rehearsal")];
+const alt = [t("两张照片里的人一起对着镜头微笑","The two people from separate portraits smile at the camera."),t("红幕前，戴黑色丝绒帽的小猫转向镜头","A kitten in a velvet hat turns to face the audience."),t("海底，一只戴着护耳帽的小动物举起相机","A small photographer in a fur hat raises a camera underwater."),t("舞者在排练室试穿蓝色运动鞋","A dancer tries on blue sneakers in a rehearsal studio.")];
 const modes = [
+  ["Compose2VA",t("关键帧 + 参考","Frames + refs")],
   ["T2VA",t("文本","Text")],
   ["I2VA",t("首帧","First frame")],
   ["FL2VA",t("首尾帧","First + last frames")],
-  ["Ref2VA",t("多模态参考","Multimodal references")],
-  ["Composed2VA",t("首尾帧 + 参考（含纯音频）","Keyframes + references")]
+  ["Ref2VA",t("多模态参考","Multimodal references")]
 ];
 ---
 <!doctype html>
@@ -51,7 +53,7 @@ const modes = [
 {["en","zh-CN","x-default"].map(l=><link rel="alternate" hreflang={l} href={url(l==="x-default"?"/omni/":"/"+l.slice(0,2)+"/omni/")}/>)}
 <meta property="og:type" content="website"/><meta property="og:title" content={"EverWorld Omni 1.0 — "+category}/>
 <meta property="og:url" content={canonical}/><meta property="og:description" content={description}/>
-<meta property="og:image" content={url("/media/omni-1/velvet-cover.webp")}/><meta property="og:image:alt" content={alt[0]}/>
+<meta property="og:image" content={url(filmPoster)}/><meta property="og:image:alt" content={t("Omni 1.0 发布片","Omni 1.0 launch film")}/>
 <meta name="twitter:card" content="summary_large_image"/>
 <style is:inline set:html={`@font-face {
   font-family:"Omni Han Fallback";
@@ -59,7 +61,7 @@ const modes = [
   font-display:swap;
   unicode-range:U+3000-9FFF,U+FF00-FFEF;
  }`} />
-<script define:vars={{ showcaseIds, filmPoster }}>
+<script define:vars={{ showcaseIds, filmPoster, portrait }}>
   // Let the parser start just the first hero, or give a shared comparison priority.
   function preloadImage(url) {
     const preload = document.createElement("link");
@@ -71,7 +73,7 @@ const modes = [
   }
   const scene = location.hash.slice(1);
   if (!scene || scene === "top") {
-    preloadImage("/media/omni-1/velvet-" + (matchMedia("(max-width: 760px)").matches ? "mobile" : "wide") + ".webp");
+    preloadImage(portrait);
   } else if (scene === "film") {
     preloadImage(filmPoster);
   } else if (showcaseIds.includes(scene)) {
@@ -120,13 +122,13 @@ const modes = [
 </section>
 <section class="hero" aria-labelledby="model-title">
  <div class="art">
-  {sceneIds.map((id:string,i:number)=><img data-art={id} width="1344" height="768" alt={alt[i]} decoding="async" class:list={[{chosen:i===0}]} aria-hidden={i!==0}/>)}
+  {coverIds.map((id,i)=><img data-art={id} data-src={i===0?portrait:undefined} width="1344" height="768" alt={alt[i]} decoding="async" class:list={[{chosen:i===0}]} aria-hidden={i!==0}/>)}
   <script is:inline>
     const heroImages = document.querySelectorAll("[data-art]");
     if (!location.hash || location.hash === "#top") {
       const poster = heroImages[0];
       poster.fetchPriority = "high";
-      poster.src = "/media/omni-1/velvet-" + (matchMedia("(max-width: 760px)").matches ? "mobile" : "wide") + ".webp";
+      poster.src = poster.dataset.src;
     }
   </script>
  </div>
@@ -134,39 +136,40 @@ const modes = [
   <div class="intro">
    <h1 id="model-title"><span>EverWorld</span> Omni <em>1.0</em></h1>
    <h2>{category}</h2>
-   <p><a class="turbo-intro" href="#turbo">{t("Turbo 6 步接近 Base 50 步的生成质量。","6-step Turbo comes close to 50-step Base quality.")} <strong>{t("Ref2VA 实测速度为 Base 的 ","Ref2VA runs ")}{speedup}{t(" 倍","× faster")} ↓</strong></a></p>
+   <p>{t("用首帧或首尾帧安排镜头，再用图片、视频或音频指定角色、动作和声音。","Set the first frame or both ends of a shot. Add a character, motion or voice from another source.")}</p>
    <div class="actions">
     <a href="#film" class="btn primary" id="watch-film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7z" fill="currentColor" stroke="none"/></svg>{watch}</a>
-    <a href="#showcase" class="btn" id="explore">{t("观看演示","Watch demos")}</a>
-    <a href="#benchmark" class="bench-link">{t("评测成绩","Benchmarks")} <span aria-hidden="true">↓</span></a>
+    <a href="#showcase" class="btn" id="explore">{t("更多样片","More demos")}</a>
    </div>
   </div>
   <div class="cover-picker" aria-label={t("生成画面","Generated frames")} role="group">
-   <div class="cover-name"><span id="frame-count">01 / 03</span><span id="frame-title">{titles[0]}</span></div>
-   {sceneIds.map((id:string,i:number)=><button data-cover={id} aria-label={titles[i]} aria-pressed={i===0}><img alt="" width="80" height="46" src={thumbs[i]}/></button>)}
+   <div class="cover-name"><span id="frame-count">01 / 04</span><span id="frame-title">{titles[0]}</span></div>
+   {coverIds.map((id,i)=><button data-cover={id} data-demo={i===0?sceneIds[0]:id} aria-label={titles[i]} aria-pressed={i===0}><img alt="" loading="lazy" width="80" height="46" src={thumbs[i]}/></button>)}
   </div>
  </div>
 </section>
+<OmniCompose {lang} {weights}/>
 <div class="wrap numbers">
  <dl>{[["#1",t("开放模型","Open models")],["#3",t("开闭源综合","Overall")],["9/13",t("指标领先原版 H3","Metrics ahead of H3")],["33B",t("模型参数","Parameters")]].map(([v,k])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
- <a href="#benchmark">MultiRef-Compass · {t("50 步 Base · 开放榜 4 款，综合榜 8 款","50-step Base · 4 open models, 8 overall")} ↘</a>
+ <p><a class="turbo-intro" href="#turbo">{t("Turbo 6 步接近 Base 50 步的生成质量。","6-step Turbo comes close to 50-step Base quality.")} <strong>{t("Ref2VA 实测速度为 Base 的 ","Ref2VA runs ")}{speedup}{t(" 倍","× faster")} ↓</strong></a></p>
+ <a href="#benchmark">MultiRef-Compass · {t("50 步 Base · 开放榜 4 款，综合榜 8 款，不含 Compose2VA","50-step Base · 4 open models, 8 overall · Ref2VA only")} ↘</a>
 </div>
 <OmniTurbo lang={lang}/>
 <section id="model" class="wrap chapter">
  <div class="eyebrow">01　 /　 {t("模型架构","Architecture")}</div>
  <h2>{t("EverWorld 首个基于开源 H3 的","EverWorld’s first All-in-One")} <span>{t("All-in-One 多模态视频生成模型","video model built on H3")}</span></h2>
- <p class="lead">{t("Omni 将原版 MiniMax-H3 拆分的 FL2VA 与 Ref2VA 两套 33B 模型统一进单个 33B 主干与单流 3D RoPE 序列。除了分别支持文本、首帧、首尾帧与多模态参考，更直接零样本解锁 Composed2VA 开源亮点——在同一次请求中同时组合首尾帧与图像、视频或纯音频参考（如首帧定空场景 + 参考图引入新角色，或首帧人像 + 纯音频克隆音色），无需切换模型、无需重训、也无需额外 LoRA。","Omni unifies MiniMax-H3’s separate FL2VA and Ref2VA 33B checkpoints into one 33B backbone and one packed 3D RoPE sequence. Beyond covering text, keyframes and references individually, this unified space unlocks zero-shot Composed2VA out of the box — combining first/last keyframes with image, video or standalone voice audio references in a single request, with no model switching, retraining or extra LoRAs.")}</p>
+ <p class="lead">{t("原版 MiniMax-H3 分别用 FL2VA 和 Ref2VA 处理关键帧与参考。Omni 的一个 33B 主干支持四种基础模式，还能在同一次生成中使用关键帧和参考。SDK 中的组合模式名为 COMPOSED2VA，无需额外加载 LoRA。","MiniMax-H3 uses separate FL2VA and Ref2VA models for keyframes and references. One 33B Omni backbone supports the four original modes and can also use both inputs together. The SDK calls this combination COMPOSED2VA. It needs no extra LoRA.")}</p>
  <div class="flow">
-  <div class="inputs">{modes.map(([code,label])=><span class:list={[{composed:code==="Composed2VA"}]}><small>{code}</small>{label}</span>)}</div>
-  <svg viewBox="0 0 160 250" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25C85 25 80 125 160 125 M0 75C85 75 80 125 160 125 M0 125L160 125 M0 175C85 175 80 125 160 125 M0 225C85 225 80 125 160 125"/></svg>
+  <div class="inputs">{modes.map(([code,label])=><span><small>{code}</small>{label}</span>)}</div>
+  <svg viewBox="0 0 160 250" preserveAspectRatio="none" aria-hidden="true">{modes.map((_,i)=><path d={`M0 ${25+50*i} C85 ${25+50*i} 80 125 160 125`}/>)}</svg>
   <div class="core"><img src="/favicon.svg" alt="" width="54" height="54"/> Omni 1.0 <small>33B</small></div>
   <svg viewBox="0 0 160 250" preserveAspectRatio="none" aria-hidden="true"><path d="M0 125C85 125 80 62.5 160 62.5 M0 125C85 125 80 187.5 160 187.5"/></svg>
   <div class="outputs"><span>24 fps · {t("视频","Video")}</span><span>32 kHz · {t("双声道","Stereo")}</span></div>
  </div>
  <details class="expand" open><summary>{t("与 H3、Pika、HyperFlow 的架构对照","Compare with H3, Pika and HyperFlow")}</summary>
-  <div class="tablebox" tabindex="0"><table><thead><tr>{[t("模型","Model"),t("生成主干","Generators"),t("文本及关键帧","Text + frames"),t("多模态参考","References"),t("首尾帧 + 参考","Composed2VA"),t("额外 LoRA","Extra LoRA")].map(q=><th>{q}</th>)}</tr></thead>
+  <div class="tablebox" tabindex="0"><table><thead><tr>{[t("模型","Model"),t("生成主干","Generators"),t("文本及关键帧","Text + frames"),t("多模态参考","References"),t("首尾帧 + 参考","Compose2VA"),t("额外 LoRA","Extra LoRA")].map(q=><th>{q}</th>)}</tr></thead>
   <tbody>{generators.map(g=><tr class:list={[{ours:g.count===1}]}><th>{g.source?<a href={g.source}>{g.name} ↗</a>:"EverWorld Omni 1.0"}</th><td>{g.count}</td><td>{g.frames}</td><td>{g.references}</td><td>{g.composed[lang]}</td><td>{g.adapters[lang]}</td></tr>)}</tbody></table></div>
-  <p class="note">{t("原版 H3 及衍生方案需维护两套独立 33B 权重，无法在同一推理主干中混输首尾帧与参考；Omni 单一 33B 权重原生支持 Composed2VA（高密度多参考 + 首尾帧组合建议优先选用 50 步 Base）。Pika 和 HyperFlow 仅参与架构对照。","Original H3 and its derivatives require two separate 33B checkpoints and cannot mix keyframes with references in one pass; Omni’s single 33B backbone supports Composed2VA zero-shot (50-step Base is recommended for dense multi-reference + keyframe combinations). Pika and HyperFlow appear in the architecture comparison only.")}</p>
+  <p class="note">{t("原版 H3 及衍生方案需维护两套独立 33B 权重，无法在同一推理主干中混输首尾帧与参考；Omni 单一 33B 权重原生支持 Compose2VA（SDK 模式名 COMPOSED2VA；高密度多参考 + 首尾帧组合建议优先选用 50 步 Base）。Pika 和 HyperFlow 仅参与架构对照。","Original H3 and its derivatives require two separate 33B checkpoints and cannot mix keyframes with references in one pass; Omni’s single 33B backbone supports Compose2VA zero-shot (COMPOSED2VA in the SDK; 50-step Base is recommended for dense multi-reference + keyframe combinations). Pika and HyperFlow appear in the architecture comparison only.")}</p>
  </details>
 </section>
 <OmniRanks lang={lang}/>
@@ -175,7 +178,7 @@ const modes = [
 <section id="release" class="wrap chapter">
  <div class="eyebrow">05　 /　 {t("获取模型","Get the model")}</div>
  <h2>EverWorld-Omni-1.0</h2>
- <p class="lead">{t("50 步 Base 与 6 步 Turbo（R5 step 60 EMA）各自用一个 33B 主干统一支持四种核心模式及零样本 Composed2VA（首尾帧 + 多模态参考共存，含首帧 + 纯音频音色克隆）。下载对应权重，即可通过开源 SDK 或 ComfyUI 工作流生成同步音视频。","50-step Base and 6-step Turbo (R5 step 60 EMA) each cover all four core modes plus zero-shot Composed2VA (keyframes + multimodal references together, including first-frame + standalone voice audio) in one 33B checkpoint. Download either weights package and run through the open SDK or ComfyUI workflows.")}</p>
+ <p class="lead">{t("6 步 Turbo 和 50 步 Base 都支持 Compose2VA。在 CLI 中一起传入 ","Both 6-step Turbo and 50-step Base support Compose2VA. In the CLI, combine ")}<code>--first-frame</code> {t("和","and")} <code>--ref</code>{t("。在 ComfyUI 里，给 Ref2VA 工作流加上 MiniMaxH3AddGuide 节点。",". In ComfyUI, add MiniMaxH3AddGuide to the Ref2VA workflow.")}</p>
  <div class="actions">
   <a class="btn primary" href={repo}>GitHub · {t("代码与 SDK","Code and SDK")} ↗</a>
   <a class="btn" href={weights}>{t("Base 权重","Base weights")} ↗</a>
