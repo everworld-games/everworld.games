@@ -301,7 +301,14 @@ for (const lang of ["en","zh"]) {
     await page.locator('[data-rank="1"]').click();
     await expect(page.locator(".plot:visible li")).toHaveCount(4);
     await expect(page.locator(".plot:visible li").first()).toContainText("1.43");
-    await page.locator("#benchmark summary").click();
+    const omniBench=page.locator("#benchmark #omnivbench");
+    await expect(omniBench.locator(".protocol")).toContainText("1344 × 768");
+    await expect(omniBench.locator(".total td")).toHaveText(["71.79","70.52","70.43"]);
+    await omniBench.locator("summary").click();
+    await expect(omniBench.locator("details tbody tr")).toHaveCount(7);
+    await expect(omniBench.locator("details tbody tr").last().locator(".winner")).toHaveText("72.16");
+    await omniBench.locator("summary").click();
+    await page.locator("#benchmark > details > summary").click();
     await page.locator("#sort").selectOption("BC");
     await expect(page.locator("#raw tbody tr").first()).toContainText("EverWorld Omni");
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

@@ -54,5 +54,5 @@ const highlights=[["BC",t("指定的角色是否做出了指定动作？","Does 
  <div class="leaders">{highlights.map(([key,q])=><article>
   <span>{metric(key)}</span><strong>{ours.scores[key]?.toFixed(4)}</strong><p>{q}</p>
  </article>)}</div>
+ <OmniVBench lang={lang}/>
 </section>
-<OmniVBench lang={lang}/>

@@ -17,9 +17,9 @@ const names = ["Base","Turbo","MiniMax-H3"];
 const best = (k: "scores" | "families", i: number) => Math.max(...models.map(m => m[k][i]));
 const output = (v: number) => v.toFixed(2);
 ---
-<section id="omnivbench" class="wrap chapter ov" aria-labelledby="ov-title">
+<section id="omnivbench" class="ov" aria-labelledby="ov-title">
   <div class="eyebrow">OmniVBench　 /　 768P · {t("三模型复测","Three-model comparison")}</div>
-  <h2 id="ov-title">{t("七类任务，Base 领先五类。","Base leads in five of seven task families.")}</h2>
+  <h3 id="ov-title">{t("七类任务，Base 领先五类。","Base leads in five of seven task families.")}</h3>
   <p class="lead">{t("Base 综合得分 71.79，较同条件复测的 MiniMax-H3 高 1.36 分。优势最明显的是运动与风格，分别领先 3.41 分和 2.95 分。6 步 Turbo 的视频质量得分为 44.52，在三款模型中最高。",
     "Base scored 71.79 overall, 1.36 points ahead of MiniMax-H3 under the same conditions. Its largest gains were in motion (+3.41) and style (+2.95). Six-step Turbo led on video quality with 44.52.")}</p>
   <p class="note protocol">{t("三款模型均以 1344 × 768（768P）生成。813 个用例、18 个子任务、7 个任务族和计分方法均与","All three models generated at 1344 × 768 (768P). The 813 cases, 18 tasks, seven families and scoring rules match the ")}<a href="https://wxliii.github.io/OmniVBench/benchmark.html">{t("OmniVBench 官网","official OmniVBench protocol")}</a>{t("完全对齐。以下数据由 EverWorld 独立复测。",". EverWorld ran this comparison independently.")}</p>
@@ -53,8 +53,8 @@ const output = (v: number) => v.toFixed(2);
   </nav>
 </section>
 <style>
-  .ov {scroll-margin-top:16px}
-  .ov h2 {text-wrap:balance;max-width:23ch} .ov .eyebrow {line-height:1.6;letter-spacing:.055em}
+  .ov {scroll-margin-top:16px;border-top:1px solid var(--line);margin-top:clamp(54px,6vw,100px);padding-top:clamp(54px,6vw,100px)}
+  .ov h3 {font-size:clamp(34px,3.8vw,72px);line-height:1.12;text-wrap:balance;max-width:23ch;margin:0} .ov .eyebrow {line-height:1.6;letter-spacing:.055em}
   .protocol,.method {margin-top:20px;max-width:84ch}
   .ov table {table-layout:fixed;white-space:normal;margin:0}
   .ov .scores {margin-top:36px}
