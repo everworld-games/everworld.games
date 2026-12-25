@@ -534,3 +534,37 @@ footer .wrap{height:112px}
 .buffering .buffer{display:block}
 @media(max-width:430px){.transport{gap:6px}.transport button{width:38px}.transport span{font-size:10px}}
 @media(max-width:350px){.transport span{display:none}}
+
+/* Ref2VA. Only the time bars use a scale. Judge means are printed in full. */
+.turbo-intro strong,.turbo-links a,.turbo-times b,.turbo td:first-of-type{color:var(--mint);font-weight:540}
+.turbo-intro strong{white-space:nowrap}
+.turbo{padding-top:clamp(54px,7vw,100px)}
+.turbo-pair{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.turbo h2{font-size:clamp(38px,4.2vw,73px);max-width:14em;text-wrap:balance}
+.turbo-links{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:24px;font-size:15px}
+.turbo-links a{padding-block:9px}
+.turbo a:hover,.turbo-intro:hover strong{text-decoration:underline;text-underline-offset:5px}
+.turbo-times{font-variant-numeric:tabular-nums}
+.turbo-times p{display:flex;align-items:baseline;gap:18px;color:var(--muted)}
+.turbo-times b{font-size:clamp(52px,5vw,80px);line-height:1.05;letter-spacing:-.065em}
+.turbo-labels,.turbo-run{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.turbo-labels{color:var(--muted);margin:30px 0 9px;font-size:14px}
+.turbo-run{padding-block:15px 10px;border-top:1px solid var(--line);font-size:15px}
+.turbo-run>div{flex:1}
+.turbo-run span{float:right}
+.turbo-run strong{min-width:30%;text-align:right;font-size:clamp(21px,2vw,32px);font-weight:480;letter-spacing:-.035em}
+.turbo-run small{color:var(--muted)}
+.turbo-bar{height:6px;background:#ffffff10;margin-top:12px}
+.turbo-bar i{display:block;height:100%;background:var(--mint)}
+.turbo-run:last-child i{background:#899994}
+.turbo>.note{margin:32px 0 20px}
+.turbo .tablebox th:first-child{white-space:nowrap}
+@media(max-width:900px){
+ .turbo-pair{grid-template-columns:1fr;gap:32px}
+ .turbo h2{max-width:18em}
+ .turbo-times p{gap:12px;font-size:14px}
+ .turbo-run{font-size:14px}
+ .turbo-run small{font-size:11px}
+ .turbo .tablebox th:first-child{white-space:normal;min-width:102px;width:105px}
+ .turbo .tablebox small{display:block;color:var(--muted)}
+}

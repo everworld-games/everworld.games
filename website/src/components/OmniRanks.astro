@@ -20,9 +20,9 @@ if (ours!==overall[2]||open.length!==4||overall.length!==8||keys.length!==13||vs
 const highlights=[["BC",t("指定的角色是否做出了指定动作？","Does the intended character perform the action?")],["SC",t("声音是否来自正确的角色或物体？","Does each sound come from the right source?")],["SCA",t("说出的话是否与指定台词一致？","Do the spoken words match the script?")]];
 ---
 <section class="wrap chapter" id="benchmark">
- <div class="eyebrow">02　 /　 MultiRef-Compass</div>
+ <div class="eyebrow">02　 /　 MultiRef-Compass · Base</div>
  <h2>{t("开放模型第一，综合第三。","First among open models. Third overall.")}</h2>
- <p class="lead">{t("在本项目的多参考生成对照中，Omni 的综合平均名次为 3.69，排在 Seedance 2.0 和 Gemini-Omni 之后。","In our multi-reference comparison, Omni ranks behind Seedance 2.0 and Gemini-Omni, with a mean rank of 3.69.")}</p>
+ <p class="lead">{t("在本项目的多参考生成对照中，50 步 Base 的综合平均名次为 3.69，排在 Seedance 2.0 和 Gemini-Omni 之后。","In our multi-reference comparison, 50-step Base ranks behind Seedance 2.0 and Gemini-Omni, with a mean rank of 3.69.")}</p>
  <div class="tabs" role="group" aria-label={t("榜单","Leaderboard")}>
   <button data-rank="0" aria-pressed="true">{t("开闭源综合","All models")} <span>08</span></button>
   <button data-rank="1" aria-pressed="false">{t("开放模型","Open models")} <span>04</span></button>
@@ -38,7 +38,7 @@ const highlights=[["BC",t("指定的角色是否做出了指定动作？","Does 
     </li>
   })}</ol>
  </div>)}
- <p class="note methodology">{t("B1–B3 多参考生成。采用","B1–B3 multi-reference generation. We combined ")}<a href={data.paper}>{t("论文表 2、表 3","Tables 2 and 3 of the paper")}</a>{t("的公开结果与本地复测的 Omni 和 H3 成绩，分别在每个榜单内部重算各指标名次后等权平均。开放榜包含拟开放的 Omni 预览版。样本数与评审流程存在差异，名次差距不代表统计显著性。"," with local evaluations of Omni and H3. We ranked each metric within its comparison group, then averaged those ranks equally. The open group includes this pre-release Omni model. Sample counts and judging protocols vary. Rank differences do not establish statistical significance.")}</p>
+ <p class="note methodology">{t("B1–B3 多参考生成。采用","B1–B3 multi-reference generation. We combined ")}<a href={data.paper}>{t("论文表 2、表 3","Tables 2 and 3 of the paper")}</a>{t("的公开结果与本地复测的 Omni 和 H3 成绩，分别在每个榜单内部重算各指标名次后等权平均。开放榜包含 50 步 Base。样本数与评审流程存在差异，名次差距不代表统计显著性。"," with local evaluations of Omni and H3. We ranked each metric within its comparison group, then averaged those ranks equally. The open group includes this pre-release Omni model. Sample counts and judging protocols vary. Rank differences do not establish statistical significance.")}</p>
  <details class="expand"><summary>{t("查看并排序全部 13 项指标","Explore all 13 metrics")}</summary>
   <div class="sortbox"><label>{t("按指标排序","Sort by score")} <select id="sort">{keys.map(k=><option value={k}>{k} · {metric(k)}</option>)}</select></label><a href="/media/omni-1/multiref.csv" download>CSV ↓</a></div>
   <div class="tablebox" tabindex="0"><table id="raw"><thead><tr><th>{t("模型","Model")}</th><th>{t("完成数","Cases")}</th>{keys.map(k=><th data-key={k} title={metric(k)}>{k}</th>)}</tr></thead>

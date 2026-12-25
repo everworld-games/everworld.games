@@ -232,6 +232,15 @@ for (const lang of ["en","zh"]) {
     await expect(page.locator(".intro h2")).toContainText("All-in-One");
     await expect(page.locator("#model h2")).toContainText(lang==="zh"?"EverWorld 首个基于开源 H3":"EverWorld’s first All-in-One");
     await expect(page.locator("#model .inputs small")).toHaveText(["T2VA","I2VA","FL2VA","Ref2VA"]);
+    const turbo=page.locator("#turbo");
+    await expect(page.locator(".turbo-intro")).toContainText("7.24");
+    await expect(turbo.locator(".turbo-run strong")).toHaveText(["4.5406 / 5","4.5414 / 5"]);
+    await expect(turbo.locator(".turbo-run span").first()).toContainText("112.1");
+    await expect(turbo.locator(".turbo-run span").last()).toContainText("811.0");
+    await turbo.locator("summary").click();
+    await expect(turbo.locator("tbody tr")).toHaveCount(13);
+    await expect(turbo.locator("tbody tr").filter({has:page.getByText("SC",{exact:true})})).toContainText("4.9397");
+    await turbo.locator("summary").click();
     const comparison=page.locator("#model details");
     await expect(comparison.locator("table")).toBeVisible();
     await comparison.locator("summary").click();

@@ -10,16 +10,18 @@
 
 - [Omni Base](https://huggingface.co/EverWorld/EverWorld-Omni-1.0) 与 [Omni Turbo](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo) 都是完整的生成模型权重。两版各自覆盖文字、首帧、首尾帧和多模态参考，原生生成画面和立体声。两版文件不同，不能只把 Base 的步数改成 6 当作 Turbo。原版 H3 用 FL2VA 处理前三种、Ref2VA 处理多参考。数量只计生成主干，不包括编码器和音视频 VAE。「首款」仅指 EverWorld 的产品系列。
 - 片中为 ComfyUI 操作示意，非软件录屏或量化模型实跑。保留 H3 文本编码器、视频 VAE 和音频 VAE。将片中的 `everworld_omni_1.0_turbo_int8_convrot.safetensors` 放到 `ComfyUI/models/diffusion_models/`，刷新并导入新版工作流。确认加载器选中 Turbo，关闭 `Use Base schedule`，即为原生 6 步，无需外接 LoRA。使用 Base 则要更换文件并打开该开关。首尾帧模式请分别选取两张输入图。
-- 50 与 6 是去噪步数，不是实际耗时倍数。在项目组的 [MultiRef-Compass B1–B3 复测](https://github.com/everworld-games/EverWorld-Omni/blob/main/docs/MULTIREF_TURBO.md)中，300 组同题的九项评审均分（满分 5）：Turbo 4.5272、Base 4.5414、MiniMax-H3 Ref 4.4941。片中保留两位小数。不是官方排名，也不表示总体等效。Base 在实体保真、绑定和细节保持上更强。
+- 影片中的 6 步模型为 R5 step 60 EMA。该版本 在 [MultiRef-Compass 300 组评测](https://github.com/everworld-games/EverWorld-Omni/blob/9ccc1a556c8ecad0ddc52c88af8cc6392acd23dd/docs/MULTIREF_TURBO.md)中的九项均分为 **4.5406/5**，50 步 Base 为 **4.5414/5**，MiniMax-H3 Ref 为 **4.4941/5**。R5 在画面技术质量、音频技术质量和口型同步上领先 Base，Base 在实体保真和角色绑定上领先。
+- The film uses Turbo R5 step 60 EMA. In the [current 300-case evaluation](https://github.com/everworld-games/EverWorld-Omni/blob/9ccc1a556c8ecad0ddc52c88af8cc6392acd23dd/docs/MULTIREF_TURBO.md), R5 step 60 EMA scores **4.5406/5** across nine judge metrics, compared with **4.5414/5** for Base and **4.4941/5** for MiniMax-H3 Ref.
+- 同一批 300 组 Ref2VA 案例，双卡并行、复用预计算输入，平均单条生成耗时从 811.0 秒降到 112.1 秒，实测速度比为 7.24×。计时覆盖去噪和解码，不含加载、输入编码与写盘。[实测明细](https://github.com/everworld-games/EverWorld-Omni/blob/9ccc1a556c8ecad0ddc52c88af8cc6392acd23dd/docs/VRAM_BENCHMARK.md)
 - 片中 4–15 秒为产品示意。当前公开 SDK 接受 5–15 秒的目标时长，并按模型帧数规则对齐；首次试用建议 5 秒。海湾与门为本片原创图形动画，不是模型实拍或生成实测。1.5 探索约 45 秒，2.0 研究控制与世界记忆，3.0 研究流式实时响应；均为研究方向，不承诺上线日期。
 
 Base and Turbo are separate full checkpoints, each covering all four modes with one 33B generator. Encoders and VAEs are separate. “First” refers to EverWorld's own product line. The ComfyUI scenes are illustrations, not an end-to-end compatibility test. In the latest graphs, select a Turbo file and turn **Use Base schedule** off for six steps, or select a Base file and turn it on for 50 steps. No external acceleration LoRA is required. For the current SDK, request 5–15 seconds, not the illustrative 4-second minimum in the film. Frame counts are aligned automatically.
 
-Step count is not wall-clock speed. The scores are nine-metric judge means from our 300-case comparison, not official rankings or a claim of statistical equivalence. The door is original concept art. Longer clips, persistent memory and real-time interaction are research goals.
+In the 300 matched Ref2VA cases, mean generation time fell from 811.0 s to 112.1 s per clip (7.24×). Both runs used two GPUs and cached conditioning. Timing includes denoising and decoding, excluding model loading, input encoding and file output. The scores are nine-metric judge means from our 300-case comparison, not official rankings or a claim of statistical equivalence. The door is original concept art. Longer clips, persistent memory and real-time interaction are research goals.
 
 ## 片源和声音 / Excerpts and sound
 
-- 55–63 秒，同一题 `MultiOmni-board1-078`：左 [Turbo 6 步](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo/blob/main/assets/velvet.mp4)，右 Base 50 步。对照原片 4.00–10.00 秒；两侧等量居中取景。观察换装后小猫的橘白花纹，不作总体优劣判断。
+- 55–63 秒，小猫换装（Turbo R5）：左 [Turbo 6 步](https://huggingface.co/EverWorld/EverWorld-Omni-1.0-Turbo/blob/daf518eae80cc29cc1b8a25ad3e9fab57914f62a/assets/velvet.mp4)，右 Base 50 步。对照原片 4.00–10.00 秒；两侧等量居中取景。观察换装后小猫的橘白花纹，不作总体优劣判断。
 - 63–70 秒，海底摄影师：左 Omni Base，右 H3 Ref2VA，同点 5.25–9.75 秒。帽子和围巾来自参考图，不是文字硬性要求。70–76 秒，全息界面：同样的模型顺序，同点 6.75–10.00 秒，观察举手时的屏幕。多参考对照展示包含提示词扩写的完整流程。
 - 76–86 秒，城市鲸鸣：先提示听点，然后 78–82 秒只放 MiniMax-H3 原声，82–86 秒只放 Omni Base 原声。双方均使用各自原片 4.50–8.50 秒，增益同为 −5.1 dB，仅在剪接边界短淡变。没有添加旁白、音乐、音效或单侧动态处理。末尾波形来自 Omni 片段及其自然余声，含原生配乐。
 

@@ -1,0 +1,60 @@
+---
+import { repo, weights } from "../data/omni";
+import { resultsRevision, speedup, turbo } from "../data/omniTurbo";
+
+interface Props { lang: "en" | "zh" }
+const t = (zh: string, en: string) => Astro.props.lang === "zh" ? zh : en;
+const docs = repo + "/blob/" + resultsRevision + "/docs/";
+const names = {
+  VTQ: t("画面技术质量", "Video technical quality"), ATQ: t("音频技术质量", "Audio technical quality"),
+  EF: t("实体保真", "Entity fidelity"), SLS: t("口型同步", "Lip sync"),
+  AQ: t("解剖与物理", "Anatomy and physics"), BC: t("角色绑定", "Binding correctness"),
+  DP: t("细节保留", "Detail preservation"), ESM: t("事件与声音匹配", "Event–sound match"),
+  SC: t("声源正确性", "Sound source correctness"), VT: t("画面指令遵循", "Visual instruction following"),
+  AT: t("音频指令遵循", "Audio instruction following"), SCA: t("语音内容准确性", "Speech content accuracy"),
+  TO: t("时序遵循", "Temporal ordering")
+};
+const signed = (x: number) => (x > 0 ? "+" : "") + x.toFixed(4);
+const runs = [
+  { name:"Turbo", steps:6, time:turbo.turboSeconds, score:turbo.turboMean },
+  { name:"Base", steps:50, time:turbo.baseSeconds, score:turbo.baseMean }
+];
+---
+<section class="wrap turbo" id="turbo" aria-labelledby="turbo-title">
+  <div class="eyebrow">Turbo　/　{turbo.checkpoint}</div>
+  <div class="turbo-pair">
+    <div>
+      <h2 id="turbo-title">{t("6 步，接近 50 步的效果。","Near 50-step quality in 6 steps.")}</h2>
+      <p class="lead">{t("在 MultiRef-Compass 的 300 组多参考生成对比中，Turbo 与 Base 的九项评审均分只差 0.0008 分。","Across 300 matched MultiRef-Compass cases, just 0.0008 points separate Turbo and Base on the nine-metric judge mean.")}</p>
+      <div class="turbo-links">
+        <a href={weights+"-Turbo"}>{t("下载 Turbo","Get Turbo")} ↗</a>
+        <a href={docs+"VRAM_BENCHMARK.md"}>{t("查看计时方法","How we timed it")} ↗</a>
+      </div>
+    </div>
+    <div class="turbo-times">
+      <p><b>{speedup}×</b> {t("Ref2VA 实测加速比","Ref2VA speedup")}</p>
+      <div class="turbo-labels"><span>{t("单条平均耗时 ↓","Mean time per clip ↓")}</span><span>{t("九项均分 ↑","Judge mean ↑")}</span></div>
+      {runs.map(run => <div class="turbo-run">
+        <div>{run.name} · {run.steps} {t("步","steps")}<span>{run.time.toFixed(1)} {t("秒","s")}</span>
+          <div class="turbo-bar" aria-hidden="true"><i style={{width:100 * run.time / turbo.baseSeconds + "%"}}></i></div>
+        </div>
+        <strong>{run.score.toFixed(4)}<small> / 5</small></strong>
+      </div>)}
+    </div>
+  </div>
+  <p class="note">{t("双卡张量并行，1344 × 768，243 帧，10.125 秒。两版复用相同的预计算输入。计时包含去噪和音视频解码，未计入模型加载、输入编码和文件写入。","Two GPUs per clip, 1344 × 768, 243 frames, 10.125 seconds. Both runs used the same cached inputs. Timing includes denoising and decoding, excluding model loading, input encoding and file output.")}</p>
+  <details class="expand">
+    <summary>{t("对比 Turbo、Base 和 H3 的 13 项指标","Compare Turbo, Base and H3 on all 13 metrics")}</summary>
+    <p class="note">{t("Turbo 在画面技术质量、音频技术质量和口型同步上领先 Base 与 H3。Base 在实体保真和角色绑定上领先 Turbo。","Turbo leads Base and H3 in video technical quality, audio technical quality and lip sync. Base leads Turbo in entity fidelity and binding correctness.")}</p>
+    <div class="tablebox" tabindex="0">
+      <table aria-label="MultiRef-Compass · Ref2VA">
+        <thead><tr><th>{t("指标","Metric")}</th><th>Turbo</th><th>Base</th><th>H3 Ref</th><th>{t("配对数","Pairs")}</th><th>Δ vs Base (95% CI)</th></tr></thead>
+        <tbody>{turbo.metrics.map(([id, score, base, h3, n, delta, lo, hi]) => <tr>
+          <th scope="row">{names[id]} <small>{id}</small></th><td>{score.toFixed(4)}</td><td>{base.toFixed(4)}</td>
+          <td>{h3.toFixed(4)}</td><td>{n}</td><td>{signed(delta)} [{signed(lo)}, {signed(hi)}]</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p class="note">{t("均分取各模型有效样本，差值只比较两版均有效的样本。","Means use all eligible cases per model. Deltas use cases eligible for both Turbo and Base.")} <a href={docs+"MULTIREF_TURBO.md"}>{t("完整报告","Full report")} ↗</a> · <a href={repo+"/blob/"+resultsRevision+"/pages/data/multiref_turbo.csv"}>Turbo CSV ↗</a></p>
+  </details>
+</section>

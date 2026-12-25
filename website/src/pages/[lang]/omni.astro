@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import omniStyle from "../../styles/omni.css?inline";
 import OmniLab from "../../components/OmniLab.astro";
+import OmniTurbo from "../../components/OmniTurbo.astro";
+import { speedup } from "../../data/omniTurbo";
 import OmniRanks from "../../components/OmniRanks.astro";
 import OmniRoadmap from "../../components/OmniRoadmap.astro";
 import generators from "../../data/omni-generators.json";
@@ -131,7 +133,7 @@ const modes = [
   <div class="intro">
    <h1 id="model-title"><span>EverWorld</span> Omni <em>1.0</em></h1>
    <h2>{category}</h2>
-   <p>{t("探索开源视频生成的能力上限，迈向实时交互世界。","Advancing open video generation. Building towards real-time interactive worlds.")}</p>
+   <p><a class="turbo-intro" href="#turbo">{t("Turbo 6 步接近 Base 50 步的生成质量。","6-step Turbo comes close to 50-step Base quality.")} <strong>{t("Ref2VA 实测速度为 Base 的 ","Ref2VA runs ")}{speedup}{t(" 倍","× faster")} ↓</strong></a></p>
    <div class="actions">
     <a href="#film" class="btn primary" id="watch-film"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7z" fill="currentColor" stroke="none"/></svg>{watch}</a>
     <a href="#showcase" class="btn" id="explore">{t("观看演示","Watch demos")}</a>
@@ -146,8 +148,9 @@ const modes = [
 </section>
 <div class="wrap numbers">
  <dl>{[["#1",t("开放模型","Open models")],["#3",t("开闭源综合","Overall")],["9/13",t("指标领先原版 H3","Metrics ahead of H3")],["33B",t("模型参数","Parameters")]].map(([v,k])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
- <a href="#benchmark">MultiRef-Compass · {t("项目重算，开放榜 4 款，综合榜 8 款，含 Omni 预览版","Our comparison of 4 open and 8 overall entries, including the Omni preview")} ↘</a>
+ <a href="#benchmark">MultiRef-Compass · {t("50 步 Base · 开放榜 4 款，综合榜 8 款","50-step Base · 4 open models, 8 overall")} ↘</a>
 </div>
+<OmniTurbo lang={lang}/>
 <section id="model" class="wrap chapter">
  <div class="eyebrow">01　 /　 {t("模型架构","Architecture")}</div>
  <h2>{t("EverWorld 首个基于开源 H3 的","EverWorld’s first All-in-One")} <span>{t("All-in-One 多模态视频生成模型","video model built on H3")}</span></h2>
@@ -171,13 +174,14 @@ const modes = [
 <section id="release" class="wrap chapter">
  <div class="eyebrow">05　 /　 {t("获取模型","Get the model")}</div>
  <h2>EverWorld-Omni-1.0</h2>
- <p class="lead">{t("50 步 Base 和 6 步 Turbo 的完整 33B 权重均已发布。下载对应版本的权重，即可使用 SDK 或已公开的 ComfyUI 工作流生成同步音视频。","The 50-step Base and 6-step Turbo are available as separate 33B checkpoints. Choose either one and generate video with synchronized sound using the SDK or the published ComfyUI workflows.")}</p>
+ <p class="lead">{t("50 步 Base 与 6 步 Turbo（R5 step 60 EMA）各自用一个 33B 主干支持四种模式。下载对应版本的权重，即可使用 SDK 或已公开的 ComfyUI 工作流生成同步音视频。","50-step Base and 6-step Turbo (R5 step 60 EMA) each support all four modes with one 33B checkpoint. Choose either one and generate video with synchronized sound using the SDK or the published ComfyUI workflows.")}</p>
  <div class="actions">
   <a class="btn primary" href={repo}>GitHub · {t("代码与 SDK","Code and SDK")} ↗</a>
   <a class="btn" href={weights}>{t("Base 权重","Base weights")} ↗</a>
   <a class="btn" href={weights+"-Turbo"}>{t("Turbo 权重","Turbo weights")} ↗</a>
+  <a class="btn" href={weights+"-ComfyUI"}>{t("ComfyUI 权重","ComfyUI weights")} ↗</a>
   <a class="btn" href={repo+"/blob/main/docs/COMFYUI.md"}>{t("ComfyUI 指南","ComfyUI guide")} ↗</a>
-  <a class="btn" href="/media/omni-1/multiref.csv" download>{t("评测数据","Benchmark scores")} ↓</a>
+  <a class="btn" href="/media/omni-1/multiref.csv" download>{t("Base 评测数据","Base scores")} ↓</a>
  </div>
  <p class="note">{t("由 EverWorld 团队构建。","Built by the EverWorld team.")} <a href={home}>everworld.games</a>&nbsp;·&nbsp;<a href={home+"guide/"}>{t("技术指南","EverWorld guide")}</a></p>
 </section>
