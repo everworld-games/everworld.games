@@ -37,6 +37,10 @@ for(const lang of ["en","zh"]){
     const trigger=page.locator("#watch-film");
     await expect(trigger).toBeInViewport({ratio:1});
     await expect(trigger).toHaveAccessibleName(/90/);
+    await expect(page.locator(".intro .primary")).toHaveAttribute("href","#film");
+    await expect(page.locator("#compose2va video")).toHaveCount(0);
+    await expect(page.locator("#compose2va figure img")).toHaveAttribute("src","/media/omni-compose2va/cover.jpg");
+    await expect(page.locator("#compose2va a[href$='-Turbo#try-compose2va']")).toHaveCount(1);
     if(isMobile){
       const initial=page.viewportSize()!;
       for(const [width,height] of [[320,568],[568,320]]){
@@ -57,7 +61,7 @@ for(const lang of ["en","zh"]){
     await page.keyboard.press("Escape");
     await expect(page).toHaveURL(path+"?entry=hero");
     await expect(trigger).toBeFocused();
-    expect(await video!.evaluate(v=>v instanceof HTMLVideoElement&&{
+    await expect.poll(()=>video!.evaluate(v=>v instanceof HTMLVideoElement&&{
       paused:v.paused,src:v.getAttribute("src"),empty:v.networkState===v.NETWORK_EMPTY,tracks:v.textTracks.length
     })).toEqual({paused:true,src:null,empty:true,tracks:0});
     await page.goForward();
@@ -229,9 +233,11 @@ for (const lang of ["en","zh"]) {
     await page.locator("#omni .source a").click();
     await expect(page).toHaveURL(new RegExp("/"+lang+"/omni/$"));
     await expect(page.locator("h1")).toContainText("Omni 1.0");
-    await expect(page.locator(".intro h2")).toContainText("All-in-One");
+    await expect(page.locator(".intro h2")).toContainText("Compose2VA");
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content",/Compose2VA/);
+    await expect(page.locator("#model h2")).toContainText("All-in-One");
     await expect(page.locator("#model h2")).toContainText(lang==="zh"?"EverWorld 首个基于开源 H3":"EverWorld’s first All-in-One");
-    await expect(page.locator("#model .inputs small")).toHaveText(["T2VA","I2VA","FL2VA","Ref2VA"]);
+    await expect(page.locator("#model .inputs small")).toHaveText(["Compose2VA","T2VA","I2VA","FL2VA","Ref2VA"]);
     const turbo=page.locator("#turbo");
     await expect(page.locator(".turbo-intro")).toContainText("7.24");
     await expect(turbo.locator(".turbo-run strong")).toHaveText(["4.5406 / 5","4.5414 / 5"]);

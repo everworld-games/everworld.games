@@ -286,6 +286,18 @@ for (const name of [
   if (!allowMissing)
     need(fs.existsSync(file) && fs.statSync(file).size > 0, `Missing media ${relative}`);
 }
+// Compose2VA stills and prompt; the 90-second release film stays unchanged.
+for (const [name, hash] of Object.entries({
+  "portraits.webp": "805b7d6d64650e87dc847f087946e5fae7e4e38bc7cd2e6faec2f4a1f8aa0d06",
+  "cover.jpg": "7cab60d2a5f3cd82a5af921cc173a04bc3abe4ff75018d6e25da4dab2fe36550",
+  "portraits.txt": "9b466cdb819463714ea8e0552434ee8bc4392d4411e6daf25cefd555e02f247a"
+})) {
+  const relative = `media/omni-compose2va/${name}`;
+  expectedFiles.add(relative);
+  const file = path.join(root, "public", relative);
+  if (!allowMissing)
+    need(fs.existsSync(file) && crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex") === hash, `Unexpected media ${relative}`);
+}
 function walk(folder) {
   return fs.existsSync(folder)
     ? fs

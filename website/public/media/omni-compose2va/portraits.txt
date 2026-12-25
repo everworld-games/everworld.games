@@ -1,0 +1,18 @@
+subject_definitions:
+<Picture 1> is the opening frame (0.00-second first frame) of the target video showing <Subject 1>.
+<Subject 2> is the man shown in <Picture 2>.
+
+summary:
+[reference generation] Starting from <Picture 1>, the camera pulls back to a medium two-shot in the sunlit courtyard as <Subject 2> steps in beside <Subject 1> and greets her warmly.
+
+retention_analysis:
+<Subject 1> fully_preserved from <Picture 1>. <Subject 2> fully_preserved — preserve the face, headwear, clothing, and accessories of the man from <Picture 2> without blending the two identities.
+
+detailed_description:
+Starting directly from the close-up of <Subject 1> in <Picture 1>, the camera smoothly pulls back to reveal the sunlit tiled courtyard and wooden door behind her. <Subject 2> walks in from the left side of the frame, stands beside <Subject 1>, nods respectfully, and both smile warmly toward the camera.
+
+overall_soundscape:
+Quiet sunlit courtyard ambience and light footsteps on terracotta tiles.
+
+non_diegetic_music:
+N/A

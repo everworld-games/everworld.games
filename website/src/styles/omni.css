@@ -18,6 +18,7 @@ a:hover,button:hover,summary:hover{color:var(--mint)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 img,video{display:block;max-width:100%;height:auto}
+html:lang(zh-CN) #film video::cue{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Omni Han Fallback","Noto Sans SC Variable",sans-serif}
 ::selection{background:var(--mint);color:var(--bg)}
 .wrap{width:min(100% - 2 * var(--side),1440px);margin:auto}
 .skip{position:fixed;top:-100px;z-index:40;background:var(--mint);color:#000;padding:15px}
@@ -36,6 +37,7 @@ nav a{padding:15px 0}
 .hero-inner{min-height:clamp(610px,46vw,840px);display:flex;align-items:center;position:relative;padding-block:54px 78px}
 .art{position:absolute;inset:0 0 0 auto;width:min(78%,1590px);z-index:-1;overflow:hidden}
 .art img{color:transparent;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 40%;opacity:0;transition:opacity .65s ease-out}
+.art [data-art="compose2va"]{object-position:32% 15%}
 .art .chosen{opacity:1}
 .art:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#090d0e 0%,#090d0ed6 17%,#090d0e33 49%,transparent 68%),linear-gradient(0deg,#090d0e,#090d0ec9 7%,transparent 32%),linear-gradient(180deg,#090d0e30,transparent 30%)}
 .intro{max-width:min(58%,750px)}
@@ -55,8 +57,7 @@ html:lang(zh-CN) .intro h2{font-size:clamp(23px,2.05vw,38px)}
 .btn.primary:hover{background:#ceffe8}
 .btn svg{width:17px;height:17px}
 .btn span{font-size:18px}
-.bench-link{font-size:15px;padding:14px 8px}
-@media(max-width:960px){.bench-link{display:none}}
+@media(max-width:960px){.intro .actions .btn{padding-inline:9px;font-size:13px;gap:6px}.intro .actions{gap:6px}}
 .cover-picker{position:absolute;bottom:5%;right:0;display:flex;gap:9px;align-items:center}
 .cover-name{display:grid;gap:5px;text-align:right;font-size:13px;margin-right:9px}
 .cover-name span:first-child,.eyebrow,.tabs button span,small,.plot li>span,.transport,.seek,.refs span,.numbers a{font-family:var(--mono);font-size:12px;letter-spacing:.045em}
@@ -209,10 +210,11 @@ select{border:1px solid var(--line);background:#161d1d;padding:10px 14px;max-wid
 .flow{display:grid;grid-template-columns:1.55fr .9fr 1.25fr .9fr 1.1fr;align-items:center;margin:64px 0;gap:12px}
 .inputs,.outputs{display:grid;font-size:clamp(14px,1.22vw,21px)}
 .inputs span,.outputs span{display:flex;align-items:center;gap:15px;height:50px;border-bottom:1px solid var(--line)}
-.inputs span.composed{border-bottom-color:rgba(133,200,178,.55)}
+.inputs span:first-child{grid-column:1/-1;color:var(--mint);font-weight:600}
 .outputs span{height:125px}
-.inputs small{color:var(--mint);min-width:11.5ch;letter-spacing:0}
+.inputs small{color:var(--mint);min-width:10.5ch;letter-spacing:0}
 .flow svg{width:100%;height:250px;color:#61998b;stroke-width:1.2}
+.inputs+svg path:first-child{stroke:var(--mint);stroke-width:2}
 .core{aspect-ratio:1;border-radius:100%;border:1px solid #5e9886;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(#203732,#0d1817);font-size:clamp(24px,2.3vw,42px);letter-spacing:-.05em}
 #roadmap .lead{text-wrap:balance;max-width:58em}
 .road{--gap:clamp(26px,3.3vw,66px);list-style:none;padding:0;margin-top:46px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
@@ -307,9 +309,9 @@ footer .wrap{height:112px}
  h1 span{font-size:.45em}
  .intro h2,html:lang(zh-CN) .intro h2{font-size:clamp(20px,5.1vw,28px);margin-top:18px;max-width:22em;line-height:1.24}
  .intro p{margin:10px 0 0;max-width:none;font-size:15px}
- .cover-picker{bottom:auto;top:-18px;gap:5px}
+ .cover-picker{bottom:auto;top:-50px;gap:5px}
  .cover-picker button{padding:2px;min-height:44px}
- .cover-picker img{width:clamp(42px,13vw,76px);height:36px;object-fit:cover}
+ .cover-picker img{width:clamp(42px,13vw,76px);height:36px;object-fit:cover;object-position:center 24%}
  .btn{flex:1 0 auto;font-size:14px;gap:7px;height:46px;padding-inline:12px}
  .numbers{padding:0}
  .numbers dl{grid-template-columns:repeat(2,1fr);gap:22px 0;padding:22px 0}
@@ -372,7 +374,6 @@ footer .wrap{height:112px}
  .inputs,.outputs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px 10px}
  .outputs span,.inputs span{justify-content:center;gap:6px;font-size:13px;text-align:center;height:50px}
  .inputs span{flex-direction:column;gap:3px;height:60px}
- .inputs span.composed{grid-column:1/-1}
  .inputs small{font-size:11px;min-width:0}
  .core{padding:24px;min-width:160px;border-radius:90px;position:relative}
  .core:before,.core:after{position:absolute;content:"";height:20px;width:1px;background:var(--mint);top:-21px}
@@ -391,6 +392,11 @@ footer .wrap{height:112px}
  .switches{padding-inline:4px}
  .switches>div+div{padding-left:3px}
  .switches span{margin-right:1px}
+}
+@media(max-width:390px) and (max-height:650px){
+ .art{height:36svh}
+ .intro .actions{margin-top:14px}
+ .intro p{line-height:1.42}
 }
 @media(max-width:370px) and (max-height:600px){
  .intro p{line-height:1.42;margin-top:6px}
