@@ -1,0 +1,85 @@
+---
+import bench from "../data/omnivbench.json";
+import { repo } from "../data/omni";
+
+interface Props { lang: "en" | "zh" }
+const {lang} = Astro.props;
+const t = (zh: string, en: string) => lang === "zh" ? zh : en;
+const report = repo + "/blob/main/docs/OMNIVBENCH" + t(".zh-CN","") + ".md";
+const metrics = [
+  [t("综合","Overall"), ""],
+  [t("参考保真度","Reference fidelity"), "RF"],
+  [t("指令实现度","Instruction realization"), "IR"],
+  [t("视频质量","Video quality"), "VQ"]
+];
+const {models, cases} = bench;
+const names = ["Base","Turbo","MiniMax-H3"];
+const best = (k: "scores" | "families", i: number) => Math.max(...models.map(m => m[k][i]));
+const output = (v: number) => v.toFixed(2);
+---
+<section id="omnivbench" class="wrap chapter ov" aria-labelledby="ov-title">
+  <div class="eyebrow">OmniVBench　 /　 768P · {t("三模型复测","Three-model comparison")}</div>
+  <h2 id="ov-title">{t("七类任务，Base 领先五类。","Base leads in five of seven task families.")}</h2>
+  <p class="lead">{t("Base 综合得分 71.79，较同条件复测的 MiniMax-H3 高 1.36 分。优势最明显的是运动与风格，分别领先 3.41 分和 2.95 分。6 步 Turbo 的视频质量得分为 44.52，在三款模型中最高。",
+    "Base scored 71.79 overall, 1.36 points ahead of MiniMax-H3 under the same conditions. Its largest gains were in motion (+3.41) and style (+2.95). Six-step Turbo led on video quality with 44.52.")}</p>
+  <p class="note protocol">{t("三款模型均以 1344 × 768（768P）生成。813 个用例、18 个子任务、7 个任务族和计分方法均与","All three models generated at 1344 × 768 (768P). The 813 cases, 18 tasks, seven families and scoring rules match the ")}<a href="https://wxliii.github.io/OmniVBench/benchmark.html">{t("OmniVBench 官网","official OmniVBench protocol")}</a>{t("完全对齐。以下数据由 EverWorld 独立复测。",". EverWorld ran this comparison independently.")}</p>
+  <table class="scores" aria-label={t("OmniVBench 768P 三款模型评测","OmniVBench at 768P across three models")}>
+    <thead><tr>
+      <th scope="col">{t("指标 ↑","Metric ↑")}</th>
+      {models.map((m,j)=><th scope="col">{names[j]}<small>{j===2?"Ref2VA · ":""}{m.steps}{t(" 步"," steps")}</small></th>)}
+    </tr></thead>
+    <tbody>
+      {metrics.map(([label,abbr],i)=><tr class:list={{total:i===0}}>
+        <th scope="row">{label} {abbr && <span>{abbr}</span>}</th>
+        {models.map(m=><td class:list={{winner:m.scores[i]===best("scores",i)}}>{output(m.scores[i])}</td>)}
+      </tr>)}
+    </tbody>
+  </table>
+  <details class="expand">
+    <summary>{t("按七类任务比较得分","Compare all seven task families")}</summary>
+    <table aria-label={t("七类任务明细","Results by task family")}>
+      <thead><tr><th scope="col">{t("任务族 · 用例数","Family · cases")}</th>{names.map(n=><th scope="col">{n}</th>)}</tr></thead>
+      <tbody>{bench[lang].map((label,i)=><tr>
+        <th scope="row">{label} <span>{cases[i]}</span></th>
+        {models.map(m=><td class:list={{winner:m.families[i]===best("families",i)}}>{output(m.families[i])}</td>)}
+      </tr>)}</tbody>
+    </table>
+  </details>
+  <p class="note method">{t("每类任务先将 RF、IR、VQ 三项等权平均，再对七类任务等权平均。Turbo 有 1 例被评审服务过滤，RF 和 IR 各计 812 例，其余各项均计 813 例。",
+    "RF, IR and VQ carry equal weight in each family. Overall weights all seven families equally. The judge filtered one Turbo case for RF and IR (812 each). All other scores use 813 cases.")}</p>
+  <nav class="note resources" aria-label={t("OmniVBench 数据与方法","OmniVBench results and methods")}>
+    <a href={report}>{t("查看 18 个子任务及评测方法","All 18 tasks and evaluation methods")} ↗</a>
+    <a href={repo+"/blob/main/pages/data/omnivbench.csv"}>{t("查看 CSV","View CSV")} ↗</a>
+  </nav>
+</section>
+<style>
+  .ov {scroll-margin-top:16px}
+  .ov h2 {text-wrap:balance;max-width:23ch} .ov .eyebrow {line-height:1.6;letter-spacing:.055em}
+  .protocol,.method {margin-top:20px;max-width:84ch}
+  .ov table {table-layout:fixed;white-space:normal;margin:0}
+  .ov .scores {margin-top:36px}
+  .ov th,.ov td {text-align:right;padding:17px 10px;line-height:1.4}
+  .ov th {font-size:clamp(14px,1.15vw,18px)}
+  .ov th:first-child {position:static;text-align:left;width:34%;padding-left:0;background:transparent}
+  .ov td {font:500 clamp(17px,1.6vw,25px)/1.25 var(--mono);font-variant-numeric:tabular-nums}
+  .ov th small,.ov th span {font-size:.81em;color:var(--dim);font-weight:400;margin-left:6px}
+  .ov th small {display:block;margin:4px 0 0}
+  .ov thead th {color:var(--ink);vertical-align:bottom}
+  .ov .total th,.ov .total td {padding-block:24px}
+  .ov .total td {font-size:clamp(22px,2.55vw,42px);letter-spacing:-.04em}
+  .ov .winner {color:var(--mint);font-weight:650}
+  .ov .expand {border-top:0}
+  .ov .expand td {font-size:clamp(14px,1.3vw,20px)}
+  .ov .resources {display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:15px}
+  .ov .resources a:hover,.ov .protocol a:hover {text-decoration:underline}
+  @media(max-width:720px){
+    .ov th:first-child{width:31%}
+    .ov th,.ov td {padding:14px 2px;font-size:clamp(11px,3.35vw,15px)}
+    .ov td,.ov .expand td {font-size:clamp(13px,3.85vw,17px)}
+    .ov .total td {font-size:clamp(16px,4.6vw,21px)}
+    .ov th small,.ov th span {display:block;font-size:10px;margin:2px 0 0}
+    .ov th:last-child {width:27%;font-size:clamp(10.5px,3.12vw,14px)}
+    .ov .expand summary {font-size:15px}
+    .ov .scores {margin-top:20px}
+  }
+</style>
