@@ -145,20 +145,21 @@ const rank = t("名次", "Place");
       </div>
     ))}
   </dl>
-  <h5>{t("一个 33B 生成模型，四种创作模式", "One 33B generator for four modes")}</h5>
+  <h5>{t("一个 33B 生成模型，统一四模式并零样本支持 Composed2VA", "One 33B generator, four modes + zero-shot Composed2VA")}</h5>
   <p>{t(
-    "从文本、首帧、首尾帧到多模态参考，Omni 共用一套权重。原版 MiniMax-H3、Pika H3 Flex 和两款 HyperFlow 在加入多模态参考时从 FL2VA 切换到 Ref2VA。",
-    "Omni uses the same weights for text, a first frame, paired keyframes and multimodal references. MiniMax-H3, Pika H3 Flex and both HyperFlow releases switch from FL2VA to Ref2VA for multimodal references."
+    "从文本、首帧、首尾帧到多模态参考，Omni 共用一套 33B 权重，并可直接在同一请求中混输首尾帧与图像/视频/纯音频参考（Composed2VA）。原版 MiniMax-H3、Pika H3 Flex 和两款 HyperFlow 需在 FL2VA 与 Ref2VA 两套权重间切换，无法单主干混输。",
+    "Omni uses one 33B checkpoint across text, first frame, paired keyframes and multimodal references — and unlocks zero-shot Composed2VA combining keyframes with image, video or audio references in one pass. MiniMax-H3, Pika H3 Flex and both HyperFlow releases switch between separate FL2VA and Ref2VA weights."
   )}</p>
   <div id="h3-comparison">
-    <table class="coverage" aria-label={t("四种模式所需的生成主干", "Generators needed for all four modes")}>
-      <thead><tr><th>{model}</th><th>{t("生成主干", "Generators")}</th><th>{t("文本 · 首帧 · 首尾帧", "Text · First frame · Both frames")}</th><th>{t("多模态参考", "References")}</th><th>{t("额外 LoRA", "Extra LoRAs")}</th></tr></thead>
+    <table class="coverage" aria-label={t("统一主干与 Composed2VA 能力对照", "Generators and Composed2VA comparison")}>
+      <thead><tr><th>{model}</th><th>{t("生成主干", "Generators")}</th><th>{t("文本 · 首帧 · 首尾帧", "Text · First frame · Both frames")}</th><th>{t("多模态参考", "References")}</th><th>{t("首尾帧 + 参考", "Composed2VA")}</th><th>{t("额外 LoRA", "Extra LoRAs")}</th></tr></thead>
       <tbody>
         {generators.map(row => <tr class:list={{ours: !row.source}}>
           <th scope="row">{row.source ? <a href={row.source}>{row.name} ↗</a> : displayModel(row.name)}</th>
           <td data-label={t("主干", "Generators")}>{row.count}</td>
           <td data-label={t("文本与关键帧", "Text & frames")}>{row.frames}</td>
           <td data-label={t("参考", "References")}>{row.references}</td>
+          <td data-label="Composed2VA">{row.composed[lang]}</td>
           <td data-label="LoRA">{row.adapters[lang]}</td>
         </tr>)}
       </tbody>

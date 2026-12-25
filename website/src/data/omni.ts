@@ -79,8 +79,8 @@ export function omniMilestone(data: Board): Milestone {
       vision: t("我们的目标是打造全球最强的开源多模态视频生成模型，让每个人都能创造并进入一个可以实时交互的世界。", "Our goal is to build the world’s most capable open model for multimodal video generation, so anyone can create a world and interact with it in real time."),
       subtitle: t("All-in-One 开源多模态视频生成基础模型", "An All-in-One Open Multimodal Video Foundation Model"),
       description: t(
-        "从文本、首帧、首尾帧或多模态参考出发，Omni 用同一个 33B 模型同步生成画面、对白、音效与配乐。",
-        "Start with text, a first frame, a pair of keyframes or multimodal references. One 33B model generates the visuals, dialogue, sound effects and music together."
+        "从文本、首帧、首尾帧、多模态参考出发，或在单次请求中同时组合首尾帧与参考（Composed2VA，含首帧 + 纯音频音色参考），Omni 用同一个 33B 模型同步生成画面、对白、音效与配乐。",
+        "Start with text, a first frame, a pair of keyframes, multimodal references, or combine keyframes and references together in one request (Composed2VA, including first-frame + standalone voice audio). One 33B model generates visuals, dialogue, sound effects and music together."
       ),
       source: { href: lang === "zh" ? repo + "/blob/main/README.zh-CN.md" : repo, label: t("GitHub · 私有预览", "GitHub · Private preview") },
       context: t("33B · 50 步 Base", "33B · 50-step Base"),
