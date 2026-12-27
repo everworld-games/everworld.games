@@ -37,7 +37,6 @@ nav a{padding:15px 0}
 .hero-inner{min-height:clamp(610px,46vw,840px);display:flex;align-items:center;position:relative;padding-block:54px 78px}
 .art{position:absolute;inset:0 0 0 auto;width:min(78%,1590px);z-index:-1;overflow:hidden}
 .art img{color:transparent;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:47% 40%;opacity:0;transition:opacity .65s ease-out}
-.art [data-art="compose2va"]{object-position:32% 15%}
 .art .chosen{opacity:1}
 .art:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#090d0e 0%,#090d0ed6 17%,#090d0e33 49%,transparent 68%),linear-gradient(0deg,#090d0e,#090d0ec9 7%,transparent 32%),linear-gradient(180deg,#090d0e30,transparent 30%)}
 .intro{max-width:min(58%,750px)}

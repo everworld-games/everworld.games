@@ -34,12 +34,21 @@ for(const lang of ["en","zh"]){
   test(`${lang} launch film: cold hero, one-click play, Escape and gallery handoff`,async({page,context,isMobile})=>{
     const files=filmRequests(context);
     await page.goto(path+"?entry=hero");
+    const firstCover=page.locator(".art .chosen");
+    await expect(page.locator("[data-cover]")).toHaveCount(3);
+    await expect(page.locator("[data-cover=velvet]")).toHaveAttribute("aria-pressed","true");
+    await expect(firstCover).toHaveAttribute("src",`/media/omni-1/velvet-${isMobile?"mobile":"wide"}.webp`);
+    await expect.poll(()=>firstCover.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    await expect(page.locator("#frame-count")).toHaveText("01 / 03");
+    await expect(page.locator("#frame-title")).toHaveText(lang==="zh"?"丝绒戏服":"Velvet on stage");
+    await expect(page.locator("#explore")).toHaveAttribute("href","#velvet");
+    await expect(page.locator(".hero [data-art=compose2va], .hero [data-cover=compose2va]")).toHaveCount(0);
     const trigger=page.locator("#watch-film");
     await expect(trigger).toBeInViewport({ratio:1});
     await expect(trigger).toHaveAccessibleName(/90/);
     await expect(page.locator(".intro .primary")).toHaveAttribute("href","#film");
     await expect(page.locator("#compose2va video")).toHaveCount(0);
-    await expect(page.locator("#compose2va figure img")).toHaveAttribute("src","/media/omni-compose2va/cover.jpg");
+    await expect(page.locator('img[src*="/omni-compose2va/"], link[rel="preload"][href*="/omni-compose2va/"]')).toHaveCount(0);
     await expect(page.locator("#compose2va a[href$='-Turbo#try-compose2va']")).toHaveCount(1);
     if(isMobile){
       const initial=page.viewportSize()!;

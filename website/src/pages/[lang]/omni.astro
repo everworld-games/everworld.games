@@ -24,17 +24,16 @@ const film = filmRoot + "omni." + lang;
 const filmPoster = filmRoot + "poster." + lang + ".jpg";
 const filmMirror = `${weights}/resolve/main/assets/film-v3/omni.${lang}.mp4`;
 const watch = t("播放发布片 · 90 秒","Watch film · 90s");
-const portrait = "/media/omni-compose2va/portraits.webp";
-const coverIds = ["compose2va", ...sceneIds];
+const firstCover = sceneIds[0];
 const category = t("Compose2VA · 关键帧与多模态参考","Compose2VA · Keyframes + references");
 const description = t("EverWorld Omni 1.0 的 Compose2VA 支持把首帧或首尾帧与图片、视频、音频参考一起输入。一个 33B 模型同步生成画面和声音。","With Compose2VA, EverWorld Omni 1.0 combines keyframes and image, video or audio references in one 33B model to generate video and stereo sound together.");
 const nav = [["model",t("模型架构","Architecture")],["benchmark",t("评测","Benchmarks")],["showcase",t("作品展示","Showcase")],["roadmap",t("技术路线","Roadmap")],["release",t("获取模型","Get the model")]];
-const thumbs = coverIds.map(id => id === "compose2va" ? portrait :
+const thumbs = sceneIds.map((id:string) =>
   "data:image/webp;base64," + readFileSync(join(sourceDir, id + "-tiny.webp")).toString("base64"));
 const cjk = zh ? "/media/omni-1/han.woff2" :
   "data:font/woff2;base64," + readFileSync(join(sourceDir, "labels.woff2")).toString("base64");
-const titles = [t("两张人像","Two portraits"),t("丝绒戏服","Velvet on stage"),t("海底快门","Underwater shutter"),t("排练室系鞋带","Lacing up for rehearsal")];
-const alt = [t("两张照片里的人一起对着镜头微笑","The two people from separate portraits smile at the camera."),t("红幕前，戴黑色丝绒帽的小猫转向镜头","A kitten in a velvet hat turns to face the audience."),t("海底，一只戴着护耳帽的小动物举起相机","A small photographer in a fur hat raises a camera underwater."),t("舞者在排练室试穿蓝色运动鞋","A dancer tries on blue sneakers in a rehearsal studio.")];
+const titles = [t("丝绒戏服","Velvet on stage"),t("海底快门","Underwater shutter"),t("排练室系鞋带","Lacing up for rehearsal")];
+const alt = [t("红幕前，戴黑色丝绒帽的小猫转向镜头","A kitten in a velvet hat turns to face the audience."),t("海底，一只戴着护耳帽的小动物举起相机","A small photographer in a fur hat raises a camera underwater."),t("舞者在排练室试穿蓝色运动鞋","A dancer tries on blue sneakers in a rehearsal studio.")];
 const modes = [
   ["Compose2VA",t("关键帧 + 参考","Frames + refs")],
   ["T2VA",t("文本","Text")],
@@ -61,7 +60,7 @@ const modes = [
   font-display:swap;
   unicode-range:U+3000-9FFF,U+FF00-FFEF;
  }`} />
-<script define:vars={{ showcaseIds, filmPoster, portrait }}>
+<script define:vars={{ showcaseIds, filmPoster, firstCover }}>
   // Let the parser start just the first hero, or give a shared comparison priority.
   function preloadImage(url) {
     const preload = document.createElement("link");
@@ -70,10 +69,12 @@ const modes = [
     preload.fetchPriority = "high";
     preload.href = url;
     document.head.append(preload);
+    return preload;
   }
   const scene = location.hash.slice(1);
   if (!scene || scene === "top") {
-    preloadImage(portrait);
+    const size = matchMedia("(max-width: 760px)").matches ? "mobile" : "wide";
+    preloadImage("/media/omni-1/" + firstCover + "-" + size + ".webp").id = "hero-preload";
   } else if (scene === "film") {
     preloadImage(filmPoster);
   } else if (showcaseIds.includes(scene)) {
@@ -122,13 +123,13 @@ const modes = [
 </section>
 <section class="hero" aria-labelledby="model-title">
  <div class="art">
-  {coverIds.map((id,i)=><img data-art={id} data-src={i===0?portrait:undefined} width="1344" height="768" alt={alt[i]} decoding="async" class:list={[{chosen:i===0}]} aria-hidden={i!==0}/>)}
+  {sceneIds.map((id:string,i:number)=><img data-art={id} width="1344" height="768" alt={alt[i]} decoding="async" class:list={[{chosen:i===0}]} aria-hidden={i!==0}/>)}
   <script is:inline>
-    const heroImages = document.querySelectorAll("[data-art]");
-    if (!location.hash || location.hash === "#top") {
-      const poster = heroImages[0];
+    const firstImage = document.getElementById("hero-preload");
+    if (firstImage) {
+      const poster = document.querySelector("[data-art]");
       poster.fetchPriority = "high";
-      poster.src = poster.dataset.src;
+      poster.src = firstImage.getAttribute("href");
     }
   </script>
  </div>
@@ -143,12 +144,11 @@ const modes = [
    </div>
   </div>
   <div class="cover-picker" aria-label={t("生成画面","Generated frames")} role="group">
-   <div class="cover-name"><span id="frame-count">01 / 04</span><span id="frame-title">{titles[0]}</span></div>
-   {coverIds.map((id,i)=><button data-cover={id} data-demo={i===0?sceneIds[0]:id} aria-label={titles[i]} aria-pressed={i===0}><img alt="" loading="lazy" width="80" height="46" src={thumbs[i]}/></button>)}
+   <div class="cover-name"><span id="frame-count">01 / {String(sceneIds.length).padStart(2,"0")}</span><span id="frame-title">{titles[0]}</span></div>
+   {sceneIds.map((id:string,i:number)=><button data-cover={id} aria-label={titles[i]} aria-pressed={i===0}><img alt="" loading="lazy" width="80" height="46" src={thumbs[i]}/></button>)}
   </div>
  </div>
 </section>
-<OmniCompose {lang} {weights}/>
 <div class="wrap numbers">
  <dl>{[["#1",t("开放模型","Open models")],["#3",t("开闭源综合","Overall")],["9/13",t("指标领先原版 H3","Metrics ahead of H3")],["33B",t("模型参数","Parameters")]].map(([v,k])=><div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
  <p><a class="turbo-intro" href="#turbo">{t("Turbo 6 步接近 Base 50 步的生成质量。","6-step Turbo comes close to 50-step Base quality.")} <strong>{t("Ref2VA 实测速度为 Base 的 ","Ref2VA runs ")}{speedup}{t(" 倍","× faster")} ↓</strong></a></p>
@@ -178,7 +178,7 @@ const modes = [
 <section id="release" class="wrap chapter">
  <div class="eyebrow">05　 /　 {t("获取模型","Get the model")}</div>
  <h2>EverWorld-Omni-1.0</h2>
- <p class="lead">{t("6 步 Turbo 和 50 步 Base 都支持 Compose2VA。在 CLI 中一起传入 ","Both 6-step Turbo and 50-step Base support Compose2VA. In the CLI, combine ")}<code>--first-frame</code> {t("和","and")} <code>--ref</code>{t("。在 ComfyUI 里，给 Ref2VA 工作流加上 MiniMaxH3AddGuide 节点。",". In ComfyUI, add MiniMaxH3AddGuide to the Ref2VA workflow.")}</p>
+ <OmniCompose {lang} {weights}/>
  <div class="actions">
   <a class="btn primary" href={repo}>GitHub · {t("代码与 SDK","Code and SDK")} ↗</a>
   <a class="btn" href={weights}>{t("Base 权重","Base weights")} ↗</a>

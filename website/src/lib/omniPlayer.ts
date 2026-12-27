@@ -475,7 +475,7 @@ export function startOmni(){
   function showArtwork(){
     if(film.dialog.open)return;
     const img=art[chosen];
-    const url=img.dataset.src??"/media/omni-1/"+img.dataset.art+(compact.matches?"-mobile.webp":"-wide.webp");
+    const url="/media/omni-1/"+img.dataset.art+(compact.matches?"-mobile.webp":"-wide.webp");
     if(img.getAttribute("src")!==url)img.src=url;
   }
   const heroScope=new IntersectionObserver(([entry])=>{
@@ -484,25 +484,26 @@ export function startOmni(){
   });
   const hero=one(document,".art");
   compact.addEventListener("change",()=>{if(heroInView)showArtwork()});
-  function select(i:number, cover=covers.findIndex(b=>b.dataset.cover===tabs[i].dataset.scene)){
-    const group=tabs[i].dataset.group!;
+  function select(i:number){
+    const scene=tabs[i].dataset.scene!, group=tabs[i].dataset.group!;
     recent.set(group,i);
     tasks.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.task===group)));
     summaries.forEach(el=>el.hidden=el.dataset.summary!==group);
     methods.forEach(el=>el.hidden=el.dataset.method!==group);
     tabs.forEach(b=>b.hidden=b.dataset.group!==group);
     pressed(tabs,tabs[i]);
+    const cover=covers.findIndex(b=>b.dataset.cover===scene);
     if(cover>=0)chosen=cover;
     if(heroInView)showArtwork();
     pressed(covers,covers[chosen]);
     art.forEach((img,k)=>{
-      if(!img.dataset.src&&!img.hasAttribute("src"))img.src=one<HTMLImageElement>(covers[k],"img").src;
+      if(!img.hasAttribute("src"))img.src=one<HTMLImageElement>(covers[k],"img").src;
       img.classList.toggle("chosen",chosen===k);
       img.setAttribute("aria-hidden",String(chosen!==k));
     });
     one(document,"#frame-title").textContent=covers[chosen].getAttribute("aria-label");
     one(document,"#frame-count").textContent="0"+(chosen+1)+" / 0"+covers.length;
-    one<HTMLAnchorElement>(document,"#explore").href="#"+covers[chosen].dataset.demo;
+    one<HTMLAnchorElement>(document,"#explore").href="#"+covers[chosen].dataset.cover;
     panels.forEach((el,k)=>{
       el.hidden=i!==k;
       if(i===k)players[k].visible();
@@ -549,8 +550,8 @@ export function startOmni(){
     const index=recent.get(key)??tabs.findIndex(b=>b.dataset.group===key);
     tabs[index].click();
   });
-  covers.forEach((btn,index)=>btn.onclick=()=>{
-    select(tabs.findIndex(b=>b.dataset.scene===btn.dataset.demo),index);
+  covers.forEach(btn=>btn.onclick=()=>{
+    select(tabs.findIndex(b=>b.dataset.scene===btn.dataset.cover));
     history.replaceState(null,"",location.pathname+location.search);
   });
   one(document,"#explore").onclick=e=>{
@@ -566,7 +567,7 @@ export function startOmni(){
   };
   window.addEventListener("hashchange",fromHash);
   document.addEventListener("visibilitychange",()=>{if(document.hidden)players.forEach(p=>p.pause())});
-  if(hashIndex()<0)select(0,0);
+  if(hashIndex()<0)select(0);
   fromHash();
   heroScope.observe(hero);
   const ranking=all(document,"[data-rank]");
