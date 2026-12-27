@@ -48,8 +48,7 @@ for(const lang of ["en","zh"]){
     await expect(trigger).toHaveAccessibleName(/90/);
     await expect(page.locator(".intro .primary")).toHaveAttribute("href","#film");
     await expect(page.locator("#compose2va video")).toHaveCount(0);
-    await expect(page.locator('#compose2va [data-c2va-stage]')).toHaveCount(5);
-    await expect(page.locator('link[rel="preload"][href*="/omni-compose2va/"]')).toHaveCount(0);
+    await expect(page.locator('img[src*="/omni-compose2va/"], link[rel="preload"][href*="/omni-compose2va/"]')).toHaveCount(0);
     await expect(page.locator("#compose2va a[href$='-Turbo#try-compose2va']")).toHaveCount(1);
     if(isMobile){
       const initial=page.viewportSize()!;
@@ -263,7 +262,7 @@ for (const lang of ["en","zh"]) {
     await expect(comparison.locator("table")).toBeHidden();
     await comparison.locator("summary").click();
     await expect(comparison.locator("table")).toBeVisible();
-    const order=["compose2va","model","benchmark","showcase","roadmap","release"];
+    const order=["model","benchmark","showcase","roadmap","release"];
     const roadmap=page.locator("#roadmap");
     await expect(roadmap.locator("li[aria-current=step] h3")).toHaveText("EverWorld-Omni-1.0");
     await expect(roadmap.locator(".plans small")).toHaveText(["Omni-1.5","Omni-2.0","Omni-3.0",lang==="zh"?"更远的目标":"Beyond"]);

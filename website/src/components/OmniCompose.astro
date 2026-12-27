@@ -3,7 +3,7 @@ interface Props { lang: "en" | "zh"; weights: string }
 const { lang, weights } = Astro.props;
 const t = (cn:string, en:string) => lang === "zh" ? cn : en;
 ---
-<div id="compose2va-release">
-  <p class="lead">{t("6 步 Turbo 和 50 步 Base 都支持完整 Compose2VA（无需更新权重）。在 CLI 中组合传入 ","Both 6-step Turbo and 50-step Base support full Compose2VA on the existing weights. In the CLI, combine ")}<code>--first-frame</code>、<code>--mid-frame</code> {t("和","and")} <code>--ref</code>{t("；在 ComfyUI 里，给 Ref2VA 工作流加上 MiniMaxH3AddGuide 节点。",". In ComfyUI, add MiniMaxH3AddGuide to the Ref2VA workflow.")}</p>
-  <p class="note"><a href={weights+"-Turbo#try-compose2va"}>{t("查看 Turbo Compose2VA 示例与提示词","See the Turbo Compose2VA example and prompt")} ↗</a></p>
+<div id="compose2va">
+  <p class="lead">{t("6 步 Turbo 和 50 步 Base 都支持 Compose2VA。在 CLI 中一起传入 ","Both 6-step Turbo and 50-step Base support Compose2VA. In the CLI, combine ")}<code>--first-frame</code> {t("和","and")} <code>--ref</code>{t("。在 ComfyUI 里，给 Ref2VA 工作流加上 MiniMaxH3AddGuide 节点。",". In ComfyUI, add MiniMaxH3AddGuide to the Ref2VA workflow.")}</p>
+  <p class="note"><a href={weights+"-Turbo#try-compose2va"}>{t("查看 Compose2VA 示例与提示词","See the Compose2VA example and prompt")} ↗</a></p>
 </div>
