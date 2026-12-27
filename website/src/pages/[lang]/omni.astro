@@ -5,6 +5,7 @@ import { join } from "node:path";
 import omniStyle from "../../styles/omni.css?inline";
 import OmniCompose from "../../components/OmniCompose.astro";
 import OmniLab from "../../components/OmniLab.astro";
+import OmniCompose2VA from "../../components/OmniCompose2VA.astro";
 import OmniTurbo from "../../components/OmniTurbo.astro";
 import { speedup } from "../../data/omniTurbo";
 import OmniRanks from "../../components/OmniRanks.astro";
@@ -25,9 +26,9 @@ const filmPoster = filmRoot + "poster." + lang + ".jpg";
 const filmMirror = `${weights}/resolve/main/assets/film-v3/omni.${lang}.mp4`;
 const watch = t("播放发布片 · 90 秒","Watch film · 90s");
 const firstCover = sceneIds[0];
-const category = t("Compose2VA · 关键帧与多模态参考","Compose2VA · Keyframes + references");
-const description = t("EverWorld Omni 1.0 的 Compose2VA 支持把首帧或首尾帧与图片、视频、音频参考一起输入。一个 33B 模型同步生成画面和声音。","With Compose2VA, EverWorld Omni 1.0 combines keyframes and image, video or audio references in one 33B model to generate video and stereo sound together.");
-const nav = [["model",t("模型架构","Architecture")],["benchmark",t("评测","Benchmarks")],["showcase",t("作品展示","Showcase")],["roadmap",t("技术路线","Roadmap")],["release",t("获取模型","Get the model")]];
+const category = t("Compose2VA · 首尾帧 + 任意中间锚帧 + 多模态参考","Compose2VA · Keyframes, Mid-Frames & References");
+const description = t("EverWorld Omni 1.0 全面解锁 Compose2VA 多条件控制（首尾帧 + 任意中间锚帧 + 抠图去背景 + 多模态参考），直接运行于已发布的单一 33B 主干权重，无需重训或重下权重，原生生成 24 fps 视频与 32 kHz 立体声。","EverWorld Omni 1.0 unlocks full Compose2VA multi-condition control (first/last + arbitrary mid-frame anchors + cutout neutralization + multimodal references) directly on the existing unified 33B checkpoint with no weight re-download.");
+const nav = [["compose2va",t("Compose2VA","Compose2VA")],["model",t("模型架构","Architecture")],["benchmark",t("评测","Benchmarks")],["showcase",t("作品展示","Showcase")],["release",t("获取模型","Get the model")]];
 const thumbs = sceneIds.map((id:string) =>
   "data:image/webp;base64," + readFileSync(join(sourceDir, id + "-tiny.webp")).toString("base64"));
 const cjk = zh ? "/media/omni-1/han.woff2" :
@@ -154,6 +155,7 @@ const modes = [
  <p><a class="turbo-intro" href="#turbo">{t("Turbo 6 步接近 Base 50 步的生成质量。","6-step Turbo comes close to 50-step Base quality.")} <strong>{t("Ref2VA 实测速度为 Base 的 ","Ref2VA runs ")}{speedup}{t(" 倍","× faster")} ↓</strong></a></p>
  <a href="#benchmark">MultiRef-Compass · {t("50 步 Base · 开放榜 4 款，综合榜 8 款，不含 Compose2VA","50-step Base · 4 open models, 8 overall · Ref2VA only")} ↘</a>
 </div>
+<OmniCompose2VA lang={lang}/>
 <OmniTurbo lang={lang}/>
 <section id="model" class="wrap chapter">
  <div class="eyebrow">01　 /　 {t("模型架构","Architecture")}</div>

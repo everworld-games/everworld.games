@@ -298,6 +298,23 @@ for (const [name, hash] of Object.entries({
   if (!allowMissing)
     need(fs.existsSync(file) && crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex") === hash, `Unexpected media ${relative}`);
 }
+// Compose2VA unlock showcases & 8-model visual comparison grids for /en/omni/ and /zh/omni/.
+for (const name of [
+  "miata_dual_midframe.mp4", "miata_dual_midframe.jpg",
+  "cloche_dual_midframe.mp4", "cloche_dual_midframe.jpg",
+  "park_cat_cutout_clean.mp4", "park_cat_cutout_clean.jpg",
+  "park_5cond_stress.mp4", "park_5cond_stress.jpg",
+  "ruins_3modality_coach.mp4", "ruins_3modality_coach.jpg",
+  "grid_midshift_miata.jpg", "grid_midshift_cloche.jpg",
+  "grid_cutout_neutralization.jpg", "grid_compare8_5cond.jpg",
+  "grid_compare8_scene_voice.jpg",
+]) {
+  const relative = `media/omni-compose2va/${name}`;
+  const file = path.join(root, "public", relative);
+  expectedFiles.add(relative);
+  if (!allowMissing)
+    need(fs.existsSync(file) && fs.statSync(file).size > 0, `Missing media ${relative}`);
+}
 function walk(folder) {
   return fs.existsSync(folder)
     ? fs
