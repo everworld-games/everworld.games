@@ -28,7 +28,7 @@ const watch = t("播放发布片 · 90 秒","Watch film · 90s");
 const firstCover = sceneIds[0];
 const category = t("Compose2VA · 首尾帧 + 任意中间锚帧 + 多模态参考","Compose2VA · Keyframes, Mid-Frames & References");
 const description = t("EverWorld Omni 1.0 全面解锁 Compose2VA 多条件控制（首尾帧 + 任意中间锚帧 + 抠图去背景 + 多模态参考），直接运行于已发布的单一 33B 主干权重，无需重训或重下权重，原生生成 24 fps 视频与 32 kHz 立体声。","EverWorld Omni 1.0 unlocks full Compose2VA multi-condition control (first/last + arbitrary mid-frame anchors + cutout neutralization + multimodal references) directly on the existing unified 33B checkpoint with no weight re-download.");
-const nav = [["compose2va",t("Compose2VA","Compose2VA")],["model",t("模型架构","Architecture")],["benchmark",t("评测","Benchmarks")],["showcase",t("作品展示","Showcase")],["release",t("获取模型","Get the model")]];
+const nav = [["compose2va",t("Compose2VA","Compose2VA")],["model",t("模型架构","Architecture")],["benchmark",t("评测","Benchmarks")],["showcase",t("作品展示","Showcase")],["roadmap",t("技术路线","Roadmap")],["release",t("获取模型","Get the model")]];
 const thumbs = sceneIds.map((id:string) =>
   "data:image/webp;base64," + readFileSync(join(sourceDir, id + "-tiny.webp")).toString("base64"));
 const cjk = zh ? "/media/omni-1/han.woff2" :
