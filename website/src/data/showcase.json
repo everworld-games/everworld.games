@@ -235,13 +235,33 @@
       "en": "Evaluation protocols, reproducible runs and model release progress.",
       "zh": "评测协议、复现实验与模型发布进展。"
     },
-    "sourceNote": {
-      "en": "EverWorld · Real-time interactive spatial video models",
-      "zh": "EverWorld · 实时互动空间视频模型"
-    },
     "footerTag": {
       "en": "Real-time interactive spatial video models",
       "zh": "实时互动空间视频模型"
+    },
+    "footerMaintainer": {
+      "en": "Maintained by the EverWorld Team",
+      "zh": "由 EverWorld 团队维护"
+    },
+    "footerResources": {
+      "en": "Support and project resources",
+      "zh": "技术支持与项目链接"
+    },
+    "footerDiscussions": {
+      "en": "GitHub Discussions",
+      "zh": "GitHub 交流区"
+    },
+    "footerIssues": {
+      "en": "GitHub Issues",
+      "zh": "GitHub 问题反馈"
+    },
+    "footerHuggingFace": {
+      "en": "Hugging Face",
+      "zh": "Hugging Face 主页"
+    },
+    "footerLicensing": {
+      "en": "FAQ & Licensing (regional restrictions)",
+      "zh": "FAQ · 许可与地区规定"
     },
     "close": {
       "en": "Close video",

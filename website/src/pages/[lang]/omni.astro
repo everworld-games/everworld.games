@@ -3,6 +3,7 @@ import "@fontsource-variable/inter/index.css";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import omniStyle from "../../styles/omni.css?inline";
+import FooterContact from "../../components/FooterContact.astro";
 import OmniCompose from "../../components/OmniCompose.astro";
 import OmniLab from "../../components/OmniLab.astro";
 import OmniTurbo from "../../components/OmniTurbo.astro";
@@ -190,7 +191,13 @@ const modes = [
  <p class="note">{t("由 EverWorld 团队构建。","Built by the EverWorld team.")} <a href={home}>everworld.games</a>&nbsp;·&nbsp;<a href={home+"guide/"}>{t("技术指南","EverWorld guide")}</a></p>
 </section>
 </main>
-<footer><div class="wrap"><a href={home} class="logo"><img src="/favicon.svg" width="30" height="30" alt=""/>EverWorld</a><a href="#top">{t("返回顶部","Back to top")} ↑</a></div></footer>
+<footer>
+ <div class="wrap">
+  <a href={home} class="logo"><img src="/favicon.svg" width="30" height="30" alt=""/>EverWorld</a>
+  <a href="#top">{t("返回顶部","Back to top")} ↑</a>
+  <FooterContact {lang} />
+ </div>
+</footer>
 <script>
  import { startOmni } from "../../lib/omniPlayer";
  startOmni();

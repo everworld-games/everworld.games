@@ -57,12 +57,12 @@ jobs:
           path: |
             website/playwright-report/
             website/test-results/
-          retention-days: 7
+          retention-days: 1
       - uses: actions/upload-artifact@v4
         with:
           name: everworld-site-preview
           path: website/dist/
-          retention-days: 14
+          retention-days: 1
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && vars.EVERWORLD_PAGES_ENABLED == 'true'
         with:

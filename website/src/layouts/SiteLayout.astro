@@ -3,6 +3,7 @@ import "../styles/site.css";
 import "@fontsource-variable/inter/index.css";
 import "@fontsource-variable/noto-sans-sc/index.css";
 import "../styles/typography.css";
+import FooterContact from "../components/FooterContact.astro";
 import { asset, graphic, page, github, ui, content, localize, type Lang } from "../lib/content";
 interface Props {
   lang: Lang;
@@ -97,12 +98,7 @@ const canonical = new URL(page(lang, suffix), Astro.site);
           ><img class="brand-icon" src={asset("brand/everworld-mark.svg")} width="32" height="32" alt="" />EverWorld</a
         ><p>{ui("footerTag", lang)}</p>
       </div>
-      <div class="footer-bottom">
-        <p>{ui("sourceNote", lang)}</p><a
-          href={github()}
-          target="_blank"
-          rel="noopener noreferrer">{ui("repoAccess", lang)} ↗</a>
-      </div>
+      <FooterContact {lang} />
     </footer>
     <dialog
       id="film-dialog"

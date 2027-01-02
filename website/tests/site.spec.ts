@@ -4,6 +4,27 @@ import { scenes } from "../src/data/omni";
 import content from "../src/data/showcase.json" with { type: "json" };
 import roadmap from "../../docs/roadmap.json" with { type: "json" };
 for (const lang of ["en", "zh"] as const) {
+  test(`${lang}: footers identify the maintainer and link to support and licensing`, async ({ page }) => {
+    const { ui, repository } = content;
+    const links = [
+      [ui.joinEmail, `mailto:${ui.joinEmail[lang]}`],
+      [ui.repoAccess, repository],
+      [ui.footerDiscussions, `${repository}/discussions`],
+      [ui.footerIssues, `${repository}/issues`],
+      [ui.footerHuggingFace, "https://huggingface.co/EverWorld"],
+      [ui.footerLicensing, `${repository}/blob/main/docs/FAQ.md`],
+    ] as const;
+    for (const route of ["", "guide/", "omni/"]) {
+      await page.goto(`${lang}/${route}`);
+      const footer = page.getByRole("contentinfo");
+      await expect(footer).toContainText(lang === "zh" ? "EverWorld 团队" : "EverWorld Team");
+      for (const [label, href] of links) {
+        await expect(footer.getByRole("link", { name: label[lang] })).toHaveAttribute("href", href);
+      }
+      expect(await footer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    }
+  });
+
   test(`${lang}: public Omni link stays independent of private review tools`, async ({ page }) => {
     await page.goto(`${lang}/#milestones`);
     const omni = page.locator("#omni");

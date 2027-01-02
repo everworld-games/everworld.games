@@ -1135,28 +1135,11 @@ summary:focus-visible {
   justify-content: space-between;
   align-items: center;
   gap: 24px;
+  margin-bottom: 24px;
 }
 .footer-top p {
   font-size: 13px;
   color: var(--muted);
-}
-.footer-bottom {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 40px;
-  margin-top: 29px;
-}
-.footer-bottom p {
-  font-size: 11px;
-  line-height: 1.9;
-  color: var(--quiet);
-  max-width: 780px;
-}
-.footer-bottom a {
-  font-size: 11px;
-  color: var(--muted);
-  white-space: nowrap;
 }
 .film-open {
   overflow: hidden;
@@ -1426,12 +1409,6 @@ html[lang="zh-CN"] .eyebrow {
   }
   .comparison-block {
     gap: 35px;
-  }
-  .footer-bottom {
-    align-items: start;
-  }
-  .footer-bottom p {
-    max-width: 620px;
   }
   html[lang="zh-CN"] .hero h1 {
     font-size: 49px;
@@ -1737,14 +1714,6 @@ html[lang="zh-CN"] .eyebrow {
     font-size: 12px;
     max-width: 240px;
     text-align: right;
-  }
-  .footer-bottom {
-    display: block;
-    margin-top: 25px;
-  }
-  .footer-bottom a {
-    display: inline-block;
-    margin-top: 18px;
   }
   .film-dialog-body {
     padding: 22px;

@@ -11,6 +11,7 @@ const lang = Astro.params.lang as Lang;
 const t = (key: Parameters<typeof ui>[0]) => ui(key, lang);
 const trailer = getDemo(content.brand.heroDemo);
 const cover = graphic(localize(content.brand.cover, lang));
+const email = t("joinEmail");
 ---
 <SiteLayout lang={lang}>
   <section id="vision" class="opening shell" aria-labelledby="vision-title">
@@ -77,6 +78,6 @@ const cover = graphic(localize(content.brand.cover, lang));
     <p class="eyebrow">{t("navResearch")}</p>
     <h2 id="join-title">{t("researchTitle")}</h2>
     <p>{t("researchDescription")}</p>
-    <a class="join-email" href="mailto:wenxiang@zju.edu.cn">wenxiang@zju.edu.cn <span aria-hidden="true">↗</span></a>
+    <a class="join-email" href={`mailto:${email}`}>{email} <span aria-hidden="true">↗</span></a>
   </section>
 </SiteLayout>
